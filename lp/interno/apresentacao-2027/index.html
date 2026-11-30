@@ -161,7 +161,7 @@ var MP=[0,8.49,16.16,24.66,32.88,41.37,49.59,58.08,66.58,74.79,83.29,91.51,100];
 var DIM=[31,28,31,30,31,30,31,31,30,31,30,31];
 
 /* ofertas do ano: nome, tipo, início %, largura %, dias sem oferta depois, mês(es) */
-var GP=[["Novos Preços","p",0.82,7.67,35,[0]],["Turmas de abril","t",18.08,3.84,14,[2]],["72h Semana da Saúde","h",25.75,0.82,34,[3]],["Semana da Enfermagem","p",35.89,5.48,30,[4]],["Aniversário ITH","p",49.59,8.49,15,[6]],["72h Agosto Dourado","h",62.19,0.82,29,[7]],["72h Segurança do Paciente","h",70.96,0.82,23,[8]],["Semana do Fisioterapeuta","t",78.08,1.37,25,[9]],["Super Black (com alunos)","p",86.3,5.21,33,[10]]];
+var GP=[["Novos Preços","p",0.82,7.67,35,[0]],["Turmas de abril","t",18.08,3.84,16,[2]],["Semana Nova ITH","t",26.3,1.37,30,[3]],["Semana da Enfermagem","p",35.89,5.48,30,[4]],["Aniversário ITH","p",49.59,8.49,15,[6]],["72h Agosto Dourado","h",62.19,0.82,29,[7]],["72h Segurança do Paciente","h",70.96,0.82,23,[8]],["Semana do Fisioterapeuta","t",78.08,1.37,25,[9]],["Super Black (com alunos)","p",86.3,5.21,33,[10]]];
 var COL={p:"var(--verde)",t:"var(--azul)",h:"var(--h72)"};
 
 function gantt(m){
@@ -189,13 +189,13 @@ var M=[
   b:[[1,13,"Inscrições da Imersão ITH"],[14,28,"Imersão ITH · um minicurso grátis por pós, com certificado"]],c:[[22,25,"Lives tira-dúvidas","ic"]],v:[[1,28,"Sem carrinho · tabela 2027 vigente","vq"]],d:[[9,"Carnaval"]],
   cards:[["O que é","Um minicurso gratuito em cada pós da ITH, com certificado, aberto de 14 a 28/fev."],["Como funciona","Inscrição de 1 a 13/fev. Cada minicurso tem a sua live tira-dúvidas com a coordenação, de 22 a 25/fev."],["Por que","Gera base nova e quente, por curso, para as Turmas de abril, que abrem em 8/mar."]]},
  {k:"turma",tag:"Turma · BLS de bônus",t:"Turmas de abril",big:["14 dias","de oferta · 8 a 21/mar"],
-  ks:[["Turmas de abril","enfermagem e fisio"],["8–21/mar","oferta aberta"],["14 dias","sem oferta depois"],["1 data","Dia da Mulher"]],
+  ks:[["Turmas de abril","enfermagem e fisio"],["8–21/mar","oferta aberta"],["16 dias","sem oferta depois"],["1 data","Dia da Mulher"]],
   b:[[1,7,"Follow-up dos alunos da Imersão"]],c:[[8,"Aula aberta de Obstetrícia"],[13,"Open Lab GYN e BSB"]],v:[[8,21,"Turmas de abril · bônus, sem desconto","vt"]],d:[[8,"Dia Internacional da Mulher"]],
   cards:[["Para quem","Enfermagem híbrida e Fisioterapia, com turmas que começam em abril."],["A oferta","Sem desconto. O bônus é o curso BLS com certificação internacional."],["Evento-chave","Open Lab no sábado 13/mar: prática no laboratório com consultor no local."]]},
- {k:"h72",tag:"Oferta de 72h",t:"72h Semana da Saúde",big:["3 dias","de oferta · 5 a 7/abr"],
-  ks:[["72h Semana da Saúde","online e gestão"],["5–7/abr","oferta aberta"],["34 dias","sem oferta depois"],["2 datas","Saúde e Segurança no Trabalho"]],
-  b:[[19,30,"Inscrições da Jornada de Enfermagem"]],c:[[4,"Live de carreira em gestão"]],v:[[5,7,"72h","vh"]],d:[[7,"Dia Mundial da Saúde"],[28,"Segurança no Trabalho"]],
-  cards:[["Para quem","MBAs e pós 100% online, que vendem para qualquer cidade do Brasil."],["A oferta","Condição de 72h que fecha no Dia Mundial da Saúde, quarta 7/abr."],["Depois","A partir de 19/abr, o mês vira aquecimento da Semana da Enfermagem."]]},
+ {k:"turma",tag:"Rebrand · lançamento",t:"Lançamento da Nova ITH",big:["7/abr","revelação da nova marca"],
+  ks:[["Nova ITH","rebrand · todas as frentes"],["7–11/abr","Semana Nova ITH"],["30 dias","sem oferta depois"],["2 datas","Saúde e Segurança no Trabalho"]],
+  b:[[1,6,"Contagem regressiva · lista “primeiro a ver”"],[19,30,"Inscrições da Jornada de Enfermagem"]],c:[[7,"Live de revelação"],[10,"Open House Nova ITH · GYN e BSB"]],v:[[7,11,"Semana Nova ITH","vt"]],d:[[7,"Dia Mundial da Saúde"],[28,"Segurança no Trabalho"]],
+  cards:[["O que é","A ITH Educação apresenta a nova marca numa live de revelação no Dia Mundial da Saúde, quarta 7/abr."],["A oferta","Semana Nova ITH, de 7 a 11/abr: primeira oferta com a marca nova, em todas as frentes, com bônus e sem desconto de pico."],["Evento-chave","Open House Nova ITH no sábado 10/abr: os polos de Goiânia e Brasília com a identidade nova e laboratório aberto."]]},
  {k:"pico",tag:"Pico de desconto · lotes",t:"Semana da Enfermagem",big:["20 dias","de oferta · 12 a 31/mai"],
   ks:[["Semana da Enfermagem","enfermagem, técnicos, estética"],["12–31/mai","oferta aberta"],["30 dias","sem oferta depois"],["4 datas","Parteira, Enfermeiro, CCIH, Técnico"]],
   b:[[1,9,"Inscrições da Jornada"],[10,11,"Jornada"]],c:[[15,"Open Lab GYN"],[22,"Open Lab BSB"],[26,"Live tira-dúvidas"]],v:[[12,19,"Lote 1","vp"],[20,26,"Lote 2 · técnicos","vp"],[27,31,"Lote 3","vp"]],d:[[5,"Parteira"],[12,"Enfermeiro"],[15,"Infecção hospitalar"],[20,"Técnico"]],
@@ -276,7 +276,7 @@ function calSlide(i){
   h+='<div class="gp-ks in" style="--d:2">'+o.ks.map(function(k,j){return '<div class="gp-k'+(j===0&&o.k!=="quiet"?" hl":"")+'"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>'}).join("")+'</div>';
   return h+'</div><span class="num"></span></section>';
 }
-var html='<section class="slide"><div class="top"><span class="eyebrow">Intervalo entre ofertas</span>'+LOGO+'</div><div class="body" style="gap:10px"><h2 class="in" style="font-size:44px">Nenhuma oferta a menos de <em>14 dias</em> da anterior</h2><div class="in" style="--d:1">'+gantt(null)+'<p class="note">O intervalo da Super Black conta até o Novos Preços 2028, em 3/jan.</p></div><div class="gp-ks in" style="--d:2"><div class="gp-k"><b>14 dias</b><span>menor intervalo</span></div><div class="gp-k"><b>35 dias</b><span>maior intervalo</span></div><div class="gp-k"><b>26 dias</b><span>intervalo médio</span></div><div class="gp-k"><b>126 dias</b><span>de oferta aberta · 35% do ano</span></div></div></div><span class="num"></span></section>';
+var html='<section class="slide"><div class="top"><span class="eyebrow">Intervalo entre ofertas</span>'+LOGO+'</div><div class="body" style="gap:10px"><h2 class="in" style="font-size:44px">Nenhuma oferta a menos de <em>14 dias</em> da anterior</h2><div class="in" style="--d:1">'+gantt(null)+'<p class="note">O intervalo da Super Black conta até o Novos Preços 2028, em 3/jan.</p></div><div class="gp-ks in" style="--d:2"><div class="gp-k"><b>15 dias</b><span>menor intervalo</span></div><div class="gp-k"><b>35 dias</b><span>maior intervalo</span></div><div class="gp-k"><b>26 dias</b><span>intervalo médio</span></div><div class="gp-k"><b>128 dias</b><span>de oferta aberta · 35% do ano</span></div></div></div><span class="num"></span></section>';
 for(var i=0;i<12;i++) html+=calSlide(i)+monthSlide(i);
 var host=document.getElementById("gen");host.insertAdjacentHTML("beforebegin",html);host.remove();
 
