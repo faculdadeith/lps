@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark only">
+<link rel="icon" href="logo-ith-branco.png">
+<title>Planejamento de Marketing ITH 2027</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600;700&family=Barlow+Condensed:wght@700&display=swap">
+<style>
+/* Layout: palco 16:9 (1600×900) escalado para caber na tela; um slide por vez. Visual ITH: navy + azul + verde. Tema único escuro, por escolha. */
+:root{
+  --bg:#020A26; --panel:#0A1640; --panel2:#0F1D52; --line:#1C2A61;
+  --fg:#FFFFFF; --mute:#A9B5DA; --dim:#6B78A3;
+  --verde:#2DD98D; --verde-hi:#5BE8A9; --azul:#2F63FF; --azul-hi:#7D9BFF; --navy:#031140;
+  --base:#0F6E5C; --base-ink:#C8F7E4;
+  --capt:#1E3A99; --capt-ink:#DCE5FF;
+  --sale:#2F63FF; --sale-ink:#FFFFFF;
+  --rev:#283357; --rev-ink:#C3CBE6;
+  --enf:#7D9BFF; --fis:#5BE8A9; --est:#F2B8D6; --onl:#F5C46B;
+  --display:"Plus Jakarta Sans","Arial Black",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --label:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--fg);overflow:hidden}
+body{font-family:var(--body);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+#viewport{position:fixed;inset:0;overflow:hidden;background:radial-gradient(60% 70% at 50% 50%,#06113A 0%,#020A26 70%)}
+#stage{width:1600px;height:900px;position:absolute;left:0;top:0;transform-origin:0 0}
+.slide{position:absolute;inset:0;padding:60px 88px 70px;display:none;flex-direction:column;overflow:hidden;
+  background:radial-gradient(55% 75% at 100% 0%,rgba(47,99,255,.20),rgba(47,99,255,0) 70%),radial-gradient(45% 60% at 0% 100%,rgba(45,217,141,.10),rgba(45,217,141,0) 70%),var(--bg)}
+.slide.active{display:flex}
+.slide::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#031140,#0539D9 40%,#2F63FF 70%,#2DD98D)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.logo{height:42px;width:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font:700 22px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--verde-hi)}
+.eyebrow::before{content:"";width:12px;height:12px;background:var(--verde);clip-path:polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%)}
+.num{position:absolute;right:88px;bottom:28px;font:700 16px/1 var(--label);letter-spacing:.14em;color:#4E5B86;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--display);text-wrap:balance}
+h1{font-weight:800;font-size:104px;line-height:.98;letter-spacing:-.03em}
+h2{font-weight:800;font-size:56px;line-height:1.05;letter-spacing:-.025em;max-width:1320px}
+h3{font-weight:800;font-size:27px;line-height:1.15}
+h1 em,h2 em,h3 em{font-style:normal;color:var(--verde)}
+.lead{font-size:24px;line-height:1.45;color:var(--mute);max-width:1200px;margin-top:14px}
+.lead b{color:var(--fg);font-weight:600}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:26px}
+.in{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0) * 100ms + 60ms)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.in{animation:none}}
+
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px 26px;display:flex;flex-direction:column;gap:10px}
+.card p{font-size:19px;line-height:1.45;color:var(--mute)}
+.card p b{color:var(--fg);font-weight:600}
+.card.hl{border-color:var(--azul);box-shadow:0 0 0 1px var(--azul) inset}
+.big{font:800 54px/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--verde)}
+.big small{font-size:24px;color:var(--mute)}
+.tag{display:inline-block;font:700 15px/1 var(--label);letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:1.5px solid currentColor;align-self:flex-start}
+.tag.enf{color:var(--enf)} .tag.fis{color:var(--fis)} .tag.est{color:var(--est)} .tag.onl{color:var(--onl)} .tag.all{color:var(--verde-hi)}
+
+/* fluxo */
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:18px}
+.fstep{border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.fstep .k{font:700 17px/1 var(--label);letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.fstep h3{font-size:32px}
+.fstep p{font-size:19px;line-height:1.45}
+.fs-b{background:var(--base);color:var(--base-ink)} .fs-c{background:var(--capt);color:var(--capt-ink)} .fs-l{background:var(--sale);color:#fff}
+.arrow{align-self:center;font:800 44px/1 var(--display);color:var(--verde)}
+.ex{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.ex div{border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.ex b{font:800 34px/1 var(--display)} .ex span{font:700 16px/1.3 var(--body)}
+
+/* tabela */
+table{width:100%;border-collapse:collapse;font-size:18px}
+th{font:700 15px/1.2 var(--label);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-align:left;padding:0 12px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--mute);line-height:1.3}
+td b{color:var(--fg);font-weight:700}
+td.n{font:800 18px/1.3 var(--display);color:var(--verde-hi);white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.hl td{background:rgba(47,99,255,.12)}
+tr:last-child td{border-bottom:0}
+.tbl{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px 16px 8px}
+.sm{display:block;font-size:14px;font-weight:600;color:var(--dim);margin-top:2px}
+
+/* gaps */
+.gp-leg{display:flex;gap:28px;font:600 17px/1 var(--body);color:var(--fg);margin-bottom:6px} .gp-leg i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.gp-r{display:grid;grid-template-columns:240px 1fr 130px;align-items:center;gap:18px;height:40px}
+.gp-n{font:600 18px/1 var(--body);color:var(--fg)} .gp-g{font:800 19px/1 var(--display);text-align:right;font-variant-numeric:tabular-nums}
+.gp-t{position:relative;height:100%;border-left:1px solid var(--line);background-image:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/12 - 1px),var(--line) calc(100%/12 - 1px),var(--line) calc(100%/12))}
+.gp-b{position:absolute;top:10px;height:20px;border-radius:5px}
+.gp-h{display:grid;grid-template-columns:repeat(12,1fr);font:700 15px/1 var(--label);color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.gp-h span{padding-left:6px}
+.gp-ks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.gp-k{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 20px;display:flex;flex-direction:column;gap:6px}
+.gp-k b{font:800 32px/1 var(--display);color:var(--fg)} .gp-k span{font:600 15px/1.3 var(--body);color:var(--mute)}
+
+/* datas */
+.dates{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.dt{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px 22px;display:flex;flex-direction:column;gap:8px}
+.dt .d{font:800 44px/1 var(--display);color:var(--verde);font-variant-numeric:tabular-nums}
+.dt .d small{font:700 18px/1 var(--label);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-left:8px}
+.dt h3{font-size:22px}
+.dt p{font-size:16.5px;line-height:1.4;color:var(--mute)}
+.dt.pk{border-color:var(--azul);box-shadow:0 0 0 1px var(--azul) inset}
+
+/* regras */
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.rule{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px 22px;display:flex;flex-direction:column;gap:8px}
+.rule .k{font:700 20px/1 var(--label);color:var(--verde)}
+.rule h3{font-size:21px}
+.rule p{font-size:16px;line-height:1.42;color:var(--mute)}
+
+/* calendários */
+.calhead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:14px}
+.calhead h2{font-size:44px} .calhead h2 .sem{color:var(--mute);font-weight:800}
+.calhead .lead{font-size:17px;margin-top:6px;max-width:940px;line-height:1.4}
+.tbl.tight td{font-size:16px;padding:7px 12px} .tbl.tight td.n{font-size:16px}
+.legend{display:flex;gap:18px;font-size:15px;color:var(--mute);flex-wrap:wrap;justify-content:flex-end;max-width:440px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:7px;vertical-align:-2px}
+.cal{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:14px;flex:1;min-height:0}
+.mc{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px 20px;display:flex;flex-direction:column;gap:8px;min-width:0;overflow:hidden}
+.mc.hot{border-color:var(--azul);box-shadow:0 0 0 1px var(--azul) inset}
+.mc.quiet{opacity:.7}
+.mc h4{font:800 28px/1 var(--display);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.mc h4 small{font:700 16px/1 var(--label);letter-spacing:.1em;text-transform:uppercase;color:var(--verde-hi);text-align:right}
+.it{display:grid;grid-template-columns:13px 1fr;gap:10px;align-items:start;font-size:17px;line-height:1.27;color:#D7DDF2}
+.it i{width:13px;height:13px;border-radius:4px;margin-top:4px}
+.it.b i{background:var(--base-ink)} .it.c i{background:var(--azul-hi)} .it.l i{background:var(--sale)} .it.r i{background:var(--rev-ink);opacity:.55}
+.it.d i{background:var(--verde);clip-path:polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%);border-radius:0}
+.it.l{color:#fff;font-weight:700}
+.it.d{color:var(--verde-hi);font-weight:600}
+/* unificado */
+.uni{display:grid;grid-template-columns:200px repeat(6,1fr);gap:10px;flex:1;min-height:0;align-content:start}
+.uni .h{font:700 22px/1 var(--label);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-align:center;padding:6px 0}
+.uni .rl{font:800 20px/1.1 var(--display);display:flex;align-items:center}
+.uni .cell{border-radius:12px;padding:12px 14px;font:600 19px/1.25 var(--body);min-height:118px;display:flex;align-items:flex-start}
+.cell.b{background:rgba(15,110,92,.45);color:var(--base-ink)} .cell.c{background:rgba(30,58,153,.6);color:var(--capt-ink)}
+.cell.l{background:var(--sale);color:#fff} .cell.d{background:rgba(45,217,141,.10);color:var(--verde-hi);border:1px dashed rgba(45,217,141,.45)} .cell.q{background:var(--panel);color:var(--dim)}
+
+/* capa */
+.cover{justify-content:space-between}
+.cross{position:absolute;right:-120px;top:-120px;width:720px;height:720px;background:linear-gradient(135deg,rgba(47,99,255,.35),rgba(45,217,141,.18));clip-path:polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%);opacity:.55}
+.cross.c2{width:300px;height:300px;right:520px;top:430px;background:rgba(45,217,141,.16);opacity:1}
+#nav{position:fixed;right:16px;bottom:14px;z-index:9;display:flex;gap:8px;opacity:.35;transition:opacity .2s}
+#nav:hover{opacity:1}
+#nav button{width:40px;height:40px;border-radius:10px;background:#0E1A4A;border:1px solid var(--line);font:800 18px/1 var(--display)}
+#prog{position:fixed;left:0;bottom:0;height:3px;background:var(--verde);z-index:9;transition:width .3s}
+</style>
+<meta name="robots" content="noindex, nofollow">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+<div id="viewport"><div id="stage">
+
+<section class="slide cover">
+  <div class="cross"></div><div class="cross c2"></div>
+  <div class="top"><img class="logo" src="logo-ith-branco.png" alt="ITH Educação"></div>
+  <div class="body" style="justify-content:flex-end;gap:22px">
+    <span class="eyebrow in">Apresentação à diretoria</span>
+    <h1 class="in" style="--d:1">Calendário de<br>marketing <em>2027</em></h1>
+    <p class="lead in" style="--d:2">Os quatro calendários, <b>Enfermagem, Fisioterapia, Estética e Online e gestão</b>, as datas de cada profissão e, no final, tudo junto em um só.</p>
+  </div><span class="num"></span></section>
+
+<section class="slide">
+  <div class="top"><span class="eyebrow">A lógica de todo evento de vendas</span><img class="logo" src="logo-ith-branco.png" alt=""></div>
+  <div class="body">
+    <h2 class="in" style="font-size:50px">Aumento de base → consciência → <em>vendas</em></h2>
+    <div class="flow in" style="--d:1">
+      <div class="fstep fs-b"><span class="k">Gera lead novo</span><h3>1. Aumento de base</h3><p>Evento grátis com certificado: Jornada, masterclass ou simpósio online. Isca sempre ativa e SDR do Instagram.</p></div>
+      <span class="arrow">→</span>
+      <div class="fstep fs-c"><span class="k">Gera consciência</span><h3>2. Coordenação e laboratório</h3><p>Aula com a coordenação e <b>Open Lab</b>: uma manhã grátis de prática no laboratório do polo, com consultor no local.</p></div>
+      <span class="arrow">→</span>
+      <div class="fstep fs-l"><span class="k">Gera venda</span><h3>3. Evento de vendas</h3><p>Condição com prazo, fechada pelo consultor no WhatsApp. Nos picos, <b>preço em lotes</b>; nas turmas, <b>bônus</b>.</p></div>
+    </div>
+    <div class="ex in" style="--d:2">
+      <div class="fs-b"><b>10–11</b><span>Jornada ITH de Enfermagem</span></div>
+      <div class="fs-l"><b>12</b><span>Abertura no Dia do Enfermeiro</span></div>
+      <div class="fs-c"><b>15</b><span>Open Lab Goiânia</span></div>
+      <div class="fs-l"><b>20</b><span>Onda técnicos (Dia do Técnico)</span></div>
+      <div class="fs-c"><b>22 · 26</b><span>Open Lab Brasília · live tira-dúvidas</span></div>
+      <div class="fs-l"><b>31</b><span>Encerramento</span></div>
+    </div>
+    <p class="lead in" style="--d:3;font-size:19px;margin-top:0">Exemplo: <b>Semana da Enfermagem, maio de 2027.</b></p>
+  </div><span class="num"></span></section>
+
+<section class="slide">
+  <div class="top"><span class="eyebrow">Os nove eventos de vendas de 2027</span><img class="logo" src="logo-ith-branco.png" alt=""></div>
+  <div class="body" style="gap:18px">
+    <h2 class="in" style="font-size:44px">Nove eventos: cinco ofertas menores e <em>quatro picos de desconto</em></h2>
+    <div class="tbl tight in" style="--d:1"><table>
+      <thead><tr><th>Evento</th><th>Aumento de base</th><th>Consciência</th><th>Abertura</th><th>Meio do carrinho</th><th>Encerramento</th></tr></thead>
+      <tbody id="t-camp"></tbody>
+    </table></div>
+  </div><span class="num"></span></section>
+
+<section class="slide">
+  <div class="top"><span class="eyebrow">Datas da profissão</span><img class="logo" src="logo-ith-branco.png" alt=""></div>
+  <div class="body" style="gap:20px">
+    <h2 class="in" style="font-size:46px">Quem pode fazer a pós <em>ganha a sua data</em></h2>
+    <div class="dates in" style="--d:1" id="dates"></div>
+  </div><span class="num"></span></section>
+
+<section class="slide">
+  <div class="top"><span class="eyebrow">Eventos do ano</span><img class="logo" src="logo-ith-branco.png" alt=""></div>
+  <div class="body" style="gap:20px">
+    <h2 class="in" style="font-size:46px">Online para gerar base, <em>laboratório</em> para converter</h2>
+    <div class="grid g3 in" style="--d:1">
+      <div class="card"><span class="tag all">Online</span><h3>Grátis, com certificado</h3><p>Jornada de Enfermagem, masterclasses, Simpósio de Segurança do Paciente e Jornada de Fisio Intensiva. <b>Quem se inscreve vira lead novo.</b></p></div>
+      <div class="card hl"><span class="tag all">Presencial</span><h3>Open Lab nos polos</h3><p>Simulação realística e clínica-escola em Goiânia e Brasília. <b>Nove Open Labs no ano</b>, sempre antes de um carrinho.</p></div>
+      <div class="card"><span class="tag all">Ao vivo</span><h3>Sorteio de bolsas</h3><p>Na live do aniversário, sorteio entre todos que se inscreveram na Experiência ITH e na Maratona, <b>para puxar inscrição e presença</b>.</p></div>
+    </div>
+    <div class="tbl in" style="--d:2"><table>
+      <thead><tr><th>Data</th><th>Evento</th><th>Formato</th><th>Vende depois</th></tr></thead>
+      <tbody id="t-ev"></tbody>
+    </table></div>
+  </div><span class="num"></span></section>
+
+<section class="slide">
+  <div class="top"><span class="eyebrow">Regras do ano</span><img class="logo" src="logo-ith-branco.png" alt=""></div>
+  <div class="body" style="gap:22px">
+    <h2 class="in" style="font-size:48px">Menos ofertas, cada uma <em>valendo mais</em></h2>
+    <div class="rules in" style="--d:1" id="rules"></div>
+  </div><span class="num"></span></section>
+
+<section class="slide">
+  <div class="top"><span class="eyebrow">Intervalo entre ofertas</span><img class="logo" src="logo-ith-branco.png" alt=""></div>
+  <div class="body" style="gap:10px">
+    <h2 class="in" style="font-size:42px">Nenhuma oferta a menos de <em>14 dias</em> da anterior</h2>
+    <div class="in" style="--d:1" id="gaps"></div>
+    <div class="gp-ks in" style="--d:2"><div class="gp-k"><b>14 dias</b><span>menor intervalo</span></div><div class="gp-k"><b>35 dias</b><span>maior intervalo</span></div><div class="gp-k"><b>27 dias</b><span>intervalo médio</span></div><div class="gp-k"><b>122 dias</b><span>de oferta aberta · 33% do ano</span></div></div>
+  </div><span class="num"></span></section>
+
+<section class="slide">
+  <div class="top"><span class="eyebrow">Ofertas de 72h e semana da profissão</span><img class="logo" src="logo-ith-branco.png" alt=""></div>
+  <div class="body">
+    <h2 class="in">Ofertas curtas para <em>um grupo de cursos</em></h2>
+    <p class="lead in" style="--d:1">Nos meses sem pico, uma oferta de 72h ligada a uma data da saúde, ou a semana de uma profissão com condição só para ela. Sempre a pelo menos 14 dias de outro carrinho. Nenhuma bate o preço de um pico.</p>
+    <div class="grid g4 in" style="--d:2">
+      <div class="card hl"><span class="tag onl">Online e gestão</span><h3>72h Semana da Saúde</h3><p><b>seg 5 a qua 7/abr</b> · 72h</p><p>MBAs e pós 100% online, fechando no Dia Mundial da Saúde.</p></div>
+      <div class="card hl"><span class="tag enf">Enfermagem</span><h3>72h Agosto Dourado</h3><p><b>seg 16 a qua 18/ago</b> · 72h</p><p>Obstétrica, UTI Neonatal e técnicas de Obstetrícia e Neo, depois da aula de amamentação.</p></div>
+      <div class="card hl"><span class="tag onl">Online e gestão</span><h3>72h Segurança do Paciente</h3><p><b>sex 17 a dom 19/set</b> · 72h</p><p>Segurança do Paciente, SCIRAS, Qualidade, Auditoria e Gestão Hospitalar.</p></div>
+      <div class="card hl"><span class="tag fis">Fisioterapia</span><h3>Semana do Fisioterapeuta</h3><p><b>qua 13 a dom 17/out</b> · 5 dias</p><p>Condição só para fisioterapeutas nas duas Fisios e na Estética.</p></div>
+    </div>
+  </div><span class="num"></span></section>
+
+<div id="cal-slides" style="display:contents"></div>
+
+<section class="slide">
+  <div class="top"><span class="eyebrow">Benchmarking</span><img class="logo" src="logo-ith-branco.png" alt=""></div>
+  <div class="body" style="gap:18px">
+    <h2 class="in" style="font-size:44px">O que outras pós fazem e <em>o que a ITH aproveita</em></h2>
+    <div class="tbl in" style="--d:1"><table>
+      <thead><tr><th>Instituição</th><th>Campanhas em 2026</th><th>O que a ITH aproveita</th></tr></thead>
+      <tbody>
+        <tr><td><b>Uninter</b></td><td>Campanha nomeada quase todo mês: Trabalhadores, Aniversário, Virar o Jogo, Vem pra Uninter, 10.10 “faça uma pós e ganhe outra”, Esquenta Black</td><td>Aniversário como pico e segunda pós para alunos e ex-alunos na Black</td></tr>
+        <tr><td><b>Unicesumar</b></td><td>Semana da Saúde da pós EAD em duas ondas (14–20/abr e a partir de 27/jul)</td><td>72h Semana da Saúde em abril</td></tr>
+        <tr><td><b>Ceisc</b></td><td>Virada de ano de 6/jan a 28/fev, com volta ao preço de tabela depois</td><td>Novos Preços com prazo claro: preço de 2026 até 31/jan</td></tr>
+        <tr><td><b>Uniube</b></td><td>Cupom em maio e sorteio de bolsas 100% no Encontro de Enfermagem</td><td>Semana da Enfermagem com evento e sorteio na live do aniversário</td></tr>
+        <tr><td><b>Estácio · FSA · Gran</b></td><td>12.12, Black em fases, 11.11 e Pré-Black; FSA com 15 dias de Black</td><td>Super Black em fases: Lista VIP, alunos antes, aberta, último lote</td></tr>
+      </tbody>
+    </table></div>
+    <p class="lead in" style="--d:2;font-size:19px;margin-top:0"><b>O que não copiar:</b> campanha todo mês e mensalidade a preço simbólico. A ITH vende prática presencial, nota 5 no MEC e estágio, o que sustenta um preço maior.</p>
+  </div><span class="num"></span></section>
+
+<section class="slide">
+  <div class="top"><span class="eyebrow">Para aprovar</span><img class="logo" src="logo-ith-branco.png" alt=""></div>
+  <div class="body" style="gap:22px">
+    <h2 class="in" style="font-size:48px">O que a diretoria precisa <em>decidir agora</em></h2>
+    <div class="grid g2 in" style="--d:1">
+      <div class="card hl"><span class="tag all">Até 4/dez/2026</span><h3>Tabela 2027 e escada de preço</h3><p>A lista de aviso do Novos Preços começa a captar em <b>seg 7/dez</b>. Sem tabela aprovada, não há campanha em 4/jan.</p></div>
+      <div class="card"><span class="tag all">Até 15/dez/2026</span><h3>Data de fundação da ITH</h3><p>O plano abre o Aniversário em <b>seg 5/jul</b>. Se a data for outra, a live e a abertura vão para o dia certo.</p></div>
+      <div class="card"><span class="tag all">Até jan/2027</span><h3>Agenda dos laboratórios</h3><p>Nove sábados de Open Lab em Goiânia e Brasília, com equipe de prática e consultores escalados.</p></div>
+      <div class="card"><span class="tag all">Até jan/2027</span><h3>Início das turmas de 2027</h3><p>Datas por curso e polo, para casar as aberturas (março, julho e novembro) com vagas reais.</p></div>
+    </div>
+  </div><span class="num"></span></section>
+
+<section class="slide cover">
+  <div class="cross"></div><div class="cross c2"></div>
+  <div class="top"><img class="logo" src="logo-ith-branco.png" alt="ITH Educação"></div>
+  <div class="body" style="justify-content:flex-end;gap:22px">
+    <span class="eyebrow in">Calendário completo</span>
+    <h1 class="in" style="--d:1;font-size:88px">Bora para <em>2027</em></h1>
+    <p class="lead in" style="--d:2">Detalhe por frente, datas da profissão e mês a mês em<br><b>mkt.faculdadeith.com.br/lp/interno/calendario-2027</b></p>
+  </div><span class="num"></span></section>
+
+</div></div>
+<div id="nav"><button id="prev" aria-label="Slide anterior">‹</button><button id="next" aria-label="Próximo slide">›</button><button id="fs" aria-label="Tela cheia">⤢</button></div>
+<div id="prog"></div>
+
+<script>
+(function(){
+var LOGO='<img class="logo" src="logo-ith-branco.png" alt="">';
+/* eventos de vendas */
+var CAMP=[
+ [1,"Novos Preços 2027","Todas · Pico · lotes","Lista de aviso desde 7/dez + Guia de salários 2027","Live “Tabela 2027” 3/jan","4/jan","Estética e Farmácia 18–22/jan · live 26/jan","31/jan"],
+ [0,"Turmas de abril","Enfermagem e Fisio · Turma · BLS de bônus","Masterclasses 15/fev–7/mar","Aula aberta de Obstetrícia 8/mar","8/mar","Open Lab GYN e BSB 13/mar","21/mar"],
+ [0,"72h Semana da Saúde","Online e gestão · 72h","Conteúdo de gestão em março","Live de carreira em gestão 4/abr","5/abr","—","7/abr"],
+ [1,"Semana da Enfermagem","Enfermagem e técnicos · Pico · lotes","Jornada ITH de Enfermagem 10–11/mai","Encerramento da Jornada 11/mai","12/mai","Open Lab 15 e 22/mai · técnicos 20/mai · live 26/mai","31/mai"],
+ [1,"Aniversário ITH","Todas · Pico · lotes","Inscrições 14/jun–2/jul","Experiência ITH (Open Lab) 3/jul","5/jul","Maratona 12–15/jul · live com sorteio 27/jul","31/jul"],
+ [0,"72h Agosto Dourado","Enfermagem · 72h","Aula aberta de amamentação 4/ago","Live da Obstétrica 15/ago","16/ago","—","18/ago"],
+ [0,"72h Segurança do Paciente","Online e gestão · 72h","Simpósio online 15/set","Encerramento do simpósio","17/set","—","19/set"],
+ [0,"Semana do Fisioterapeuta","Fisio e Estética · Semana da profissão","Jornada de Fisio Intensiva 2/out","Open Lab Fisio Goiânia 9/out","13/out","—","17/out"],
+ [1,"Super Black ITH","Todas · Pico · lotes","Lista VIP 1–15/nov · Open Lab 6/nov","Alunos e ex-alunos 12–15/nov","16/nov","Neo 17/nov · biomédicos 20/nov · Black Friday 26/nov","30/nov"]
+];
+document.getElementById("t-camp").innerHTML=CAMP.map(function(c){return '<tr class="'+(c[0]?"hl":"")+'"><td><b>'+c[1]+'</b><span class="sm">'+c[2]+"</span></td><td>"+c[3]+"</td><td>"+c[4]+'</td><td class="n">'+c[5]+"</td><td>"+c[6]+'</td><td class="n">'+c[7]+"</td></tr>"}).join("");
+
+/* datas */
+var DT=[
+ [0,"18/1","seg","Esteticista","Abre a Semana da Estética e da Farmácia no Novos Preços."],
+ [0,"20/1","qua","Farmacêutico","Farmácia Clínica e Estética para farmacêuticos."],
+ [1,"12/5","qua","Enfermeiro","Abertura da Semana da Enfermagem, o maior pico do 1º semestre."],
+ [0,"20/5","qui","Técnico de enfermagem","Onda das especializações técnicas dentro da Semana."],
+ [0,"3/9","sex","Biólogo","Anúncio segmentado: biólogo também atua na estética."],
+ [1,"13/10","qua","Fisioterapeuta","Semana do Fisioterapeuta, 13 a 17/out."],
+ [0,"20/11","sáb","Biomédico","Onda Estética para biomédicos na Super Black."],
+ [0,"+13","datas","Datas da saúde","Dia da Mulher, Saúde, Parteira, Hospital, Agosto Dourado, Segurança do Paciente, Qualidade, Prematuridade e outras."]
+];
+document.getElementById("dates").innerHTML=DT.map(function(d){return '<div class="dt'+(d[0]?" pk":"")+'"><span class="d">'+d[1]+"<small>"+d[2]+"</small></span><h3>"+d[3]+"</h3><p>"+d[4]+"</p></div>"}).join("");
+
+/* eventos */
+var EV=[
+ ["10–11/mai","Jornada ITH de Enfermagem","Online, com certificado","Semana da Enfermagem"],
+ ["15 e 22/mai","Open Lab Semana da Enfermagem","Presencial GYN e BSB","Semana da Enfermagem"],
+ ["sáb 3/jul","Experiência ITH","Presencial GYN e BSB","Aniversário ITH"],
+ ["ter 27/jul","Live de aniversário com sorteio de bolsas","Online","Aniversário ITH"],
+ ["qua 15/set","Simpósio de Segurança do Paciente","Online, com certificado","72h Segurança do Paciente"],
+ ["2 e 9/out","Jornada de Fisio Intensiva e Open Lab Fisio","Online e presencial GYN","Semana do Fisioterapeuta"]
+];
+document.getElementById("t-ev").innerHTML=EV.map(function(e){return '<tr><td class="n">'+e[0]+"</td><td><b>"+e[1]+"</b></td><td>"+e[2]+"</td><td>"+e[3]+"</td></tr>"}).join("");
+
+/* regras */
+var RU=[
+ ["Só quatro picos de desconto","Novos Preços, Semana da Enfermagem, Aniversário e Super Black. É o que torna verdade o “não volta por esse preço”."],
+ ["Ofertas menores sem desconto geral","Turmas com bônus, 72h de um grupo de cursos e semana da profissão com condição só para ela."],
+ ["14 dias sem oferta","Depois de cada encerramento, duas semanas sem carrinho. Lista de aviso e conteúdo continuam."],
+ ["Lotes em todo pico","Lote 1 até o Open Lab, Lote 2 até a live tira-dúvidas, Lote 3 até o encerramento. A virada de lote é motivo de contato."],
+ ["Escada de preço","Super Black é o menor preço do ano. Aniversário e Enfermagem nunca abaixo dela; 72h nunca bate um pico."],
+ ["Todo pico tem Open Lab","O laboratório é o diferencial contra as EADs. Consultor no local e condição do lote no mesmo dia."],
+ ["Medir a base","Em cada evento, contar leads novos e antigos. Se os antigos subirem evento a evento, é hora de abrir públicos novos."],
+ ["SDR no ritmo do calendário","A cada campanha, atualizar a SDR do Instagram com o nome e o prazo da campanha, sem preço."]
+];
+document.getElementById("rules").innerHTML=RU.map(function(r,i){return '<div class="rule"><span class="k">'+String(i+1).padStart(2,"0")+"</span><h3>"+r[0]+"</h3><p>"+r[1]+"</p></div>"}).join("");
+
+/* intervalos */
+var MS=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+var GP=[["Novos Preços","p",0.82,7.67,35],["Turmas de abril","t",18.08,3.84,14],["72h Semana da Saúde","h",25.75,0.82,34],["Semana da Enfermagem","p",35.89,5.48,34],["Aniversário ITH","p",50.68,7.4,15],["72h Agosto Dourado","h",62.19,0.82,29],["72h Segurança do Paciente","h",70.96,0.82,23],["Semana do Fisioterapeuta","t",78.08,1.37,25],["Super Black (com alunos)","p",86.3,5.21,33]];
+var COL={p:"var(--verde)",t:"var(--azul)",h:"var(--mute)"};
+document.getElementById("gaps").innerHTML='<div class="gp-leg"><span><i style="background:var(--verde)"></i>Pico de desconto</span><span><i style="background:var(--azul)"></i>Turma ou semana da profissão</span><span><i style="background:var(--mute)"></i>Oferta de 72h</span><span style="margin-left:auto;color:var(--mute)">Dias sem oferta até a próxima</span></div><div class="gp-r" style="height:24px"><span></span><div class="gp-h">'+MS.map(function(m){return "<span>"+m+"</span>"}).join("")+"</div><span></span></div>"+GP.map(function(g){return '<div class="gp-r"><span class="gp-n">'+g[0]+'</span><div class="gp-t"><div class="gp-b" style="left:'+g[2]+"%;width:max(8px,"+g[3]+"%);background:"+COL[g[1]]+'"></div></div><span class="gp-g">'+g[4]+" dias</span></div>"}).join("")+'<p style="font:500 15px/1.3 var(--body);color:var(--dim);margin-top:6px">O intervalo da Super Black conta até o Novos Preços 2028, em 3/jan.</p>';
+
+/* calendários por frente */
+var LEG='<div class="legend"><span><i style="background:var(--base-ink)"></i>Aumento de base</span><span><i style="background:var(--azul-hi)"></i>Coordenação, Open Lab e live</span><span><i style="background:var(--sale)"></i>Evento de vendas</span><span><i style="background:var(--verde)"></i>Data da profissão</span><span><i style="background:var(--rev-ink);opacity:.55"></i>Perpétuo ou conteúdo</span></div>';
+var FR=[
+ {n:'Enfermagem',e:'Calendário 1 de 4',col:'var(--enf)',d:'Urgência e Emergência + UTI, Obstétrica, UTI Neo, Masters, Enfermagem do Trabalho e especializações técnicas. O maior público da ITH, com a Semana da Enfermagem como pico próprio.',m:[
+  ['Jan','Novos Preços · pico','hot',[['b','Lista de aviso desde 7/dez + Guia de salários 2027'],['c','Live “Tabela 2027” dom 3/jan'],['l','Abertura seg 4/jan · preço de 2026 · lotes'],['c','Live tira-dúvidas ter 26/jan'],['l','Encerramento dom 31/jan']]],
+  ['Fev','sem carrinho','quiet',[['r','Tabela 2027 a partir de 1/fev'],['b','Masterclasses de ECG, drogas vasoativas e gasometria a partir de 15/fev'],['r','Aula inaugural das turmas de fevereiro']]],
+  ['Mar','Turmas de abril','hot',[['d','Dia Internacional da Mulher 8/3'],['c','Aula aberta de Obstetrícia seg 8/mar'],['l','Abertura das turmas 8/mar · BLS de bônus'],['c','Open Lab GYN e BSB sáb 13/mar'],['l','Encerramento dom 21/mar']]],
+  ['Abr','','',[['d','Segurança e Saúde no Trabalho 28/4 · Enfermagem do Trabalho'],['b','Inscrições da Jornada de Enfermagem a partir de 19/abr'],['r','Perpétuo · iscas e SDR']]],
+  ['Mai','Semana da Enfermagem · pico','hot',[['b','Jornada ITH de Enfermagem 10–11/mai'],['l','Abertura qua 12/mai (Dia do Enfermeiro) · lotes'],['c','Open Lab GYN 15/mai e BSB 22/mai'],['d','Onda técnicos qui 20/mai (Dia do Técnico)'],['l','Live 26/mai · encerramento 31/mai']]],
+  ['Jun','sem carrinho','quiet',[['r','Sem oferta até 14/jun'],['b','Inscrições da Experiência ITH 14/jun–2/jul']]],
+  ['Jul','Aniversário · pico','hot',[['c','Experiência ITH (Open Lab) sáb 3/jul'],['l','Abertura seg 5/jul · lotes'],['c','Maratona de aulas 12–15/jul'],['c','Live com sorteio de bolsas ter 27/jul'],['l','Encerramento sáb 31/jul']]],
+  ['Ago','72h','hot',[['d','Agosto Dourado · Semana do Aleitamento'],['b','Aula aberta “Amamentação e Método Canguru” qua 4/ago'],['l','72h Agosto Dourado 16–18/ago · Obstétrica, Neo e técnicas'],['r','Aula inaugural das turmas de agosto']]],
+  ['Set','sem carrinho','quiet',[['d','Segurança do Paciente 17/9 · conteúdo'],['r','Perpétuo · casos clínicos e simulação']]],
+  ['Out','','quiet',[['d','Dia do Professor 15/10 · série com coordenadores'],['r','Perpétuo · iscas e SDR']]],
+  ['Nov','Super Black · pico','hot',[['b','Lista VIP 1–15/nov · Open Lab sáb 6/nov'],['c','Alunos e ex-alunos 12–15/nov · Masters e 2ª pós'],['l','Abertura ter 16/nov · lotes'],['d','Novembro Roxo 17/11 · onda Neo'],['l','Black Friday 26/nov · encerramento 30/nov']]],
+  ['Dez','base 2028','quiet',[['b','Lista Novos Preços 2028 a partir de 13/dez'],['r','Retrospectiva com alunos e professores']]]
+ ]},
+ {n:'Fisioterapia',e:'Calendário 2 de 4',col:'var(--fis)',d:'Fisio em UTI e Emergência Hospitalar e Fisio em Terapia Intensiva Neonatal e Pediátrica, turmas em Goiânia. Pico próprio na semana do Dia do Fisioterapeuta.',m:[
+  ['Jan','Novos Preços · pico','hot',[['b','Lista de aviso desde 7/dez'],['l','Abertura seg 4/jan · preço de 2026 · lotes'],['c','Live tira-dúvidas ter 26/jan'],['l','Encerramento dom 31/jan']]],
+  ['Fev','sem carrinho','quiet',[['r','Tabela 2027 a partir de 1/fev'],['b','Masterclass de Fisio na UTI a partir de 15/fev · Guia da Fisio UTI']]],
+  ['Mar','Turmas de abril','hot',[['l','Abertura das turmas 8/mar · BLS de bônus'],['c','Open Lab Goiânia sáb 13/mar'],['l','Encerramento dom 21/mar']]],
+  ['Abr','','quiet',[['r','Perpétuo · Guia da Fisio UTI e SDR'],['r','Conteúdo de casos de UTI']]],
+  ['Mai','','quiet',[['r','Sem oferta para fisio (mês da enfermagem)'],['r','Conteúdo: fisio e enfermagem na UTI']]],
+  ['Jun','sem carrinho','quiet',[['b','Inscrições da Experiência ITH 14/jun–2/jul']]],
+  ['Jul','Aniversário · pico','hot',[['c','Experiência ITH em Goiânia sáb 3/jul'],['l','Abertura seg 5/jul · lotes'],['c','Aula de Fisio na Maratona 12–15/jul'],['l','Encerramento sáb 31/jul']]],
+  ['Ago','','quiet',[['d','Agosto Dourado · conteúdo Fisio Neo'],['r','Perpétuo']]],
+  ['Set','','',[['b','Inscrições da Jornada de Fisioterapia Intensiva a partir de 20/set'],['r','Perpétuo']]],
+  ['Out','Semana do Fisio','hot',[['b','Jornada de Fisioterapia Intensiva sáb 2/out'],['c','Open Lab Fisio Goiânia sáb 9/out'],['d','Dia do Fisioterapeuta qua 13/out'],['l','Abertura 13/out · encerramento dom 17/out']]],
+  ['Nov','Super Black · pico','hot',[['b','Lista VIP · Open Lab sáb 6/nov'],['l','Super Black 16–30/nov · lotes'],['d','Dia Mundial da Prematuridade 17/11 · Fisio Neo']]],
+  ['Dez','base 2028','quiet',[['b','Lista Novos Preços 2028 a partir de 13/dez']]]
+ ]},
+ {n:'Estética',e:'Calendário 3 de 4',col:'var(--est)',d:'Saúde Estética Avançada, com entrada mensal e público multiprofissional: enfermeiros, farmacêuticos, biomédicos, fisioterapeutas, esteticistas e biólogos. Cada profissão entra pela sua data.',m:[
+  ['Jan','Novos Preços · pico','hot',[['l','Abertura seg 4/jan · preço de 2026'],['d','Dia do Esteticista 18/1'],['d','Dia do Farmacêutico 20/1'],['c','Semana da Estética e da Farmácia 18–22/jan'],['l','Encerramento dom 31/jan']]],
+  ['Fev','entrada mensal','quiet',[['r','Entrada mensal com tabela 2027'],['b','Isca Guia de ativos cosméticos']]],
+  ['Mar','entrada mensal','quiet',[['r','Entrada mensal'],['b','Isca Carreira na estética: quem pode atuar']]],
+  ['Abr','','quiet',[['b','Trilha de Estética na Jornada de Enfermagem · inscrições a partir de 19/abr'],['r','Entrada mensal']]],
+  ['Mai','onda enfermeiros','hot',[['l','Condição da Semana da Enfermagem para enfermeiros 12–31/mai'],['c','Open Lab na clínica-escola 15 e 22/mai']]],
+  ['Jun','sem carrinho','quiet',[['b','Inscrições da Experiência ITH 14/jun–2/jul']]],
+  ['Jul','Aniversário · pico','hot',[['c','Experiência ITH na clínica-escola sáb 3/jul'],['l','Aniversário 5–31/jul · lotes'],['c','Aula de Estética na Maratona 12–15/jul']]],
+  ['Ago','entrada mensal','quiet',[['r','Entrada mensal'],['r','Conteúdo de antes e depois com pacientes modelo']]],
+  ['Set','','',[['d','Dia do Biólogo 3/9 · anúncio segmentado'],['r','Entrada mensal']]],
+  ['Out','onda fisioterapeutas','hot',[['d','Dia do Fisioterapeuta 13/10'],['l','Condição para fisioterapeutas 13–17/out']]],
+  ['Nov','Super Black · pico','hot',[['c','Open Lab sáb 6/nov'],['l','Super Black 16–30/nov · lotes'],['d','Dia do Biomédico 20/11 · onda biomédicos']]],
+  ['Dez','base 2028','quiet',[['b','Lista Novos Preços 2028 a partir de 13/dez'],['r','Entrada mensal']]]
+ ]},
+ {n:'Online e gestão',e:'Calendário 4 de 4',col:'var(--onl)',d:'MBAs em SCIRAS, Gestão Hospitalar e Qualidade e Acreditação, Segurança do Paciente, Auditoria, Farmácia Clínica e técnicos 100% online. Venda perpétua para todo o Brasil, com duas 72h ligadas a datas da saúde.',m:[
+  ['Jan','Novos Preços · pico','hot',[['l','Abertura seg 4/jan · preço de 2026'],['d','Dia do Farmacêutico 20/1 · Farmácia Clínica'],['l','Encerramento dom 31/jan']]],
+  ['Fev','perpétuo','quiet',[['r','Perpétuo com tabela 2027']]],
+  ['Mar','','quiet',[['b','Conteúdo de gestão, qualidade e acreditação']]],
+  ['Abr','72h','hot',[['c','Live de carreira em gestão dom 4/abr'],['l','72h Semana da Saúde 5–7/abr'],['d','Dia Mundial da Saúde 7/4']]],
+  ['Mai','','',[['d','Higienização das Mãos 5/5 · MBA SCIRAS'],['d','Controle de Infecção Hospitalar 15/5'],['r','Perpétuo']]],
+  ['Jun','sem carrinho','quiet',[['b','Inscrições da Experiência ITH 14/jun–2/jul']]],
+  ['Jul','Aniversário · pico','hot',[['d','Dia do Hospital 2/7 · Gestão Hospitalar'],['l','Aniversário 5–31/jul · lotes'],['c','Aula de gestão na Maratona 12–15/jul']]],
+  ['Ago','','',[['b','Inscrições do Simpósio a partir de 30/ago'],['r','Perpétuo']]],
+  ['Set','72h','hot',[['b','Simpósio de Segurança do Paciente qua 15/set'],['d','Dia Mundial da Segurança do Paciente 17/9'],['l','72h 17–19/set']]],
+  ['Out','perpétuo','quiet',[['r','Perpétuo']]],
+  ['Nov','Super Black · pico','hot',[['d','Dia Mundial da Qualidade 11/11'],['l','Super Black 16–30/nov · lotes']]],
+  ['Dez','base 2028','quiet',[['b','Lista Novos Preços 2028 a partir de 13/dez']]]
+ ]}
+];
+function calSlide(f,sem){
+  var ms=f.m.slice(sem?6:0,sem?12:6);
+  return '<section class="slide"><div class="top"><span class="eyebrow" style="color:'+f.col+'">'+f.e+' · '+(sem?'2º':'1º')+' semestre</span>'+LOGO+'</div><div class="calhead in"><div><h2>'+f.n+' <span class="sem">· '+(sem?'2º':'1º')+' semestre</span></h2><p class="lead">'+f.d+'</p></div>'+LEG+'</div><div class="cal in" style="--d:1">'+ms.map(function(m){return '<div class="mc '+m[2]+'"><h4>'+m[0]+(m[1]?'<small>'+m[1]+'</small>':'')+'</h4>'+m[3].map(function(x){return '<div class="it '+x[0]+'"><i></i><span>'+x[1]+'</span></div>'}).join('')+'</div>'}).join('')+'</div><span class="num"></span></section>';
+}
+var UNI=[
+ [['Jan','Fev','Mar','Abr','Mai','Jun'],
+  ['Lista de aviso desde 7/dez · Guia de salários','Masterclasses a partir de 15','Masterclasses até 7','Inscrições da Jornada a partir de 19','Jornada de Enfermagem 10–11','Inscrições Experiência ITH 14/6–2/7'],
+  ['Live Tabela 2027 dia 3 · live 26','—','Aula aberta 8 · Open Lab 13','Live de gestão 4','Open Lab 15 e 22 · live 26','—'],
+  ['Novos Preços 4–31 · pico','sem carrinho · tabela 2027','Turmas de abril 8–21 · turma','72h Semana da Saúde 5–7','Semana da Enfermagem 12–31 · pico','sem carrinho'],
+  ['Esteticista 18 · Farmacêutico 20','—','Mulher 8','Saúde 7 · Trabalho 28','Parteira 5 · Enfermeiro 12 · Técnico 20','—']],
+ [['Jul','Ago','Set','Out','Nov','Dez'],
+  ['Experiência ITH 3','Aula de amamentação 4','Simpósio 15 · Jornada Fisio insc. 20','Jornada de Fisio Intensiva 2','Lista VIP 1–15 · Open Lab 6','Lista Novos Preços 2028 a partir de 13'],
+  ['Maratona 12–15 · live com sorteio 27','Live da Obstétrica 15','Encerramento do simpósio 15','Open Lab Fisio 9','Alunos e ex-alunos 12–15','Retrospectiva'],
+  ['Aniversário ITH 5–31 · pico','72h Agosto Dourado 16–18','72h Segurança do Paciente 17–19','Semana do Fisioterapeuta 13–17','Super Black 16–30 · pico','sem carrinho'],
+  ['Hospital 2','Agosto Dourado · Saúde 5 · Estudante 11','Biólogo 3 · Segurança do Paciente 17','Fisioterapeuta 13 · Professor 15','Qualidade 11 · Prematuridade 17 · Biomédico 20','—']]
+];
+var ROWS=[['Aumento de base','b','var(--base-ink)'],['Coordenação, Open Lab e live','c','var(--azul-hi)'],['Evento de vendas','l','var(--fg)'],['Datas da profissão e da saúde','d','var(--verde-hi)']];
+function uniSlide(u,sem){
+  var h='<section class="slide"><div class="top"><span class="eyebrow">As quatro frentes juntas · '+(sem?'2º':'1º')+' semestre</span>'+LOGO+'</div><div class="calhead in" style="margin-bottom:12px"><div><h2>Calendário <em>unificado</em> <span class="sem">· '+(sem?'2º':'1º')+' semestre</span></h2></div></div><div class="uni in" style="--d:1"><span></span>'+u[0].map(function(m){return '<span class="h">'+m+'</span>'}).join('');
+  ROWS.forEach(function(r,i){h+='<span class="rl" style="color:'+r[2]+'">'+r[0]+'</span>'+u[i+1].map(function(c){var k=(c==='—'||c.indexOf('sem carrinho')===0)?'q':r[1];return '<div class="cell '+k+'">'+c+'</div>'}).join('')});
+  return h+'</div><span class="num"></span></section>';
+}
+var html='';FR.forEach(function(f){html+=calSlide(f,0)+calSlide(f,1)});html+=uniSlide(UNI[0],0)+uniSlide(UNI[1],1);
+var host=document.getElementById("cal-slides");host.insertAdjacentHTML("beforebegin",html);host.remove();
+
+/* navegação */
+document.querySelectorAll(".slide .num").forEach(function(n,i){n.textContent=String(i+1).padStart(2,"0")});
+var S=[].slice.call(document.querySelectorAll(".slide")),cur=0,st=document.getElementById("stage");
+function fit(){var k=Math.min(innerWidth/1600,innerHeight/900);st.style.transform="translate("+((innerWidth-1600*k)/2)+"px,"+((innerHeight-900*k)/2)+"px) scale("+k+")"}
+function go(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach(function(s,j){s.classList.toggle("active",j===cur)});document.getElementById("prog").style.width=((cur+1)/S.length*100)+"%";try{if(location.hash!=="#s"+(cur+1))history.replaceState(null,"","#s"+(cur+1))}catch(e){}}
+addEventListener("resize",fit);fit();
+addEventListener("keydown",function(e){if(["ArrowRight","PageDown"," ","Enter"].indexOf(e.key)>-1){e.preventDefault();go(cur+1)}else if(["ArrowLeft","PageUp","Backspace"].indexOf(e.key)>-1){e.preventDefault();go(cur-1)}else if(e.key==="Home")go(0);else if(e.key==="End")go(S.length-1);else if(e.key==="f")toggleFs()});
+document.getElementById("viewport").addEventListener("click",function(e){go(e.clientX<innerWidth/3?cur-1:cur+1)});
+document.getElementById("prev").onclick=function(){go(cur-1)};
+document.getElementById("next").onclick=function(){go(cur+1)};
+function toggleFs(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(function(){})}catch(e){}}
+document.getElementById("fs").onclick=toggleFs;
+var tx=null;addEventListener("touchstart",function(e){tx=e.touches[0].clientX},{passive:true});
+addEventListener("touchend",function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)go(dx<0?cur+1:cur-1);tx=null});
+go((parseInt((location.hash||"").replace(/\D/g,""),10)||1)-1);
+})();
+</script>
+
+</body>
+</html>
