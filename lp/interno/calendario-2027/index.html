@@ -262,6 +262,8 @@ footer img{height:24px;width:auto}
       <li><b>Início das turmas híbridas</b> de 2027 por curso e polo, para casar as aberturas de turma (março, julho e novembro) com vagas reais.</li>
     </ul></div>
     <div class="box todo"><ul>
+      <li><b>Workshop na HOSPCOM (sáb 30/jan, São Paulo):</b> definir o tema e o curso que ele puxa.</li>
+      <li><b>Aula inaugural da turma de São Paulo:</b> definir o dia em março.</li>
       <li><b>Agenda dos laboratórios</b> de Goiânia e Brasília para os nove Open Labs (sábados).</li>
       <li><b>Congressos de enfermagem e estética</b> de 2027 em GO e DF para presença com estande.</li>
       <li><b>Datas estaduais</b> que diferem das nacionais (a Paraíba, por exemplo, tem um Dia do Esteticista próprio); para GO e DF valem as nacionais.</li>
@@ -374,9 +376,11 @@ document.getElementById("t-datas").innerHTML=DATAS.map(function(d){
 /* ---------- eventos ---------- */
 var EV=[
  ["dom 3/jan","Live “Tabela 2027: o que muda”","Online","Lista de aviso","Novos Preços 2027"],
+ ["sáb 30/jan","Workshop presencial na HOSPCOM · tema a definir","Presencial em São Paulo","Profissionais que visitam a feira","Turmas de São Paulo"],
  ["14–28/fev","Imersão ITH: um minicurso grátis em cada pós, com certificado","Online, inscrições 1–13/fev","Toda a base, por área","Turmas de abril"],
  ["22–25/fev","Lives tira-dúvidas da Imersão (uma por área)","Online, com a coordenação","Inscritos na Imersão","Turmas de abril"],
  ["sáb 13/mar","Open Lab · turmas de abril","Presencial GYN e BSB","Leads quentes da Imersão ITH","Turmas de abril"],
+ ["março (data a definir)","Aula inaugural da turma de São Paulo","Presencial em São Paulo","Alunos novos (conteúdo e prova social)","Perpétuo"],
  ["qua 7/abr","Live de revelação da Nova ITH","Online","Toda a base e alunos","Semana Nova ITH"],
  ["sáb 10/abr","Open House Nova ITH","Presencial GYN e BSB: polos com a marca nova e laboratório aberto","Toda a base","Semana Nova ITH"],
  ["seg 10 e ter 11/mai","Jornada ITH de Enfermagem","Online, grátis, com certificado","Enfermeiros, técnicos e graduandos dos últimos anos","Semana da Enfermagem"],
@@ -411,9 +415,9 @@ document.getElementById("rules").innerHTML=RULES.map(function(r,i){return '<div 
 
 /* ---------- meses ---------- */
 var M=[
- ["Janeiro",1,"Novos Preços 2027",[["Vendas","Preço de 2026 até dom 31/jan, lotes 1→3"],["Datas","Esteticista 18/1 e Farmacêutico 20/1: semana da Estética e da Farmácia"],["Base","Lista de aviso de dezembro e Guia de salários 2027"]]],
+ ["Janeiro",1,"Novos Preços 2027",[["Vendas","Preço de 2026 até dom 31/jan, lotes 1→3"],["Datas","Esteticista 18/1 e Farmacêutico 20/1: semana da Estética e da Farmácia"],["Base","Lista de aviso de dezembro e Guia de salários 2027"],["Evento","Workshop presencial na HOSPCOM, São Paulo, sáb 30/jan · tema a definir"]]],
  ["Fevereiro",0,"Imersão ITH",[["Base","Imersão ITH 14–28/fev: um minicurso grátis por pós, com certificado (inscrições 1–13/fev)"],["Lives","Tira-dúvidas por área 22–25/fev"],["Vendas","Sem oferta; tabela 2027 a partir de 1/fev"]]],
- ["Março",0,"Turmas de abril",[["Vendas","Abertura seg 8/mar, BLS de bônus, até dom 21/mar"],["Datas","Dia da Mulher 8/3 com aula aberta de Obstetrícia"],["Evento","Open Lab sáb 13/mar em GYN e BSB"]]],
+ ["Março",0,"Turmas de abril",[["Vendas","Abertura seg 8/mar, BLS de bônus, até dom 21/mar"],["Datas","Dia da Mulher 8/3 com aula aberta de Obstetrícia"],["Evento","Open Lab sáb 13/mar em GYN e BSB · aula inaugural da turma de São Paulo (data a definir)"]]],
  ["Abril",1,"Lançamento da Nova ITH",[["Evento","Live de revelação qua 7/abr · Open House nos polos sáb 10/abr"],["Vendas","Semana Nova ITH 7–11/abr, com bônus"],["Base","Inscrições da Jornada de Enfermagem a partir de 19/abr"],["Datas","Dia Mundial da Saúde 7/4 · Segurança no Trabalho 28/4"]]],
  ["Maio",1,"Semana da Enfermagem",[["Evento","Jornada online 10–11/mai · Open Lab 15 e 22/mai"],["Vendas","Abertura qua 12/mai, encerramento seg 31/mai"],["Datas","Parteira 5/5 · Enfermeiro 12/5 · Infecção Hospitalar 15/5 · Técnico 20/5"]]],
  ["Junho",0,"Pausa e aquecimento do aniversário",[["Vendas","Sem oferta até 14/jun; perpétuo"],["Base","Inscrições da Experiência ITH 14–30/jun"],["Conteúdo","Contagem regressiva e bastidores dos laboratórios"]]],
