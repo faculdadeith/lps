@@ -288,7 +288,7 @@ var LANES=[
 var ALL=["enf","fis","est","onl"];
 var BARS=[
  [ALL,"pico",[4,1],[31,1],"Novos Preços 2027"],
- [["enf","fis"],"base",[15,2],[7,3],"Masterclasses"],
+ [ALL,"base",[14,2],[28,2],"Imersão ITH"],
  [["enf","fis"],"turma",[8,3],[21,3],"Turmas de abril"],
  [["onl"],"72",[5,4],[7,4],"72h Saúde"],
  [["enf"],"base",[19,4],[11,5],"Jornada de Enfermagem"],
@@ -330,7 +330,7 @@ document.getElementById("gantt").innerHTML=g;
 var CH={pico:'<span class="chip c-pico">Pico · lotes</span>',turma:'<span class="chip c-turma">Turma · bônus</span>',prof:'<span class="chip c-turma">Semana da profissão</span>',h72:'<span class="chip c-72">72h</span>'};
 var CAMP=[
  ["pico","Novos Preços 2027","Preço de 2026 congelado até 31/jan; em 1/fev entra a tabela 2027. Onda Estética e Farmácia em 18–22/jan.","Todas","Lista de aviso a partir de 7/dez/2026 + isca Guia de salários da enfermagem 2027","Live “Tabela 2027: o que muda” dom 3/jan","seg 4/jan","Semana da Estética e da Farmácia 18–22/jan · live tira-dúvidas ter 26/jan","dom 31/jan"],
- ["turma","Turmas de abril","Abertura das turmas híbridas do 1º semestre, com BLS de bônus. Sem desconto.","Enfermagem · Fisio","Masterclasses online 15/fev–7/mar (ECG, drogas vasoativas, gasometria)","Aula aberta de Obstetrícia no Dia da Mulher, seg 8/mar","seg 8/mar","Open Lab Goiânia e Brasília sáb 13/mar","dom 21/mar"],
+ ["turma","Turmas de abril","Abertura das turmas híbridas do 1º semestre, com BLS de bônus. Sem desconto.","Enfermagem · Fisio","Imersão ITH 14–28/fev: minicurso grátis por pós, com certificado e live tira-dúvidas","Aula aberta de Obstetrícia no Dia da Mulher, seg 8/mar","seg 8/mar","Open Lab Goiânia e Brasília sáb 13/mar","dom 21/mar"],
  ["h72","72h Semana da Saúde","MBAs e pós 100% online em torno do Dia Mundial da Saúde.","Online e gestão","Conteúdo de gestão e qualidade em março","Live “carreira em gestão de saúde” dom 4/abr","seg 5/abr","—","qua 7/abr"],
  ["pico","Semana da Enfermagem","Maior público da ITH. Abertura no Dia do Enfermeiro, onda dos técnicos no Dia do Técnico.","Enfermagem · técnicos · Estética para enfermeiros","Jornada ITH de Enfermagem online e grátis, com certificado: inscrições 19/abr–9/mai, evento seg 10 e ter 11/mai","Encerramento da Jornada com a coordenação, ter 11/mai","qua 12/mai (Dia do Enfermeiro)","Open Lab GYN sáb 15/mai e BSB sáb 22/mai · onda técnicos qui 20/mai · live qua 26/mai","seg 31/mai"],
  ["pico","Aniversário ITH","Julho inteiro é mês de aniversário: pico para todas as frentes, com sorteio de bolsas entre os inscritos.","Todas","Inscrições na Experiência ITH 14–30/jun","Experiência ITH: Open Lab nos dois polos, sáb 3/jul","qui 1/jul · live de aniversário","Maratona de aulas de aniversário 12–15/jul · live com sorteio ter 27/jul","sáb 31/jul"],
@@ -374,8 +374,9 @@ document.getElementById("t-datas").innerHTML=DATAS.map(function(d){
 /* ---------- eventos ---------- */
 var EV=[
  ["dom 3/jan","Live “Tabela 2027: o que muda”","Online","Lista de aviso","Novos Preços 2027"],
- ["15/fev–7/mar","Masterclasses de enfermagem e fisio (ECG, drogas vasoativas, gasometria)","Online, com certificado","Enfermeiros, técnicos e fisios","Turmas de abril"],
- ["sáb 13/mar","Open Lab · turmas de abril","Presencial GYN e BSB","Leads quentes das masterclasses","Turmas de abril"],
+ ["14–28/fev","Imersão ITH: um minicurso grátis em cada pós, com certificado","Online, inscrições 1–13/fev","Toda a base, por área","Turmas de abril"],
+ ["22–25/fev","Lives tira-dúvidas da Imersão (uma por área)","Online, com a coordenação","Inscritos na Imersão","Turmas de abril"],
+ ["sáb 13/mar","Open Lab · turmas de abril","Presencial GYN e BSB","Leads quentes da Imersão ITH","Turmas de abril"],
  ["seg 10 e ter 11/mai","Jornada ITH de Enfermagem","Online, grátis, com certificado","Enfermeiros, técnicos e graduandos dos últimos anos","Semana da Enfermagem"],
  ["sáb 15/mai","Open Lab Semana da Enfermagem · Goiânia","Presencial, simulação realística","Inscritos da Jornada","Semana da Enfermagem"],
  ["sáb 22/mai","Open Lab Semana da Enfermagem · Brasília","Presencial, simulação realística","Inscritos da Jornada","Semana da Enfermagem"],
@@ -409,7 +410,7 @@ document.getElementById("rules").innerHTML=RULES.map(function(r,i){return '<div 
 /* ---------- meses ---------- */
 var M=[
  ["Janeiro",1,"Novos Preços 2027",[["Vendas","Preço de 2026 até dom 31/jan, lotes 1→3"],["Datas","Esteticista 18/1 e Farmacêutico 20/1: semana da Estética e da Farmácia"],["Base","Lista de aviso de dezembro e Guia de salários 2027"]]],
- ["Fevereiro",0,"Tabela nova e base para março",[["Vendas","Tabela 2027 a partir de 1/fev; 14 dias sem oferta"],["Base","Masterclasses online a partir de 15/fev"],["Alunos","Aula inaugural das turmas de fevereiro"]]],
+ ["Fevereiro",0,"Imersão ITH",[["Base","Imersão ITH 14–28/fev: um minicurso grátis por pós, com certificado (inscrições 1–13/fev)"],["Lives","Tira-dúvidas por área 22–25/fev"],["Vendas","Sem oferta; tabela 2027 a partir de 1/fev"]]],
  ["Março",0,"Turmas de abril",[["Vendas","Abertura seg 8/mar, BLS de bônus, até dom 21/mar"],["Datas","Dia da Mulher 8/3 com aula aberta de Obstetrícia"],["Evento","Open Lab sáb 13/mar em GYN e BSB"]]],
  ["Abril",0,"Saúde e aquecimento da enfermagem",[["Vendas","72h Semana da Saúde 5–7/abr (online e gestão)"],["Base","Inscrições da Jornada de Enfermagem a partir de 19/abr"],["Datas","Dia Mundial da Saúde 7/4 · Segurança no Trabalho 28/4"]]],
  ["Maio",1,"Semana da Enfermagem",[["Evento","Jornada online 10–11/mai · Open Lab 15 e 22/mai"],["Vendas","Abertura qua 12/mai, encerramento seg 31/mai"],["Datas","Parteira 5/5 · Enfermeiro 12/5 · Infecção Hospitalar 15/5 · Técnico 20/5"]]],
