@@ -84,8 +84,9 @@ h1 em,h2 em{font-style:normal;color:var(--verde)}
 .tl-t{position:relative;height:52px;border-radius:10px;background:var(--panel)}
 .tl-t .wk{position:absolute;top:0;bottom:0;background:rgba(125,155,255,.07)}
 .tl-t .gl{position:absolute;top:0;bottom:0;border-left:1px solid rgba(28,42,97,.8)}
-.ax{position:relative;height:30px}
-.ax span{position:absolute;top:6px;transform:translateX(-50%);font:700 14px/1 var(--label);color:var(--dim);font-variant-numeric:tabular-nums}
+.ax{position:relative;height:46px}
+.ax span{position:absolute;top:6px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;font:700 14px/1 var(--label);color:var(--dim);font-variant-numeric:tabular-nums}
+.ax small{font:600 11px/1 var(--body);letter-spacing:.01em;opacity:.85}
 .ax span.we{color:var(--azul-hi)}
 .it{position:absolute;top:9px;height:34px;border-radius:7px;display:flex;align-items:center;padding:0 10px;font:700 15px/1.1 var(--body);white-space:nowrap}
 .it.out{background:transparent!important;border:0!important;padding:0}
@@ -263,7 +264,7 @@ function monthSlide(i){
     h+='<div class="tl-r"><span class="tl-l">'+r[0]+'</span><div class="tl-t">'+grid(N,i)+lane(o[r[1]],N,r[1]==="b"?"b":r[1]==="c"?"c":r[1]==="d"?"d":"v").replace(/class="it v"/g,'class="it '+cls+'"').replace(/class="it b"/g,'class="it ib"').replace(/class="it c"/g,'class="it ic"').replace(/class="it d"/g,'class="it id"')+'</div></div>';
   });
   h+='<div class="tl-r"><span></span><div class="ax">';
-  for(var d=1;d<=N;d++){var wd=new Date(2027,i,d).getDay();h+='<span class="'+(wd===0||wd===6?"we":"")+'" style="left:'+((d-0.5)/N*100)+'%">'+d+'</span>';}
+  for(var d=1;d<=N;d++){var wd=new Date(2027,i,d).getDay();h+='<span class="'+(wd===0||wd===6?"we":"")+'" style="left:'+((d-0.5)/N*100)+'%">'+d+'<small>'+["dom","seg","ter","qua","qui","sex","sáb"][wd]+'</small></span>';}
   h+='</div></div></div>';
   h+='<div class="cards in" style="--d:2">'+o.cards.map(function(c){return '<div class="card"><span class="k">'+c[0]+'</span><p>'+c[1]+'</p></div>'}).join("")+'</div>';
   return h+'</div><span class="num"></span></section>';
