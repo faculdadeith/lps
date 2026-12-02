@@ -380,8 +380,8 @@
   /* parceiros: a faixa de logos vem com fundo branco; cinza + inversão + "screen" deixa as logos claras e some com o fundo no escuro */
   .parc{ margin-top:clamp(40px,5vw,70px) }
   .parc .rot{ margin-top:0 }
-  .parc .logos{ margin-top:26px; padding:clamp(20px,2.6vw,36px) clamp(14px,2vw,30px) }
-  .parc img{ width:100%; height:auto; filter:grayscale(1) invert(1) contrast(1.35) brightness(1.1); mix-blend-mode:screen; opacity:.9 }
+  .parc .logos{ background:#000; border:1px solid var(--line); margin-top:26px; padding:clamp(20px,2.6vw,36px) clamp(14px,2vw,30px) }
+  .parc img{ width:100%; height:auto; filter:grayscale(1) invert(1) contrast(1.35) brightness(1.1); opacity:.92 }
   .parc .p-mob{ display:none }
   @media (max-width:860px){ .parc .p-desk{ display:none } .parc .p-mob{ display:block } .parc .p-mob + .p-mob{ margin-top:14px } }
 </style>
@@ -495,7 +495,7 @@
     </div>
     <div class="parc rv">
       <div class="rot">Nossos parceiros</div>
-      <div class="logos vidro">
+      <div class="logos">
         <img class="p-desk" src="assets/parceiros/ith-parceiros.webp" alt="Parceiros da ITH: Hospital Israelita Albert Einstein, CRF-GO, Hospcom, Coren-GO, SUS e Governo de Goiás, Clínica São Marcelo, Extratos da Terra, Rennovari, Hospital e Maternidade Dona Íris, Hospital e Maternidade Municipal Célia Câmara e Laboratório Saúde" width="1200" height="316" loading="lazy" decoding="async">
         <img class="p-mob" src="assets/parceiros/ith-parceiros-1.webp" alt="Albert Einstein, CRF-GO, Hospcom, Coren-GO, SUS e Governo de Goiás" width="1000" height="135" loading="lazy" decoding="async">
         <img class="p-mob" src="assets/parceiros/ith-parceiros-2.webp" alt="Clínica São Marcelo, Extratos da Terra, Rennovari, Dona Íris, Célia Câmara e Laboratório Saúde" width="1000" height="135" loading="lazy" decoding="async">
