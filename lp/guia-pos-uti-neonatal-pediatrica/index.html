@@ -387,6 +387,21 @@
   /* o "h" de horas fica colado ao número no bloco do combo */
   .bls .quando b{ white-space:nowrap; padding-right:.14em; margin-right:-.14em }
   .bls .quando b small{ display:inline; margin:0 0 0 .04em; font-size:.5em; line-height:1; color:inherit }
+
+  /* ---------- 6c · professores ---------- */
+  .profs{ background:var(--bk-3) }
+  .profs .cab{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.7fr); gap:clamp(24px,5vw,80px); align-items:end }
+  .plist{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(14px,1.6vw,24px); margin-top:clamp(40px,5vw,70px) }
+  .prof{ background:var(--bk-2); border:1px solid var(--line); overflow:hidden; transition:transform .6s cubic-bezier(.2,.7,.2,1), border-color .4s }
+  .prof:hover{ transform:translateY(-6px); border-color:rgba(255,138,94,.85) }
+  .prof .ft{ aspect-ratio:4/5; background:#000; overflow:hidden }
+  .prof .ft img{ width:100%; height:100%; object-fit:cover; object-position:50% 18% }
+  .prof .tx{ padding:clamp(18px,2vw,26px) }
+  .prof h3{ font-size:clamp(26px,2.3vw,34px); color:#fff; line-height:.98 }
+  .prof .cg{ display:block; margin-top:8px; font-size:10px; font-weight:500; letter-spacing:.3em; text-transform:uppercase; color:var(--rd-3) }
+  .prof p{ margin-top:12px; font-size:14.5px; line-height:1.6 }
+  @media (max-width:1100px){ .plist{ grid-template-columns:repeat(2,minmax(0,1fr)) } }
+  @media (max-width:860px){ .profs .cab{ grid-template-columns:1fr } .plist{ grid-template-columns:1fr } .prof{ display:grid; grid-template-columns:120px 1fr } .prof .ft{ aspect-ratio:auto; height:100% } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -586,6 +601,20 @@
       <p class="lead rv">Registros das nossas aulas: alunos treinando em <strong>manequins neonatais</strong>, na <strong>incubadora</strong> e em <strong>simuladores</strong> do laboratório da ITH, com o professor ao lado.</p>
     </div>
     <div class="mural"><figure class="rv"><img src="assets/alunos/n01.webp" alt="Alunas com as mãos sobre o manequim neonatal, treinando os cuidados ao recém-nascido" width="720" height="960" loading="lazy" decoding="async"><figcaption><i>Aula prática</i>Cuidados ao recém-nascido</figcaption></figure><figure class="rv"><img src="assets/alunos/n02.webp" alt="Laboratório de simulação da ITH com incubadora, monitor e leitos" width="720" height="960" loading="lazy" decoding="async"><figcaption><i>Laboratório ITH</i>Simulação realística</figcaption></figure><figure class="rv"><img src="assets/alunos/n03.webp" alt="Alunas cuidando do manequim neonatal sobre a mesa de procedimentos" width="720" height="960" loading="lazy" decoding="async"><figcaption><i>Vivência clínica</i>Manejo do prematuro</figcaption></figure><figure class="rv"><img src="assets/alunos/n04.webp" alt="Alunas ventilando o simulador com bolsa-válvula-máscara" width="720" height="960" loading="lazy" decoding="async"><figcaption><i>Vivência clínica</i>Ventilação com ambu</figcaption></figure><figure class="rv"><img src="assets/alunos/n05.webp" alt="Aluna sorrindo sentada com o manequim de recém-nascido no colo" width="720" height="960" loading="lazy" decoding="async"><figcaption><i>Aula prática</i>Vínculo e aleitamento</figcaption></figure><figure class="rv"><img src="assets/alunos/n06.webp" alt="Mãos das alunas sobre o manequim neonatal durante a aula prática" width="720" height="960" loading="lazy" decoding="async"><figcaption><i>Simulação</i>Reanimação neonatal</figcaption></figure></div>
+  </div>
+</section>
+
+<!-- 6c · PROFESSORES -->
+<section class="profs" id="professores">
+  <div class="wrap">
+    <div class="cab">
+      <div class="rv">
+        <div class="kicker">Quem ensina</div>
+        <h2 class="v">Professores <span class="red">referência</span></h2>
+      </div>
+      <p class="lead rv">Profissionais que vivem a <strong>UTI neonatal e pediátrica</strong> no dia a dia e levam para a aula o que acontece de verdade no plantão.</p>
+    </div>
+    <div class="plist"><article class="prof rv"><div class="ft"><img src="assets/professores/paola.webp" alt="Foto de Paola Neves, professora da pós em UTI Neonatal e Pediátrica" loading="lazy" decoding="async"></div><div class="tx"><h3 class="v">Paola Neves</h3><span class="cg">Mestre · fisioterapeuta</span><p>Mais de 10 anos em fisioterapia hospitalar e reabilitação, com atuação em UTI adulto, neonatal e pediátrica, urgência e alta complexidade, com foco em suporte respiratório.</p></div></article><article class="prof rv"><div class="ft"><img src="assets/professores/jussara.webp" alt="Foto de Jussara Borges, professora da pós em UTI Neonatal e Pediátrica" loading="lazy" decoding="async"></div><div class="tx"><h3 class="v">Jussara Borges</h3><span class="cg">Especialista em enfermagem</span><p>Mais de 14 anos de experiência como enfermeira assistencial em UTIs neonatal e pediátrica, com supervisão e coordenação de enfermagem em UTI neonatal.</p></div></article><article class="prof rv"><div class="ft"><img src="assets/professores/thaynara.webp" alt="Foto de Thaynara Balbino, professora da pós em UTI Neonatal e Pediátrica" loading="lazy" decoding="async"></div><div class="tx"><h3 class="v">Thaynara Balbino</h3><span class="cg">Especialista em enfermagem</span><p>Atua há mais de cinco anos na enfermagem obstétrica e neonatal, com passagem por supervisão neonatal, coordenação cirúrgica e de UTI e gerência de enfermagem.</p></div></article><article class="prof rv"><div class="ft"><img src="assets/professores/sidney.webp" alt="Foto de Sidney Netto, professor da pós em UTI Neonatal e Pediátrica" loading="lazy" decoding="async"></div><div class="tx"><h3 class="v">Sidney Netto</h3><span class="cg">Especialista em tecnologia em saúde</span><p>Mais de 10 anos implementando e treinando equipes no uso de dispositivos médicos, com foco em segurança do paciente e consultoria a instituições de saúde.</p></div></article></div>
   </div>
 </section>
 
