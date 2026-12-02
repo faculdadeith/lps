@@ -27,6 +27,7 @@
   @font-face{ font-family:"Owners"; src:url(assets/owners/Owners-Medium.otf) format("opentype"); font-weight:500; font-display:swap }
   @font-face{ font-family:"Owners"; src:url(assets/owners/Owners-Bold.otf) format("opentype"); font-weight:700; font-display:swap }
   @font-face{ font-family:"Owners XNarrow"; src:url(assets/owners/Owners-XNarrow-XBlack.otf) format("opentype"); font-weight:400; font-display:swap }
+  @font-face{ font-family:"Owners XNarrow"; src:url(assets/owners/Owners-XNarrow-XBlackItalic.otf) format("opentype"); font-weight:400; font-style:italic; font-display:swap }
 
   :root{
     color-scheme: light only;
@@ -88,7 +89,8 @@
   .capa5{ --fs:clamp(64px,15.4vw,232px); --topo:calc(34px + var(--fs) * .2); position:relative; z-index:2; flex:1; width:100%; max-width:1240px; margin:0 auto; display:grid; grid-template-columns:1fr minmax(0,560px) 1fr; column-gap:clamp(14px,2.6vw,36px); padding-top:6px }
   .pre0{ grid-column:1/-1; grid-row:1; align-self:start; text-align:center; z-index:4; font-size:clamp(12px,1.1vw,15px); color:var(--rd-3); padding-top:8px }
   .palavra,.palavra2{ grid-column:1/-1; grid-row:1; align-self:start; text-align:center; white-space:nowrap; font-size:var(--fs); line-height:.98 }
-  .palavra{ margin-top:var(--topo); color:#fff; z-index:1 }
+  .palavra{ margin-top:var(--topo); color:#fff; z-index:1; font-style:italic }
+  .palavra .ch{ padding-right:.04em }
   .palavra2{ margin-top:calc(var(--topo) + var(--fs) * .96); z-index:3 }
   .sub0{ grid-column:1/-1; grid-row:1; align-self:start; z-index:4; text-align:center; margin-top:calc(var(--topo) + var(--fs) * 2.04); font-size:clamp(28px,3.2vw,48px); line-height:1; color:#fff; text-shadow:0 2px 20px rgba(0,0,0,.85) }
   .sub0 span{ color:var(--rd-2) }
