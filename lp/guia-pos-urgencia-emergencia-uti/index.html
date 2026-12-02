@@ -19,7 +19,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://mkt.faculdadeith.com.br/lp/guia-pos-urgencia-emergencia-uti/assets/og.jpg">
 <link rel="preload" href="assets/owners/Owners-XNarrow-XBlack.otf" as="font" type="font/otf" crossorigin>
-<link rel="preload" href="assets/samu-equipe.webp" as="image">
+<link rel="preload" href="assets/enfermeira-maca.webp" as="image">
+<link rel="preload" href="assets/corredor.webp" as="image">
 <style>
   /* Owners: a mesma família dos motions da ITH. "Owners" (largura normal) no texto; "Owners XNarrow" (condensada pesada) nos títulos */
   @font-face{ font-family:"Owners"; src:url(assets/owners/Owners-Light.otf) format("opentype"); font-weight:300; font-display:swap }
@@ -387,6 +388,21 @@
   /* o "h" de horas fica colado ao número no bloco do combo */
   .bls .quando b{ white-space:nowrap; padding-right:.14em; margin-right:-.14em }
   .bls .quando b small{ display:inline; margin:0 0 0 .04em; font-size:.5em; line-height:1; color:inherit }
+
+  /* ---------- capa em camadas: corredor ao fundo, URGÊNCIA atrás da enfermeira, EMERGÊNCIA e + UTI na frente ---------- */
+  .capa .fundo{ position:absolute; left:0; right:0; top:-40%; bottom:0; z-index:0; pointer-events:none; background:url(assets/corredor.webp) center 62%/cover no-repeat; filter:saturate(.5) brightness(.5) contrast(1.05) }
+  .capa .fundo::after{ content:""; position:absolute; inset:0; background:radial-gradient(62% 52% at 50% 58%,rgba(58,9,6,.25) 0%,rgba(7,7,7,.78) 78%),linear-gradient(180deg,rgba(7,7,7,.8) 0%,rgba(7,7,7,0) 34%,rgba(7,7,7,0) 64%,#030303 100%) }
+  .figura .arco{ display:none }
+  .figura .gente{ left:0; top:0; bottom:auto; width:100%; margin-left:0; -webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%); mask-image:linear-gradient(180deg,#000 80%,transparent 100%); filter:drop-shadow(0 34px 44px rgba(0,0,0,.65)) }
+  .figura .brilho{ top:42% }
+  .lado .data,.lado ul{ text-shadow:0 2px 14px rgba(0,0,0,.9) }
+  @media (min-width:861px){
+    .figura{ align-self:start; justify-self:center; width:155%; aspect-ratio:600/570; margin-top:calc(var(--topo) + var(--fs) * .5) }
+  }
+  @media (max-width:860px){
+    .figura{ width:118%; aspect-ratio:600/570; margin-top:calc(var(--topo) + var(--fs) * 1.25) }
+    .sub0{ z-index:5 }
+  }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -394,6 +410,7 @@
 
 <!-- 1 · CAPA -->
 <section class="capa" id="capa" data-n="01">
+  <div class="fundo" aria-hidden="true" data-rola="0.38"></div>
   <span class="ring a"></span><span class="ring c"></span>
   <svg class="ondas" viewBox="0 0 1640 420" preserveAspectRatio="none" aria-hidden="true" data-ondas="3"></svg>
   <header class="nav">
@@ -407,7 +424,7 @@
     <div class="figura">
       <span class="brilho" aria-hidden="true"></span>
       <span class="arco" aria-hidden="true"></span>
-      <img class="gente" src="assets/samu-equipe.webp" alt="Dupla do SAMU 192 de uniforme, em frente à ambulância com as luzes acesas" data-rola="0.24">
+      <img class="gente" src="assets/enfermeira-maca.webp" alt="Enfermeira de máscara e touca correndo pelo corredor do hospital empurrando a maca com um paciente em oxigênio" data-rola="0.06">
     </div>
     <div class="palavra2 v" aria-hidden="true" data-rola="-0.04"><span class="ch" style="--i:0">E</span><span class="ch" style="--i:1">m</span><span class="ch" style="--i:2">e</span><span class="ch" style="--i:3">r</span><span class="ch" style="--i:4">g</span><span class="ch" style="--i:5">ê</span><span class="ch" style="--i:6">n</span><span class="ch" style="--i:7">c</span><span class="ch" style="--i:8">i</span><span class="ch" style="--i:9">a</span></div>
     <p class="sub0 it" data-rola="-0.04"><span>+</span> UTI · duas pós em uma</p>
