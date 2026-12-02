@@ -379,6 +379,10 @@
   /* encontros: a data numa linha só e o mês sempre embaixo, igual em todos os cartões */
   .enc .data{ flex-direction:column; align-items:flex-start; gap:8px }
   .enc .data b,.enc .data span{ white-space:nowrap }
+
+  /* números do bloco da ITH também sem quebra; no celular ficam menores para caber na coluna */
+  .casa b{ white-space:nowrap }
+  @media (max-width:860px){ .casa b{ font-size:clamp(36px,11vw,48px) } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
