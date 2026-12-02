@@ -400,8 +400,12 @@
     .figura{ align-self:start; justify-self:center; width:155%; aspect-ratio:600/570; margin-top:calc(var(--topo) - var(--fs) * .27) }
   }
   @media (max-width:860px){
-    .figura{ width:118%; aspect-ratio:600/570; margin-top:calc(var(--topo) + var(--fs) * 1.25) }
+    /* no celular: título inteiro em cima, enfermeira logo abaixo do "+ UTI", maior e parada (só o corredor anda) */
+    .figura{ width:128%; aspect-ratio:600/570; margin-top:calc(var(--topo) + var(--fs) * 2.5) }
+    .figura .gente{ translate:none !important }
     .sub0{ z-index:5 }
+    .palavra2{ margin-top:calc(var(--topo) + var(--fs) * 1.02) }
+    .sub0{ margin-top:calc(var(--topo) + var(--fs) * 2.12) }
   }
 </style>
 <script>document.documentElement.classList.add('js')</script>
