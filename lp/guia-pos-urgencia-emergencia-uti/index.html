@@ -18,12 +18,15 @@
 <meta property="og:image:alt" content="Equipe do SAMU em frente à ambulância: guia da pós em Urgência, Emergência e UTI da ITH">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://mkt.faculdadeith.com.br/lp/guia-pos-urgencia-emergencia-uti/assets/og.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Anton nos títulos, Archivo no texto -->
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@300..700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/owners/Owners-XNarrow-XBlack.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="assets/samu-equipe.webp" as="image">
 <style>
+  /* Owners: a mesma família dos motions da ITH. "Owners" (largura normal) no texto; "Owners XNarrow" (condensada pesada) nos títulos */
+  @font-face{ font-family:"Owners"; src:url(assets/owners/Owners-Light.otf) format("opentype"); font-weight:300; font-display:swap }
+  @font-face{ font-family:"Owners"; src:url(assets/owners/Owners-Regular.otf) format("opentype"); font-weight:400; font-display:swap }
+  @font-face{ font-family:"Owners"; src:url(assets/owners/Owners-Medium.otf) format("opentype"); font-weight:500; font-display:swap }
+  @font-face{ font-family:"Owners"; src:url(assets/owners/Owners-Bold.otf) format("opentype"); font-weight:700; font-display:swap }
+  @font-face{ font-family:"Owners XNarrow"; src:url(assets/owners/Owners-XNarrow-XBlack.otf) format("opentype"); font-weight:400; font-display:swap }
 
   :root{
     color-scheme: light only;
@@ -31,18 +34,18 @@
     --bk:#070707; --bk-2:#111113; --bk-3:#030303; --rd:#E3241B; --rd-2:#FF4A3D; --rd-3:#FF8A7E; --rd-esc:#3A0806;
     --wh:#FFFFFF; --text:#B9B9C0; --line:rgba(227,36,27,.26); --line-2:rgba(255,255,255,.12);
     --pad:clamp(22px,5.2vw,92px);
-    --tit:"Anton","Impact",sans-serif;
-    --txt:"Archivo",system-ui,sans-serif;
+    --tit:"Owners XNarrow","Owners",sans-serif;
+    --txt:"Owners",system-ui,sans-serif;
     --verm:linear-gradient(100deg,#FF7468 0%,#E3241B 50%,#FF6A5D 100%);
   }
   *{ box-sizing:border-box; margin:0; padding:0 }
   html{ scroll-behavior:smooth; -webkit-text-size-adjust:100% }
-  body{ font-family:var(--txt); font-weight:300; color:var(--text); background:var(--bk-3); font-size:17px; line-height:1.7; overflow-x:hidden }
+  body{ font-family:var(--txt); font-weight:400; color:var(--text); background:var(--bk-3); font-size:18px; line-height:1.7; overflow-x:hidden }
   body::after{ content:""; position:fixed; inset:0; z-index:40; pointer-events:none; opacity:.08; mix-blend-mode:overlay; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E") }
   img{ display:block; max-width:100% }
   a{ color:inherit; text-decoration:none }
   ul{ list-style:none }
-  strong{ font-weight:500; color:var(--wh) }
+  strong{ font-weight:700; color:var(--wh) }
   .v{ font-family:var(--tit); font-weight:400; text-transform:uppercase; line-height:.98; letter-spacing:.01em }
   .it{ font-family:var(--tit); font-weight:400; text-transform:uppercase; letter-spacing:.01em }
   .red,.nums b,.dn,.frase .red,.dgrid article > b,.casa b,.prog b,.data b,.enc.fim b{ background:var(--verm); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent }
@@ -52,7 +55,7 @@
   .kicker,.rot,.grp,.leg,.pres,.nota,.lado ul,.pre0,.fecho .pre{ font-family:var(--txt); font-size:10.5px; font-weight:500; letter-spacing:.42em; text-transform:uppercase }
   .kicker{ color:var(--rd-2) }
   h2.v{ font-size:clamp(44px,6.4vw,100px); color:var(--wh); margin-top:20px }
-  .lead{ font-size:clamp(16px,1.3vw,18px); line-height:1.8; max-width:60ch }
+  .lead{ font-size:clamp(17px,1.4vw,20px); line-height:1.8; max-width:60ch }
   .lead + .lead{ margin-top:18px }
   .ring{ position:absolute; border:1px solid rgba(227,36,27,.2); border-radius:50%; pointer-events:none; z-index:1 }
   .logo{ display:block; width:96px; aspect-ratio:1177/662; background:#fff; -webkit-mask:url(assets/logo-ith.png) center/contain no-repeat; mask:url(assets/logo-ith.png) center/contain no-repeat }
@@ -82,17 +85,17 @@
   .nav nav a:hover{ border-color:var(--rd) }
   .nav .tag{ margin-left:auto; white-space:nowrap; display:flex; align-items:center; gap:10px; border:1px solid rgba(227,36,27,.6); color:#fff; padding:13px 22px; font-size:10px; font-weight:500; letter-spacing:.36em; text-transform:uppercase }
   .nav .tag::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--rd-2); box-shadow:0 0 12px var(--rd-2); animation:pisca 1.6s ease-in-out infinite }
-  .capa5{ --fs:clamp(56px,12.6vw,190px); --topo:calc(40px + var(--fs) * .22); position:relative; z-index:2; flex:1; width:100%; max-width:1240px; margin:0 auto; display:grid; grid-template-columns:1fr minmax(0,560px) 1fr; column-gap:clamp(14px,2.6vw,36px); padding-top:6px }
+  .capa5{ --fs:clamp(64px,15.4vw,232px); --topo:calc(34px + var(--fs) * .2); position:relative; z-index:2; flex:1; width:100%; max-width:1240px; margin:0 auto; display:grid; grid-template-columns:1fr minmax(0,560px) 1fr; column-gap:clamp(14px,2.6vw,36px); padding-top:6px }
   .pre0{ grid-column:1/-1; grid-row:1; align-self:start; text-align:center; z-index:4; font-size:clamp(12px,1.1vw,15px); color:var(--rd-3); padding-top:8px }
-  .palavra,.palavra2{ grid-column:1/-1; grid-row:1; align-self:start; text-align:center; white-space:nowrap; font-size:var(--fs); line-height:1.02 }
+  .palavra,.palavra2{ grid-column:1/-1; grid-row:1; align-self:start; text-align:center; white-space:nowrap; font-size:var(--fs); line-height:.98 }
   .palavra{ margin-top:var(--topo); color:#fff; z-index:1 }
-  .palavra2{ margin-top:calc(var(--topo) + var(--fs) * 1.1); z-index:3 }
-  .sub0{ grid-column:1/-1; grid-row:1; align-self:start; z-index:4; text-align:center; margin-top:calc(var(--topo) + var(--fs) * 2.3); font-size:clamp(26px,3vw,44px); line-height:1; color:#fff; text-shadow:0 2px 20px rgba(0,0,0,.85) }
+  .palavra2{ margin-top:calc(var(--topo) + var(--fs) * .96); z-index:3 }
+  .sub0{ grid-column:1/-1; grid-row:1; align-self:start; z-index:4; text-align:center; margin-top:calc(var(--topo) + var(--fs) * 2.04); font-size:clamp(28px,3.2vw,48px); line-height:1; color:#fff; text-shadow:0 2px 20px rgba(0,0,0,.85) }
   .sub0 span{ color:var(--rd-2) }
   .ch{ display:inline-block; opacity:0; transform:translateY(.3em); animation:sobe 1s cubic-bezier(.2,.7,.2,1) forwards; animation-delay:calc(var(--i) * 60ms + .15s) }
   /* o degradê só pinta dentro da caixa da letra: a folga em cima mantém o acento do Ê visível */
   .palavra2 .ch{ padding-top:.16em; margin-top:-.16em; background:var(--verm); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; animation-delay:calc(var(--i) * 60ms + .7s) }
-  .figura{ grid-column:2; grid-row:1; position:relative; z-index:2; align-self:end; aspect-ratio:1/1.1; margin-top:calc(var(--topo) + var(--fs) * 2.3) }
+  .figura{ grid-column:2; grid-row:1; position:relative; z-index:2; align-self:end; aspect-ratio:1/1.1; margin-top:calc(var(--topo) + var(--fs) * 2.1) }
   .figura .arco{ position:absolute; left:8%; right:8%; top:-16%; bottom:12%; border:1px solid rgba(255,74,61,.55); border-bottom:0; border-radius:999px 999px 0 0; opacity:0; animation:sobe 1.6s .4s cubic-bezier(.2,.7,.2,1) forwards }
   .figura .brilho{ position:absolute; left:50%; top:30%; width:120%; aspect-ratio:1; translate:-50% -50%; border-radius:50%; background:radial-gradient(closest-side,rgba(227,36,27,.4),rgba(227,36,27,0)) }
   .figura .gente{ position:absolute; left:50%; bottom:0; width:118%; max-width:none; margin-left:-59%; opacity:0; animation:sobe 1.4s .5s cubic-bezier(.2,.7,.2,1) forwards;
@@ -296,8 +299,8 @@
     .ring{ display:none } .fecho .ring.a{ display:block; width:120vw; height:120vw }
     .ondas{ width:220%; left:-60% }
     .capa{ min-height:0 }
-    .capa5{ --fs:clamp(50px,15vw,110px); --topo:40px; grid-template-columns:1fr; padding-top:12px }
-    .figura{ grid-column:1; width:90%; justify-self:center; margin-top:calc(var(--topo) + var(--fs) * 2.45) }
+    .capa5{ --fs:clamp(60px,19vw,132px); --topo:38px; grid-template-columns:1fr; padding-top:12px }
+    .figura{ grid-column:1; width:90%; justify-self:center; margin-top:calc(var(--topo) + var(--fs) * 2.2) }
     .sub0{ font-size:clamp(24px,7vw,34px) }
     .lado.e,.lado.d{ grid-row:auto; grid-column:1; justify-self:stretch; text-align:center; padding:22px 0 0 }
     .lado.d{ padding-bottom:52px }
