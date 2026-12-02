@@ -394,6 +394,10 @@
   /* números do bloco da ITH também sem quebra; no celular ficam menores para caber na coluna */
   .casa b{ white-space:nowrap }
   @media (max-width:860px){ .casa b{ font-size:clamp(36px,11vw,48px) } }
+
+  /* o "h" de horas fica colado ao número no bloco do combo */
+  .bls .quando b{ white-space:nowrap; padding-right:.14em; margin-right:-.14em }
+  .bls .quando b small{ margin-left:.04em }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
