@@ -52,7 +52,7 @@
   .red,.nums b,.dn,.frase .red,.dgrid article > b,.casa b,.prog b,.data b,.enc.fim b{ background:var(--verm); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent }
   /* destaque em degradê sempre em itálico; folga à direita para a última letra inclinada não ser cortada pelo recorte do degradê */
   .red,.nums b,.dn,.frase .red,.dgrid article > b,.casa b,.prog b,.data b,.enc.fim b,.palavra2{ font-style:italic }
-  .red,.nums b,.dn,.dgrid article > b,.casa b,.prog b,.data b,.enc.fim b,.palavra2 .ch:last-child{ padding-right:.08em }
+  .red,.nums b,.dn,.dgrid article > b,.casa b,.prog b,.data b,.enc.fim b{ padding-right:.08em }
 
   section{ position:relative; padding:clamp(72px,10vw,150px) var(--pad); overflow:hidden }
   .wrap{ max-width:1240px; margin:0 auto; position:relative; z-index:2 }
@@ -100,6 +100,8 @@
   .ch{ display:inline-block; opacity:0; transform:translateY(.3em); animation:sobe 1s cubic-bezier(.2,.7,.2,1) forwards; animation-delay:calc(var(--i) * 60ms + .15s) }
   /* o degradê só pinta dentro da caixa da letra: a folga em cima mantém o acento do Ê visível */
   .palavra2 .ch{ padding-top:.16em; margin-top:-.16em; background:var(--verm); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; animation-delay:calc(var(--i) * 60ms + .7s) }
+  /* folga em volta de cada letra da capa: o degradê só pinta dentro da caixa, então cedilha (Ç), acentos e pontas inclinadas do itálico precisam caber nela; a margem negativa mantém o espaçamento */
+  .palavra2 .ch{ padding:.16em .14em .26em .08em; margin:-.16em -.14em -.26em -.08em }
   .figura{ grid-column:2; grid-row:1; position:relative; z-index:2; align-self:end; aspect-ratio:1/1.1; margin-top:calc(var(--topo) + var(--fs) * 2.1) }
   .figura .arco{ position:absolute; left:8%; right:8%; top:-16%; bottom:12%; border:1px solid rgba(162,103,255,.55); border-bottom:0; border-radius:999px 999px 0 0; opacity:0; animation:sobe 1.6s .4s cubic-bezier(.2,.7,.2,1) forwards }
   .figura .brilho{ position:absolute; left:50%; top:30%; width:120%; aspect-ratio:1; translate:-50% -50%; border-radius:50%; background:radial-gradient(closest-side,rgba(122,47,224,.4),rgba(122,47,224,0)) }
