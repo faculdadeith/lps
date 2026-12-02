@@ -407,6 +407,9 @@
     .palavra2{ margin-top:calc(var(--topo) + var(--fs) * 1.02) }
     .sub0{ margin-top:calc(var(--topo) + var(--fs) * 2.12) }
   }
+
+  /* o zoom cresce a partir do centro da enfermeira, um pouco abaixo do rosto */
+  .figura{ transform-origin:58% 42%; will-change:scale }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -705,6 +708,11 @@
   var rl=[].slice.call(document.querySelectorAll('[data-rola]')), tick=false;
   function rola(){ tick=false; var y=Math.min(scrollY,innerHeight*1.4); rl.forEach(function(el){ el.style.translate='0 '+(y*parseFloat(el.dataset.rola)).toFixed(1)+'px' }) }
   if(!red && rl.length){ addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(rola) } },{passive:true}); rola() }
+  // zoom da enfermeira: conforme a página desce, ela cresce como se viesse com a maca em direção a quem lê
+  var fig=document.querySelector('.figura'), capa=document.getElementById('capa'), ztick=false;
+  function zoom(){ ztick=false; var h=capa.offsetHeight||innerHeight, p=Math.max(0,Math.min(1,scrollY/(h*.75))), k=1-Math.pow(1-p,2);
+    fig.style.scale=(1+k*(innerWidth<861?.55:.35)).toFixed(4) }
+  if(!red && fig && capa){ addEventListener('scroll',function(){ if(!ztick){ ztick=true; requestAnimationFrame(zoom) } },{passive:true}); addEventListener('resize',zoom); zoom() }
 })();
 </script>
 </body>
