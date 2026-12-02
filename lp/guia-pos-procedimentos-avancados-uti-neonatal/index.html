@@ -52,7 +52,9 @@
   .red,.nums b,.dn,.frase .red,.dgrid article > b,.casa b,.prog b,.data b,.enc.fim b{ background:var(--verm); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent }
   /* destaque em degradê sempre em itálico; folga à direita para a última letra inclinada não ser cortada pelo recorte do degradê */
   .red,.nums b,.dn,.frase .red,.dgrid article > b,.casa b,.prog b,.data b,.enc.fim b,.palavra2{ font-style:italic }
-  .red,.nums b,.dn,.dgrid article > b,.casa b,.prog b,.data b,.enc.fim b{ padding-right:.08em }
+  .red{ padding:.1em .14em .14em .08em; margin:0 -.14em 0 -.08em }
+  .nums b,.dn,.casa b,.prog b,.data b,.enc.fim b{ padding-left:.08em; padding-right:.14em; margin-left:-.08em; margin-right:-.14em }
+  .dgrid article > b{ padding-left:.08em; padding-right:.14em }
 
   section{ position:relative; padding:clamp(72px,10vw,150px) var(--pad); overflow:hidden }
   .wrap{ max-width:1240px; margin:0 auto; position:relative; z-index:2 }
