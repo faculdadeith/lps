@@ -233,6 +233,17 @@
   .js .disc.rv:nth-child(even){ transition-delay:.1s, .1s, 0s, 0s }
   .js .disc.rv.on{ opacity:1; transform:none }
 
+  /* ---------- 6b · alunos na prática (mural) ---------- */
+  .alunos{ background:linear-gradient(180deg,#0E0505 0%,var(--bk-3) 100%) }
+  .alunos .cab{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.7fr); gap:clamp(24px,5vw,80px); align-items:end }
+  .mural{ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:clamp(10px,1.2vw,18px); margin-top:clamp(40px,5vw,70px); padding-bottom:36px }
+  .mural figure{ position:relative; margin:0; aspect-ratio:3/4; overflow:hidden; border:1px solid rgba(227,36,27,.3); background:var(--bk-2) }
+  .mural figure:nth-child(even){ translate:0 36px }
+  .mural img{ display:block; width:100%; height:100%; object-fit:cover; transition:transform 1.2s cubic-bezier(.2,.7,.2,1) }
+  .mural figure:hover img{ transform:scale(1.06) }
+  .mural figcaption{ position:absolute; left:0; right:0; bottom:0; padding:38px 12px 12px; font-size:12px; line-height:1.3; font-weight:500; color:#fff; background:linear-gradient(180deg,rgba(3,3,3,0) 0%,rgba(3,3,3,.88) 62%) }
+  .mural figcaption i{ display:block; font-style:normal; font-size:8.5px; font-weight:500; letter-spacing:.26em; text-transform:uppercase; color:var(--rd-3); margin-bottom:4px }
+
   /* ---------- 7 · encontros ---------- */
   .encontros{ background:var(--bk-3) }
   .encontros .cab{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.7fr); gap:clamp(24px,5vw,80px); align-items:end }
@@ -328,11 +339,16 @@
     .disc:hover{ padding-left:0; padding-right:0; background:none }
     .ciclo{ grid-template-columns:1fr }
     .encs{ grid-template-columns:1fr }
+    .alunos .cab{ grid-template-columns:1fr }
+    .mural{ display:flex; gap:12px; margin:34px calc(var(--pad) * -1) 0; padding:0 var(--pad) 6px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none }
+    .mural::-webkit-scrollbar{ display:none }
+    .mural figure{ flex:0 0 66%; scroll-snap-align:center } .mural figure:nth-child(even){ translate:none }
+    .mural figcaption{ font-size:14px; padding:44px 16px 14px } .mural figcaption i{ font-size:9.5px }
     .enc{ min-height:0 }
     .enc.fim{ flex-direction:column; text-align:center; gap:6px }
     .bls{ grid-template-columns:1fr; text-align:left } .bls .quando{ text-align:left } .bls .bonus{ justify-self:start }
   }
-  @media (min-width:861px) and (max-width:1100px){ .encs{ grid-template-columns:1fr 1fr } }
+  @media (min-width:861px) and (max-width:1100px){ .encs{ grid-template-columns:1fr 1fr } .mural{ grid-template-columns:repeat(3,minmax(0,1fr)) } .mural figure:nth-child(even){ translate:none } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -511,6 +527,20 @@
         <li><b>Sempre</b>As disciplinas giram: você entra no mês em que está e completa a grade no próximo ciclo.</li>
       </ul>
     </div>
+  </div>
+</section>
+
+<!-- 6b · ALUNOS -->
+<section class="alunos" id="alunos">
+  <div class="wrap">
+    <div class="cab">
+      <div class="rv">
+        <div class="kicker">Por dentro das aulas</div>
+        <h2 class="v">Nossos alunos <span class="red">na prática</span></h2>
+      </div>
+      <p class="lead rv">Registros dos nossos encontros: alunos treinando a conduta em <strong>simuladores</strong> e <strong>pacientes modelo</strong>, com o professor ao lado.</p>
+    </div>
+    <div class="mural"><figure class="rv"><img src="assets/alunos/u01.webp" alt="Aluno de jaleco ITH fazendo compressões torácicas no simulador" width="720" height="960" loading="lazy" decoding="async"><figcaption><i>Aula prática</i>RCP no simulador</figcaption></figure><figure class="rv"><img src="assets/alunos/u02.webp" alt="Professor conduzindo atendimento no simulador monitorado, com a turma observando" width="720" height="960" loading="lazy" decoding="async"><figcaption><i>Simulação realística</i>Paciente crítico no monitor</figcaption></figure><figure class="rv"><img src="assets/alunos/u03.webp" alt="Professora e aluno posicionando os eletrodos do ECG em paciente modelo" width="720" height="960" loading="lazy" decoding="async"><figcaption><i>Aula prática</i>ECG em paciente modelo</figcaption></figure><figure class="rv"><img src="assets/alunos/u04.webp" alt="Alunas imobilizando paciente na prancha rígida durante a aula de APH" width="720" height="960" loading="lazy" decoding="async"><figcaption><i>Vivência clínica · APH</i>Imobilização em prancha</figcaption></figure><figure class="rv"><img src="assets/alunos/u05.webp" alt="Alunas ventilando o simulador com bolsa-válvula-máscara" width="720" height="960" loading="lazy" decoding="async"><figcaption><i>Vivência clínica</i>Ventilação com ambu</figcaption></figure><figure class="rv"><img src="assets/alunos/u06.webp" alt="Professor demonstrando o uso do DEA para a turma" width="720" height="960" loading="lazy" decoding="async"><figcaption><i>Aula prática</i>DEA e RCP com a turma</figcaption></figure></div>
   </div>
 </section>
 
