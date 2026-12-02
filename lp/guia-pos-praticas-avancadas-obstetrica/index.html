@@ -50,6 +50,9 @@
   .v{ font-family:var(--tit); font-weight:400; text-transform:uppercase; line-height:.98; letter-spacing:.01em }
   .it{ font-family:var(--tit); font-weight:400; text-transform:uppercase; letter-spacing:.01em }
   .red,.nums b,.dn,.frase .red,.dgrid article > b,.casa b,.prog b,.data b,.enc.fim b{ background:var(--verm); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent }
+  /* destaque em degradê sempre em itálico; folga à direita para a última letra inclinada não ser cortada pelo recorte do degradê */
+  .red,.nums b,.dn,.frase .red,.dgrid article > b,.casa b,.prog b,.data b,.enc.fim b,.palavra2{ font-style:italic }
+  .red,.nums b,.dn,.dgrid article > b,.casa b,.prog b,.data b,.enc.fim b,.palavra2 .ch:last-child{ padding-right:.08em }
 
   section{ position:relative; padding:clamp(72px,10vw,150px) var(--pad); overflow:hidden }
   .wrap{ max-width:1240px; margin:0 auto; position:relative; z-index:2 }
