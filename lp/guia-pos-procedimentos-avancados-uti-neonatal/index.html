@@ -384,6 +384,10 @@
   .parc img{ width:100%; height:auto; filter:grayscale(1) invert(1) contrast(1.35) brightness(1.1); opacity:.92 }
   .parc .p-mob{ display:none }
   @media (max-width:860px){ .parc .p-desk{ display:none } .parc .p-mob{ display:block } .parc .p-mob + .p-mob{ margin-top:14px } }
+
+  /* encontros: a data numa linha só e o mês sempre embaixo, igual em todos os cartões */
+  .enc .data{ flex-direction:column; align-items:flex-start; gap:8px }
+  .enc .data b,.enc .data span{ white-space:nowrap }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
