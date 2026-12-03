@@ -413,6 +413,9 @@
 
   /* parada, o título fica por cima; quando ela começa a vir na direção de quem lê, passa na frente do texto */
   .capa.perto .figura{ z-index:6 }
+
+  /* 2027 da capa: sem sombra no degradê (a sombra escurecia o número) e com brilho vermelho vivo */
+  .lado .data b{ text-shadow:none; background:linear-gradient(100deg,#FF8A7E 0%,#FF3B2E 45%,#FF6A5D 100%); -webkit-background-clip:text; background-clip:text; filter:drop-shadow(0 0 18px rgba(255,59,46,.45)) }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -439,7 +442,7 @@
     <div class="palavra2 v" aria-hidden="true" data-rola="-0.04"><span class="ch" style="--i:0">E</span><span class="ch" style="--i:1">m</span><span class="ch" style="--i:2">e</span><span class="ch" style="--i:3">r</span><span class="ch" style="--i:4">g</span><span class="ch" style="--i:5">ê</span><span class="ch" style="--i:6">n</span><span class="ch" style="--i:7">c</span><span class="ch" style="--i:8">i</span><span class="ch" style="--i:9">a</span></div>
     <p class="sub0 it" data-rola="-0.04"><span>+</span> UTI · duas pós em uma</p>
     <div class="lado e">
-      <div class="data"><b class="red">2027</b>Turma Goiânia · GO</div>
+      <div class="data"><b class="red">2027</b>Turmas Goiânia · GO<br>e Brasília · DF</div>
     </div>
     <div class="lado d">
       <ul><li>880 horas</li><li>Híbrido</li><li>Dupla certificação</li></ul>
@@ -548,7 +551,7 @@
           <div><b class="v red">880</b>horas</div>
           <div><b class="v red">15</b>disciplinas</div>
           <div><b class="v red">Ao vivo</b>aulas com foco na prática</div>
-          <div><b class="v red">Presencial</b>Goiânia · GO</div>
+          <div><b class="v red">Presencial</b>Goiânia e Brasília</div>
         </div>
         <p class="nota">Encontros no fim de semana, para caber na escala</p>
       </div>
@@ -625,7 +628,7 @@
         <div class="kicker">Mão na massa</div>
         <h2 class="v">Encontros presenciais</h2>
       </div>
-      <p class="lead rv">Uma vez a cada dois meses você vem a <strong>Goiânia</strong> para a aula presencial, depois das aulas ao vivo da disciplina. Cinco deles têm <strong>vivência clínica</strong> em simulação realística.</p>
+      <p class="lead rv">Uma vez a cada dois meses você vai a <strong>Goiânia</strong> ou a <strong>Brasília</strong> para a aula presencial, depois das aulas ao vivo da disciplina. Cinco deles têm <strong>vivência clínica</strong> em simulação realística.</p>
     </div>
     <div class="encs">
 <article class="enc rv"><div class="ph"><img src="assets/encontros/jan.webp" alt="Professor conduzindo atendimento ao paciente crítico no simulador monitorado" width="800" height="640" loading="lazy" decoding="async"></div><div class="corpo"><div class="data"><b class="v">23/01</b><span>Presencial · 2027</span></div><h3 class="v">PICC: cateter central de inserção periférica</h3><div class="quando">Aulas ao vivo <em>22 e 23/01</em></div></div></article>
@@ -634,7 +637,7 @@
 <article class="enc rv"><div class="ph"><img src="assets/encontros/jul.webp" alt="Alunas ventilando o simulador com bolsa-válvula-máscara" width="800" height="640" loading="lazy" decoding="async"><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">17/07</b><span>Presencial · 2027</span></div><h3 class="v">Ventilação mecânica e distúrbios respiratórios</h3><div class="quando">Aulas ao vivo <em>09 e 10/07</em></div></div></article>
 <article class="enc rv"><div class="ph"><img src="assets/encontros/set.webp" alt="Professor demonstrando o DEA para a turma" width="800" height="640" loading="lazy" decoding="async"><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">18/09</b><span>Presencial · 2027</span></div><h3 class="v">Equipamentos em U/E e UTI: práticas avançadas</h3><div class="quando">Aulas ao vivo <em>10 e 11/09</em></div></div></article>
 <article class="enc rv"><div class="ph"><img src="assets/encontros/nov.webp" alt="Paciente imobilizado na prancha com proteção da coluna" width="800" height="640" loading="lazy" decoding="async"><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">06/11</b><span>Presencial · 2027</span></div><h3 class="v">Emergências neurológicas: crânio e coluna</h3><div class="quando">Aulas ao vivo <em>05/11</em></div></div></article>
-<div class="enc fim rv"><b class="v">6</b><span>encontros presenciais em Goiânia em 2027<br>5 com vivência clínica</span></div>
+<div class="enc fim rv"><b class="v">6</b><span>encontros presenciais em 2027<br>5 com vivência clínica</span></div>
     </div>
     <div class="bls rv">
       <span class="bonus">Bônus</span>
