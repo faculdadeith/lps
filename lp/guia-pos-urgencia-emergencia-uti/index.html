@@ -401,6 +401,8 @@
   .lado .data,.lado ul{ text-shadow:0 2px 14px rgba(0,0,0,.9) }
   @media (min-width:861px){
     .figura{ align-self:start; justify-self:center; width:155%; aspect-ratio:600/570; margin-top:calc(var(--topo) - var(--fs) * .27) }
+    /* 2027 e a ficha do curso começam abaixo do EMERGÊNCIA, na linha do subtítulo: nunca encostam nos títulos */
+    .lado{ align-self:start; padding-bottom:0; margin-top:calc(var(--topo) + var(--fs) * 2.04 + 10px) }
   }
   @media (max-width:860px){
     /* no celular: título inteiro em cima, enfermeira logo abaixo do "+ UTI", maior e parada (só o corredor anda) */
