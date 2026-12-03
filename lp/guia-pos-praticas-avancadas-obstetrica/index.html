@@ -398,6 +398,10 @@
   /* o "h" de horas fica colado ao número no bloco do combo */
   .bls .quando b{ white-space:nowrap; padding-right:.14em; margin-right:-.14em }
   .bls .quando b small{ display:inline; margin:0 0 0 .04em; font-size:.5em; line-height:1; color:inherit }
+
+  /* sinal de + entre as duas pós que se somam */
+  .eixos{ position:relative }
+  .eixos .mais{ position:absolute; z-index:2; left:50%; top:50%; translate:-50% -50%; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:var(--rd); color:#fff; font-family:var(--tit); font-size:30px; line-height:1; box-shadow:0 0 0 6px var(--bk),0 0 22px rgba(0,0,0,.5) }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -467,7 +471,7 @@
         <h2 class="v">A segunda etapa da <span class="red">sua obstetrícia</span></h2>
         <p class="lead" style="margin-top:28px">Esta pós é para quem <strong>já concluiu a Pós em Enfermagem Obstétrica</strong> ou está terminando. As duas juntas formam a sua formação completa, com duas certificações.</p>
         <div class="eixos">
-          <article class="vidro"><b class="v red">600<small>h</small></b><span>Enfermagem Obstétrica</span><p>A base: pré-natal, parto humanizado, emergências obstétricas e estágios.</p></article>
+          <article class="vidro"><b class="v red">600<small>h</small></b><span>Enfermagem Obstétrica</span><p>A base: pré-natal, parto humanizado, emergências obstétricas e estágios.</p></article><span class="mais" aria-hidden="true">+</span>
           <article class="vidro"><b class="v red">360<small>h</small></b><span>Práticas Avançadas</span><p>Prematuridade, neonatal, consultório, ultrassom, placenta e amamentação.</p></article>
         </div>
       </div>

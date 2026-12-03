@@ -398,6 +398,10 @@
   /* o "h" de horas fica colado ao número no bloco do combo */
   .bls .quando b{ white-space:nowrap; padding-right:.14em; margin-right:-.14em }
   .bls .quando b small{ display:inline; margin:0 0 0 .04em; font-size:.5em; line-height:1; color:inherit }
+
+  /* sinal de + entre as duas pós que se somam */
+  .eixos{ position:relative }
+  .eixos .mais{ position:absolute; z-index:2; left:50%; top:50%; translate:-50% -50%; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:var(--rd); color:#fff; font-family:var(--tit); font-size:30px; line-height:1; box-shadow:0 0 0 6px var(--bk),0 0 22px rgba(0,0,0,.5) }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -462,7 +466,7 @@
         <div class="kicker">Sobre a pós-graduação</div>
         <h2 class="v">A segunda etapa da <span class="red">sua UTI neo</span></h2>
         <p class="lead" style="margin-top:28px">Esta pós é para quem <strong>já concluiu a Pós em UTI Neonatal e Pediátrica</strong> ou está concluindo o módulo complementar. As duas juntas formam a sua formação completa, com duas certificações.</p>
-        <div class="eixos"><article class="vidro"><b class="v red">440<small>h</small></b><span>UTI Neonatal e Pediátrica</span><p>A base: terapia intensiva neonatal, ventilação mecânica, PICC, urgência neopediátrica e assistência ao RN.</p></article><article class="vidro"><b class="v red">360<small>h</small></b><span>Procedimentos Avançados</span><p>Prematuridade, reanimação, PICC por USG, Canguru, hemodinâmica e amamentação.</p></article></div>
+        <div class="eixos"><article class="vidro"><b class="v red">440<small>h</small></b><span>UTI Neonatal e Pediátrica</span><p>A base: terapia intensiva neonatal, ventilação mecânica, PICC, urgência neopediátrica e assistência ao RN.</p></article><span class="mais" aria-hidden="true">+</span><article class="vidro"><b class="v red">360<small>h</small></b><span>Procedimentos Avançados</span><p>Prematuridade, reanimação, PICC por USG, Canguru, hemodinâmica e amamentação.</p></article></div>
       </div>
       <figure class="monitor rv" aria-label="Monitor neonatal com o traçado do ECG correndo">
         <span class="grade-mon"></span>

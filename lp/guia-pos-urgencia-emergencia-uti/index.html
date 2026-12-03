@@ -421,6 +421,10 @@
   .capa.perto .lado{ z-index:7 }
 
   .lado .data .nw{ white-space:nowrap }
+
+  /* sinal de + entre as duas pós que se somam */
+  .eixos{ position:relative }
+  .eixos .mais{ position:absolute; z-index:2; left:50%; top:50%; translate:-50% -50%; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:var(--rd); color:#fff; font-family:var(--tit); font-size:30px; line-height:1; box-shadow:0 0 0 6px var(--bk),0 0 22px rgba(0,0,0,.5) }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -491,7 +495,7 @@
         <h2 class="v">Duas pós em <span class="red">uma jornada</span></h2>
         <p class="lead" style="margin-top:28px">Você estuda <strong>Urgência e Emergência</strong> e <strong>Terapia Intensiva</strong> no mesmo percurso: do atendimento pré-hospitalar e da sala vermelha ao paciente crítico na UTI.</p>
         <div class="eixos">
-          <article class="vidro"><b class="v red">440<small>h</small></b><span>Urgência e Emergência</span><p>APH, trauma, ECG, classificação de risco e pronto-socorro.</p></article>
+          <article class="vidro"><b class="v red">440<small>h</small></b><span>Urgência e Emergência</span><p>APH, trauma, ECG, classificação de risco e pronto-socorro.</p></article><span class="mais" aria-hidden="true">+</span>
           <article class="vidro"><b class="v red">440<small>h</small></b><span>UTI</span><p>Ventilação mecânica, PICC, neurologia e paciente crítico.</p></article>
         </div>
       </div>
