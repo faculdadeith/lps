@@ -740,7 +740,7 @@
   var fig=document.querySelector('.figura'), capa=document.getElementById('capa'), ztick=false;
   function zoom(){ ztick=false; var h=capa.offsetHeight||innerHeight, p=Math.max(0,Math.min(1,scrollY/(h*.75))), k=1-Math.pow(1-p,2);
     fig.style.scale=(1+k*(innerWidth<861?.55:.35)).toFixed(4); capa.classList.toggle('perto',p>.05) }
-  if(!red && fig && capa){ addEventListener('scroll',function(){ if(!ztick){ ztick=true; requestAnimationFrame(zoom) } },{passive:true}); addEventListener('resize',zoom); zoom() }
+  if(!red && fig && capa && matchMedia('(max-width:860px)').matches){ addEventListener('scroll',function(){ if(!ztick){ ztick=true; requestAnimationFrame(zoom) } },{passive:true}); addEventListener('resize',zoom); zoom() }
 })();
 </script>
 </body>
