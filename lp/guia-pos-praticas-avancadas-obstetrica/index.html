@@ -421,12 +421,13 @@
   @keyframes ctgcorre{ to{ transform:translateX(-800px) } }
   .monitor.ctg .lb{ font-family:var(--txt); font-size:11px; font-weight:500; fill:rgba(30,8,56,.6) }
   .monitor.ctg .tt{ font-family:var(--txt); font-size:11px; font-weight:500; letter-spacing:.18em; fill:#7A2FE0 }
-  .monitor.ctg .leitura{ top:14px; right:14px; padding:8px 14px 6px; background:#140A26; color:#CBA6FF; border-radius:4px; box-shadow:0 8px 20px rgba(0,0,0,.3) }
-  .monitor.ctg .leitura b{ font-size:clamp(34px,3.4vw,52px) }
-  .monitor.ctg .leitura.toco-l{ top:auto; bottom:44px }
-  .monitor.ctg .leitura.toco-l b{ font-size:clamp(24px,2.2vw,34px) }
+  .monitor.ctg .leitura{ top:10px; right:10px; padding:6px 10px 4px; background:#140A26; color:#CBA6FF; border-radius:4px; box-shadow:0 8px 20px rgba(0,0,0,.3) }
+  .monitor.ctg .leitura b{ font-size:clamp(24px,2.6vw,40px) }
+  .monitor.ctg .leitura span{ font-size:8.5px; letter-spacing:.24em }
+  .monitor.ctg .leitura.toco-l{ top:auto; bottom:10px }
+  .monitor.ctg .leitura.toco-l b{ font-size:clamp(18px,1.8vw,26px) }
   .monitor.ctg .leitura.toco-l b::before{ content:none }
-  .monitor.ctg figcaption{ color:#7A2FE0; bottom:12px }
+  .monitor.ctg figcaption{ display:none }
   .monitor.ctg .grade-mon{ display:none }
   @media (prefers-reduced-motion:reduce){ .monitor.ctg .corre{ animation:none } }
 </style>
