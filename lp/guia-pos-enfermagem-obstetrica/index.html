@@ -344,18 +344,22 @@
     .ring{ display:none } .fecho .ring.a{ display:block; width:120vw; height:120vw }
     .ondas{ width:220%; left:-60% }
     .capa{ min-height:max(680px,100svh) }
-    .capa .foto{ inset:-6% 0 -4% }
-    .capa .foto img{ object-position:50% 100% }
+    .capa .foto{ inset:calc(96px - 58vw) -10% -10% -50% }
+    /* no celular as duas ficam maiores: a cabeça da enfermeira sobe e encosta no OBSTÉTRICA; a caixa da foto sai pela esquerda para o rosto da gestante caber na tela; foto e nome medidos pela largura da tela, para a touca parar no OBSTÉTRICA em qualquer celular */
+    .capa .foto img{ object-position:50% 0 }
     .capa{ background:#061529 }
     .capa .foto.fundo::after{ background:none }
     .capa .veu{ height:52%; background:linear-gradient(180deg,rgba(7,7,7,0) 0%,rgba(7,7,7,.55) 30%,rgba(7,7,7,.88) 62%,var(--bk) 100%) }
-    .capa5{ --fs:clamp(60px,19vw,132px); --topo:max(40px,calc(32svh - 100px)); grid-template-columns:1fr; grid-template-rows:1fr auto auto auto; padding-top:12px }
-    .sub0{ grid-row:2; margin:0; padding-top:20px }
-    .sub0{ font-size:clamp(24px,7vw,34px) }
-    .lado.e,.lado.d{ grid-row:3; grid-column:1; justify-self:stretch; text-align:center; padding:22px 0 0 }
-    .lado.d{ grid-row:4; padding-bottom:52px }
-    .lado ul{ display:flex; justify-content:center; gap:0; padding-top:20px; border-top:1px solid var(--line); font-size:9.5px; letter-spacing:.24em }
-    .lado li{ padding:0 12px; border-bottom:0; white-space:nowrap } .lado li + li{ border-left:1px solid var(--line) }
+    .capa5{ --fs:clamp(60px,19vw,132px); --topo:42vw; grid-template-columns:1fr; grid-template-rows:1fr auto auto auto; padding-top:12px }
+    .sub0{ grid-row:2; margin:0; padding:0 0 26px; border-bottom:1px solid var(--line); font-size:clamp(24px,7vw,34px) }
+    /* rodapé da capa em duas colunas, como no computador: 2027 e as cidades à esquerda, a ficha do curso à direita */
+    .lado.e,.lado.d{ grid-row:3; grid-column:1; align-self:end; padding:24px 0 46px }
+    .lado.e{ justify-self:start; text-align:left }
+    .lado.d{ justify-self:end; text-align:right }
+    .lado .data{ font-size:9.5px; letter-spacing:.28em; line-height:1.7 }
+    .lado .data b{ font-size:52px; margin-bottom:4px }
+    .lado ul{ gap:9px; font-size:9.5px; letter-spacing:.26em; padding-top:6px }
+    .lado li{ padding-bottom:9px; white-space:nowrap } .lado li:last-child{ border-bottom:0; padding-bottom:0 }
     .duo,.quem .duo,.sobre .topo,.encontros .cab,.cartoes,.eixos{ grid-template-columns:1fr }
     .quadro{ width:100%; margin-bottom:64px } .quadro::before{ inset:14px -8px -14px 8px }
     .quadro .cartao{ left:50%; right:auto; bottom:-38px; transform:translateX(-50%); text-align:center; white-space:nowrap; background:#120A22; -webkit-backdrop-filter:none; backdrop-filter:none }
