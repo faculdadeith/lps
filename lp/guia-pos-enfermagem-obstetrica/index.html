@@ -314,6 +314,7 @@
   .fecho .ring.b{ width:44vw; height:44vw; left:50%; top:50%; transform:translate(-50%,-46%) }
   .fecho .selo-gira{ margin:0 auto clamp(26px,3vw,40px) }
   .fecho .logo{ margin:0 auto; width:112px }
+  .logo-capa{ display:none }
   .fecho .pre{ margin-top:clamp(34px,4vw,56px); color:var(--rd-3) }
   .fecho h2.v{ font-size:clamp(58px,9.6vw,156px); margin-top:16px; line-height:.88 }
   .fecho .cta{ margin:30px auto 0; max-width:34ch; font-size:clamp(20px,2vw,27px); line-height:1.3; color:#fff }
@@ -356,6 +357,9 @@
     .capa .veu{ height:52%; background:linear-gradient(180deg,rgba(7,7,7,0) 0%,rgba(7,7,7,.55) 30%,rgba(7,7,7,.88) 62%,var(--bk) 100%) }
     .capa5{ --fs:clamp(60px,19vw,132px); --topo:42vw; grid-template-columns:1fr; grid-template-rows:1fr auto auto auto; padding-top:12px }
     .pre0{ margin-top:calc(var(--topo) - 30px); padding-top:0 }
+    /* no celular o logo sai do menu e fica centralizado logo acima do título */
+    .nav .logo{ visibility:hidden }
+    .logo-capa{ display:block; grid-column:1/-1; grid-row:1; align-self:start; justify-self:center; z-index:4; width:104px; margin-top:calc(var(--topo) - 100px) }
     .sub0{ grid-row:2; margin:0; padding:0 0 26px; border-bottom:1px solid var(--line); font-size:clamp(24px,7vw,34px) }
     /* rodapé da capa centralizado: 2027 com as cidades ao lado e a ficha do curso em três colunas */
     .lado.e,.lado.d{ grid-column:1; justify-self:center; text-align:center }
@@ -486,6 +490,7 @@
     <div class="tag">Guia do curso</div>
   </header>
   <div class="capa5">
+    <span class="logo logo-capa" aria-hidden="true" data-rola="-0.10"></span>
     <div class="pre0" data-rola="-0.10">Pós-graduação em</div>
     <h1 class="palavra v" aria-label="Enfermagem Obstétrica" data-rola="-0.10"><span class="ch" style="--i:0">E</span><span class="ch" style="--i:1">n</span><span class="ch" style="--i:2">f</span><span class="ch" style="--i:3">e</span><span class="ch" style="--i:4">r</span><span class="ch" style="--i:5">m</span><span class="ch" style="--i:6">a</span><span class="ch" style="--i:7">g</span><span class="ch" style="--i:8">e</span><span class="ch" style="--i:9">m</span></h1>
     <div class="palavra2 v" aria-hidden="true" data-rola="-0.04"><span class="ch" style="--i:0">O</span><span class="ch" style="--i:1">b</span><span class="ch" style="--i:2">s</span><span class="ch" style="--i:3">t</span><span class="ch" style="--i:4">é</span><span class="ch" style="--i:5">t</span><span class="ch" style="--i:6">r</span><span class="ch" style="--i:7">i</span><span class="ch" style="--i:8">c</span><span class="ch" style="--i:9">a</span></div>
