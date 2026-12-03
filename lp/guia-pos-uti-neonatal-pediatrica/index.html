@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ITH">
 <meta property="og:title" content="Guia do curso · Pós em UTI Neonatal e Pediátrica · ITH">
-<meta property="og:description" content="Grade 2027, encontros presenciais com vivência clínica, tutorias ao vivo e bônus BLS com carteirinha internacional.">
+<meta property="og:description" content="Grade 2027, 6 encontros presenciais com vivência clínica, certificação por módulo e bônus BLS com carteirinha internacional.">
 <meta property="og:image" content="https://mkt.faculdadeith.com.br/lp/guia-pos-uti-neonatal-pediatrica/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -261,6 +261,9 @@
   .enc .ph{ position:relative; aspect-ratio:5/4; overflow:hidden; background:#2A0E05 }
   .enc .ph img{ width:100%; height:100%; object-fit:cover; transition:transform 1.2s cubic-bezier(.2,.7,.2,1) }
   .enc:hover .ph img{ transform:scale(1.05) }
+  /* cartão do encontro sem foto (as fotos das aulas ficam só no mural, sem repetir): número do encontro vazado sobre um brilho */
+  .enc .ph:not(:has(img)){ aspect-ratio:16/8; background:radial-gradient(90% 120% at 85% 0%,rgba(255,106,77,.28),rgba(255,106,77,0) 60%),repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 1px,transparent 1px 14px),#160C0A }
+  .enc .ph .num{ position:absolute; left:clamp(18px,2.2vw,28px); top:6px; font-family:var(--tit); font-style:italic; font-size:clamp(110px,9vw,150px); line-height:1; color:transparent; -webkit-text-stroke:1.5px rgba(255,120,90,.45) }
   .enc .ph::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(20,16,14,0) 50%,rgba(20,16,14,.95) 100%) }
   /* selo de vivência clínica: carimbo redondo vermelho no canto da foto */
   .selo-vc{ position:absolute; z-index:2; right:14px; top:14px; width:88px; height:88px; border-radius:50%; display:grid; place-items:center; text-align:center; background:var(--rd); color:#fff; box-shadow:0 0 0 4px rgba(255,93,48,.28),0 10px 24px rgba(0,0,0,.45); transform:rotate(-10deg) }
@@ -269,7 +272,7 @@
   .selo-vc span i{ display:block; font-style:normal; font-family:var(--txt); font-weight:500; font-size:7.5px; letter-spacing:.22em; margin-bottom:3px }
   .enc .corpo{ position:relative; z-index:1; flex:1; display:flex; flex-direction:column; padding:0 clamp(22px,2.4vw,32px) clamp(22px,2.4vw,30px); margin-top:-42px }
   .enc .data{ display:flex; align-items:baseline; gap:12px }
-  .enc .data b{ font-size:clamp(56px,5.2vw,80px); line-height:.9 }
+  .enc .data b{ font-size:clamp(44px,3.9vw,60px); line-height:.9 }
   .enc .data span{ font-size:10.5px; font-weight:500; letter-spacing:.3em; text-transform:uppercase; color:#fff }
   .enc h3{ margin-top:14px; font-size:clamp(23px,2vw,30px); color:#fff; line-height:.98 }
   .enc .quando{ margin-top:auto; padding-top:18px; display:flex; justify-content:space-between; gap:10px; font-size:13px }
@@ -444,7 +447,7 @@
       <div class="data"><b class="red">2027</b><span class="nw">Turmas em</span><br><span class="nw">Goiânia · GO</span><br><span class="nw">Brasília · DF</span></div>
     </div>
     <div class="lado d">
-      <ul><li>440 horas</li><li>Híbrido</li><li>12 meses</li></ul>
+      <ul><li>440 horas</li><li>Híbrido</li><li>15 meses</li></ul>
     </div>
   </div>
 </section>
@@ -463,9 +466,8 @@
     </div>
     <div class="nums rv">
       <div><b class="v"><data data-cnt="440">440</data><small>h</small></b><span>de carga horária</span></div>
-      <div><b class="v"><data data-cnt="14">14</data></b><span>disciplinas, da UTI neonatal à pediatria</span></div>
-      <div><b class="v"><data data-cnt="5">5</data></b><span>vivências clínicas em simulação realística</span></div>
-      <div><b class="v"><data data-cnt="4">4</data></b><span>tutorias ao vivo com especialistas</span></div>
+      <div><b class="v"><data data-cnt="15">15</data></b><span>disciplinas, da UTI neonatal à pediatria</span></div>
+      <div><b class="v"><data data-cnt="6">6</data></b><span>vivências clínicas em simulação realística</span></div>
     </div>
   </div>
 </section>
@@ -496,7 +498,7 @@
       </figure>
     </div>
     <div class="rot rv">O que você vai dominar</div>
-    <div class="faixas" aria-label="PICC, Ventilação mecânica, Prematuridade, Reanimação neonatal, Urgência neopediátrica, Parto humanizado, Icterícia, Cardiopatias, Exame físico do neonato, Farmacologia, Equipamentos de UTI, Aleitamento materno, Banco de leite, Segurança do paciente, Processo de enfermagem, BLS"><div class="faixa"><div><span>PICC</span><span>Ventilação mecânica</span><span>Prematuridade</span><span>Reanimação neonatal</span><span>Urgência neopediátrica</span><span>Parto humanizado</span><span>Icterícia</span><span>Cardiopatias</span><span>PICC</span><span>Ventilação mecânica</span><span>Prematuridade</span><span>Reanimação neonatal</span><span>Urgência neopediátrica</span><span>Parto humanizado</span><span>Icterícia</span><span>Cardiopatias</span></div></div><div class="faixa r"><div><span>Exame físico do neonato</span><span>Farmacologia</span><span>Equipamentos de UTI</span><span>Aleitamento materno</span><span>Banco de leite</span><span>Segurança do paciente</span><span>Processo de enfermagem</span><span>BLS</span><span>Exame físico do neonato</span><span>Farmacologia</span><span>Equipamentos de UTI</span><span>Aleitamento materno</span><span>Banco de leite</span><span>Segurança do paciente</span><span>Processo de enfermagem</span><span>BLS</span></div></div></div>
+    <div class="faixas" aria-label="PICC, Ventilação mecânica, Prematuridade, Reanimação neonatal, Urgência neopediátrica, Cuidado humanizado, Icterícia, Cardiopatias, Exame físico do neonato, Farmacologia, Equipamentos de UTI, Aleitamento materno, Banco de leite, Segurança do paciente, Processo de enfermagem, BLS"><div class="faixa"><div><span>PICC</span><span>Ventilação mecânica</span><span>Prematuridade</span><span>Reanimação neonatal</span><span>Urgência neopediátrica</span><span>Cuidado humanizado</span><span>Icterícia</span><span>Cardiopatias</span><span>PICC</span><span>Ventilação mecânica</span><span>Prematuridade</span><span>Reanimação neonatal</span><span>Urgência neopediátrica</span><span>Cuidado humanizado</span><span>Icterícia</span><span>Cardiopatias</span></div></div><div class="faixa r"><div><span>Exame físico do neonato</span><span>Farmacologia</span><span>Equipamentos de UTI</span><span>Aleitamento materno</span><span>Banco de leite</span><span>Segurança do paciente</span><span>Processo de enfermagem</span><span>BLS</span><span>Exame físico do neonato</span><span>Farmacologia</span><span>Equipamentos de UTI</span><span>Aleitamento materno</span><span>Banco de leite</span><span>Segurança do paciente</span><span>Processo de enfermagem</span><span>BLS</span></div></div></div>
     <div class="rot rv">Além da técnica</div>
     <div class="cartoes">
       <article class="vidro rv"><h3 class="v">Prática</h3><p>As disciplinas marcadas com <strong>VC</strong> têm <strong>vivência clínica</strong>: você treina PICC, ventilação mecânica, equipamentos e aleitamento no laboratório de <strong>simulação realística</strong>, com incubadora e manequins neonatais.</p></article>
@@ -515,7 +517,7 @@
       <div class="kicker">Diferenciais</div>
       <h2 class="v">O que vem com a sua formação</h2>
     </div>
-    <div class="dgrid"><article class="vidro rv"><b class="v">01</b><h3 class="v">Certificação · 440h</h3><p>Especialista em UTI Neonatal e Pediátrica, com diploma digital e QR Code, emitido pela ITH, conceito máximo no MEC. E um certificado a cada módulo concluído.</p></article><article class="vidro rv"><b class="v">02</b><h3 class="v">Metodologia ITH modular</h3><p>Você entra em qualquer mês e cursa as disciplinas na ordem em que elas acontecem. Entrou em janeiro de 2027, conclui em março de 2028. Entrou em julho de 2027, conclui em setembro de 2028.</p></article><article class="vidro rv"><b class="v">03</b><h3 class="v">Tutorias ao vivo</h3><p>Quatro encontros on-line por ano com especialistas, das 19h30 às 21h, para tirar dúvidas e fazer networking com alunos de todo o Brasil.</p></article><article class="vidro rv"><b class="v">04</b><h3 class="v">Material exclusivo</h3><p>Livro digital da ITH, mais de 60 videoaulas, 50 estudos de caso e 40 e-books, além de artigos, protocolos e POPs atualizados.</p></article><article class="vidro rv"><b class="v">05</b><h3 class="v">Bônus: curso BLS</h3><p>Basic Life Support com credencial e carteirinha internacional da American Safety &amp; Health Institute.</p></article></div>
+    <div class="dgrid"><article class="vidro rv"><b class="v">01</b><h3 class="v">Certificação · 440h</h3><p>Especialista em UTI Neonatal e Pediátrica, com diploma digital e QR Code, emitido pela ITH, conceito máximo no MEC.</p></article><article class="vidro rv"><b class="v">02</b><h3 class="v">Certificação por módulo</h3><p>Cada módulo que você conclui gera o seu certificado. Você não espera o fim da pós para comprovar o que já aprendeu: terminou o módulo, está certificado nele.</p></article><article class="vidro rv"><b class="v">03</b><h3 class="v">Material exclusivo</h3><p>Livro digital da ITH, mais de 60 videoaulas, 50 estudos de caso e 40 e-books, além de artigos, protocolos e POPs atualizados.</p></article><article class="vidro rv"><b class="v">04</b><h3 class="v">Bônus: curso BLS</h3><p>Basic Life Support com credencial e carteirinha internacional da American Safety &amp; Health Institute.</p></article></div>
     <div class="casa vidro rv">
       <div><b class="v">+12 mil</b><span>alunos formados</span></div>
       <div><b class="v">5</b><span>nota máxima no MEC</span></div>
@@ -544,7 +546,7 @@
         <ul class="chips5"><li>UTI neonatal</li><li>UTI pediátrica</li><li>Sala de parto</li><li>Alojamento conjunto</li><li>Banco de leite</li><li>Coordenação</li></ul>
         <div class="prog">
           <div><b class="v red">440</b>horas</div>
-          <div><b class="v red">14</b>disciplinas</div>
+          <div><b class="v red">15</b>disciplinas</div>
           <div><b class="v red">Ao vivo</b>aulas com foco na prática</div>
           <div><b class="v red">Presencial</b>Goiânia e Brasília</div>
         </div>
@@ -568,17 +570,17 @@
       <div class="legs"><div class="leg">Ao vivo + presencial</div><div class="leg vc">Com vivência clínica (VC)</div></div>
     </div>
     <div class="discs">
-<article class="disc rv"><div class="dn v">01</div><div><div class="grp">Janeiro · ao vivo 22 · presencial 23</div><h3 class="v">PICC: cateter central de inserção periférica</h3><p>Indicações, técnica de inserção, manuseio e manutenção do PICC no recém-nascido e na criança.</p><div class="tags"><span class="pres">Encontro presencial</span><span class="pres vc">Vivência clínica</span></div></div></article>
+<article class="disc rv"><div class="dn v">01</div><div><div class="grp">Janeiro · ao vivo + presencial</div><h3 class="v">PICC: cateter central de inserção periférica</h3><p>Indicações, técnica de inserção, manuseio e manutenção do PICC no recém-nascido e na criança.</p><div class="tags"><span class="pres">Encontro presencial</span><span class="pres vc">Vivência clínica</span></div></div></article>
 <article class="disc rv"><div class="dn v">02</div><div><div class="grp">Fevereiro · EAD</div><h3 class="v">Terapia intensiva neonatal</h3><p>Anomalias congênitas, cardiopatias, icterícia, prematuridade e os cuidados paliativos e oncológicos na UTI neonatal.</p></div></article>
-<article class="disc rv"><div class="dn v">03</div><div><div class="grp">Março · ao vivo 05 e 06 · presencial 13</div><h3 class="v">Ventilação mecânica avançada: adulto, neonatal e pediátrica</h3><p>Modos ventilatórios, ajustes do ventilador e o cuidado ao paciente em ventilação mecânica em cada faixa etária.</p><div class="tags"><span class="pres">Encontro presencial</span><span class="pres vc">Vivência clínica</span></div></div></article>
+<article class="disc rv"><div class="dn v">03</div><div><div class="grp">Março · ao vivo + presencial</div><h3 class="v">Ventilação mecânica avançada: adulto, neonatal e pediátrica</h3><p>Modos ventilatórios, ajustes do ventilador e o cuidado ao paciente em ventilação mecânica em cada faixa etária.</p><div class="tags"><span class="pres">Encontro presencial</span><span class="pres vc">Vivência clínica</span></div></div></article>
 <article class="disc rv"><div class="dn v">04</div><div><div class="grp">Abril · EAD</div><h3 class="v">Urgência e emergência neopediátrica</h3><p>Fundamentos do atendimento neopediátrico, manobras de RCP em crianças e manejo das condições críticas na pediatria.</p></div></article>
-<article class="disc rv"><div class="dn v">05</div><div><div class="grp">Maio · ao vivo 07 e 08 · presencial 08</div><h3 class="v">Parto humanizado: parto, nascimento e puerpério imediato</h3><p>Assistência ao trabalho de parto e ao parto humanizado, a recepção do recém-nascido e os cuidados no puerpério imediato.</p><div class="tags"><span class="pres">Encontro presencial</span></div></div></article>
+<article class="disc rv"><div class="dn v">05</div><div><div class="grp">Maio · ao vivo + presencial</div><h3 class="v">Parto humanizado: parto, nascimento e puerpério imediato</h3><p>Assistência ao trabalho de parto e ao parto humanizado, a recepção do recém-nascido e os cuidados no puerpério imediato.</p><div class="tags"><span class="pres">Encontro presencial</span><span class="pres vc">Vivência clínica</span></div></div></article>
 <article class="disc rv"><div class="dn v">06</div><div><div class="grp">Junho · EAD</div><h3 class="v">Processo de enfermagem</h3><p>Ferramentas do processo de enfermagem, avaliação e diagnóstico, planejamento, implementação e avaliação do cuidado.</p></div></article>
-<article class="disc rv"><div class="dn v">07</div><div><div class="grp">Julho · ao vivo 09 e 10 · presencial 17</div><h3 class="v">Ventilação mecânica e distúrbios respiratórios</h3><p>Fisiopatologia respiratória, oxigenoterapia e as estratégias de ventilação, com o ventilador operado em simulação.</p><div class="tags"><span class="pres">Encontro presencial</span><span class="pres vc">Vivência clínica</span></div></div></article>
+<article class="disc rv"><div class="dn v">07</div><div><div class="grp">Julho · ao vivo + presencial</div><h3 class="v">Ventilação mecânica e distúrbios respiratórios</h3><p>Fisiopatologia respiratória, oxigenoterapia e as estratégias de ventilação, com o ventilador operado em simulação.</p><div class="tags"><span class="pres">Encontro presencial</span><span class="pres vc">Vivência clínica</span></div></div></article>
 <article class="disc rv"><div class="dn v">08</div><div><div class="grp">Agosto · EAD</div><h3 class="v">Exame físico e farmacologia em neonatologia e pediatria</h3><p>Exame físico e assistência ao neonato e à criança hospitalizada, e a farmacologia aplicada à terapia intensiva neonatal e pediátrica.</p></div></article>
-<article class="disc rv"><div class="dn v">09</div><div><div class="grp">Setembro · ao vivo 10 e 11 · presencial 18</div><h3 class="v">Equipamentos em U/E e UTI: práticas avançadas</h3><p>Manuseio e programação de ventilador, monitores, incubadora e bombas de infusão, com segurança e aplicação clínica.</p><div class="tags"><span class="pres">Encontro presencial</span><span class="pres vc">Vivência clínica</span></div></div></article>
+<article class="disc rv"><div class="dn v">09</div><div><div class="grp">Setembro · ao vivo + presencial</div><h3 class="v">Equipamentos em U/E e UTI: práticas avançadas</h3><p>Manuseio e programação de ventilador, monitores, incubadora e bombas de infusão, com segurança e aplicação clínica.</p><div class="tags"><span class="pres">Encontro presencial</span><span class="pres vc">Vivência clínica</span></div></div></article>
 <article class="disc rv"><div class="dn v">10</div><div><div class="grp">Outubro · EAD</div><h3 class="v">Assistência ao RN, afecções respiratórias e ITU</h3><p>Afecções respiratórias do recém-nascido, infecção do trato urinário e infecções hospitalares, com práticas de segurança do paciente.</p></div></article>
-<article class="disc rv"><div class="dn v">11</div><div><div class="grp">Novembro · ao vivo 05 e 06 · presencial 06</div><h3 class="v">Puerpério, banco de leite e aleitamento materno</h3><p>Puerpério normal e patológico, banco de leite humano, aleitamento materno, dietoterapia e colostroterapia.</p><div class="tags"><span class="pres">Encontro presencial</span><span class="pres vc">Vivência clínica</span></div></div></article>
+<article class="disc rv"><div class="dn v">11</div><div><div class="grp">Novembro · ao vivo + presencial</div><h3 class="v">Puerpério, banco de leite e aleitamento materno</h3><p>Puerpério normal e patológico, banco de leite humano, aleitamento materno, dietoterapia e colostroterapia.</p><div class="tags"><span class="pres">Encontro presencial</span><span class="pres vc">Vivência clínica</span></div></div></article>
 <article class="disc rv"><div class="dn v">—</div><div><div class="grp">Dezembro</div><h3 class="v">Recesso</h3><p>Pausa de fim de ano. Em janeiro de 2028 o ciclo recomeça com PICC.</p></div></article>
     </div>
     <div class="compl">
@@ -590,11 +592,11 @@
       </div>
     </div>
     <div class="ciclo vidro rv">
-      <p class="it">Metodologia<br><span>ITH modular</span></p>
+      <p class="it">Certificação<br><span>por módulo</span></p>
       <ul>
-        <li><b>Jan/27</b>Quem entra em janeiro de 2027 conclui em março de 2028.</li>
-        <li><b>Jul/27</b>Quem entra em julho de 2027 conclui em setembro de 2028.</li>
-        <li><b>Sempre</b>As disciplinas giram: você entra no mês em que está e completa a grade no próximo ciclo.</li>
+        <li><b>Módulo</b>Concluiu o módulo, recebe o certificado dele.</li>
+        <li><b>Entrada</b>Você começa pela disciplina do mês em que entrar, sem esperar nova turma.</li>
+        <li><b>Final</b>Com todos os módulos, recebe o título de especialista.</li>
       </ul>
     </div>
   </div>
@@ -614,19 +616,6 @@
   </div>
 </section>
 
-<!-- 6c · PROFESSORES -->
-<section class="profs" id="professores">
-  <div class="wrap">
-    <div class="cab">
-      <div class="rv">
-        <div class="kicker">Quem ensina</div>
-        <h2 class="v">Professores <span class="red">referência</span></h2>
-      </div>
-      <p class="lead rv">Profissionais que vivem a <strong>UTI neonatal e pediátrica</strong> no dia a dia e levam para a aula o que acontece de verdade no plantão.</p>
-    </div>
-    <div class="plist"><article class="prof rv"><div class="ft"><img src="assets/professores/paola.webp" alt="Foto de Paola Neves, professora da pós em UTI Neonatal e Pediátrica" loading="lazy" decoding="async"></div><div class="tx"><h3 class="v">Paola Neves</h3><span class="cg">Mestre · fisioterapeuta</span><p>Mais de 10 anos em fisioterapia hospitalar e reabilitação, com atuação em UTI adulto, neonatal e pediátrica, urgência e alta complexidade, com foco em suporte respiratório.</p></div></article><article class="prof rv"><div class="ft"><img src="assets/professores/jussara.webp" alt="Foto de Jussara Borges, professora da pós em UTI Neonatal e Pediátrica" loading="lazy" decoding="async"></div><div class="tx"><h3 class="v">Jussara Borges</h3><span class="cg">Especialista em enfermagem</span><p>Mais de 14 anos de experiência como enfermeira assistencial em UTIs neonatal e pediátrica, com supervisão e coordenação de enfermagem em UTI neonatal.</p></div></article><article class="prof rv"><div class="ft"><img src="assets/professores/thaynara.webp" alt="Foto de Thaynara Balbino, professora da pós em UTI Neonatal e Pediátrica" loading="lazy" decoding="async"></div><div class="tx"><h3 class="v">Thaynara Balbino</h3><span class="cg">Especialista em enfermagem</span><p>Atua há mais de cinco anos na enfermagem obstétrica e neonatal, com passagem por supervisão neonatal, coordenação cirúrgica e de UTI e gerência de enfermagem.</p></div></article><article class="prof rv"><div class="ft"><img src="assets/professores/sidney.webp" alt="Foto de Sidney Netto, professor da pós em UTI Neonatal e Pediátrica" loading="lazy" decoding="async"></div><div class="tx"><h3 class="v">Sidney Netto</h3><span class="cg">Especialista em tecnologia em saúde</span><p>Mais de 10 anos implementando e treinando equipes no uso de dispositivos médicos, com foco em segurança do paciente e consultoria a instituições de saúde.</p></div></article></div>
-  </div>
-</section>
 
 <!-- 7 · ENCONTROS -->
 <section class="encontros" id="encontros" data-n="07">
@@ -639,13 +628,13 @@
       <p class="lead rv">A cada dois meses você vai a <strong>Goiânia</strong> ou a <strong>Brasília</strong> para a aula presencial, depois das aulas ao vivo da disciplina: sexta das 18h às 22h e sábado das 8h às 19h. Traga só o seu <strong>jaleco branco e sapato fechado</strong>; os materiais estão inclusos.</p>
     </div>
     <div class="encs">
-<article class="enc rv"><div class="ph"><img src="assets/encontros/jan.webp" alt="Enfermeira de máscara cuidando do recém-nascido na incubadora" width="800" height="640" loading="lazy" decoding="async" style="object-position:82% 50%"><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">23/01</b><span>Presencial · 2027</span></div><h3 class="v">PICC: cateter central de inserção periférica</h3><div class="quando">Aulas ao vivo <em>22/01</em></div></div></article>
-<article class="enc rv"><div class="ph"><img src="assets/encontros/mar.webp" alt="Alunas ventilando o simulador com bolsa-válvula-máscara" width="800" height="640" loading="lazy" decoding="async"><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">13/03</b><span>Presencial · 2027</span></div><h3 class="v">Ventilação mecânica avançada</h3><div class="quando">Aulas ao vivo <em>05 e 06/03</em></div></div></article>
-<article class="enc rv"><div class="ph"><img src="assets/encontros/mai.webp" alt="Aluna de jaleco conduzindo o nascimento no simulador de parto" width="800" height="640" loading="lazy" decoding="async"></div><div class="corpo"><div class="data"><b class="v">08/05</b><span>Presencial · 2027</span></div><h3 class="v">Parto humanizado e puerpério imediato</h3><div class="quando">Aulas ao vivo <em>07 e 08/05</em></div></div></article>
-<article class="enc rv"><div class="ph"><img src="assets/encontros/jul.webp" alt="Mãos das alunas sobre o manequim neonatal durante a aula prática" width="800" height="640" loading="lazy" decoding="async"><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">17/07</b><span>Presencial · 2027</span></div><h3 class="v">Ventilação mecânica e distúrbios respiratórios</h3><div class="quando">Aulas ao vivo <em>09 e 10/07</em></div></div></article>
-<article class="enc rv"><div class="ph"><img src="assets/encontros/set.webp" alt="Laboratório de simulação da ITH com incubadora, monitor e leitos" width="800" height="640" loading="lazy" decoding="async"><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">18/09</b><span>Presencial · 2027</span></div><h3 class="v">Equipamentos em U/E e UTI</h3><div class="quando">Aulas ao vivo <em>10 e 11/09</em></div></div></article>
-<article class="enc rv"><div class="ph"><img src="assets/encontros/nov.webp" alt="Aluna sorrindo com o manequim de recém-nascido no colo" width="800" height="640" loading="lazy" decoding="async"><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">06/11</b><span>Presencial · 2027</span></div><h3 class="v">Puerpério, banco de leite e aleitamento</h3><div class="quando">Aulas ao vivo <em>05 e 06/11</em></div></div></article>
-<div class="enc fim rv"><b class="v">6</b><span>encontros presenciais em 2027<br>5 com vivência clínica</span></div>
+<article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">01</span><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">Janeiro</b><span>Presencial · 2027</span></div><h3 class="v">PICC: cateter central de inserção periférica</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
+<article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">02</span><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">Março</b><span>Presencial · 2027</span></div><h3 class="v">Ventilação mecânica avançada</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
+<article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">03</span><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">Maio</b><span>Presencial · 2027</span></div><h3 class="v">Parto humanizado e puerpério imediato</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
+<article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">04</span><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">Julho</b><span>Presencial · 2027</span></div><h3 class="v">Ventilação mecânica e distúrbios respiratórios</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
+<article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">05</span><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">Setembro</b><span>Presencial · 2027</span></div><h3 class="v">Equipamentos em U/E e UTI</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
+<article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">06</span><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">Novembro</b><span>Presencial · 2027</span></div><h3 class="v">Puerpério, banco de leite e aleitamento</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
+<div class="enc fim rv"><b class="v">6</b><span>encontros presenciais em 2027<br>todos com vivência clínica</span></div>
     </div>
     <div class="bls rv">
       <span class="bonus">Bônus</span>
