@@ -734,7 +734,8 @@
   // paralaxe da capa: a dupla do SAMU fica para trás, o título sobe mais rápido
   var rl=[].slice.call(document.querySelectorAll('[data-rola]')), tick=false;
   function rola(){ tick=false; var y=Math.min(scrollY,innerHeight*1.4); rl.forEach(function(el){ el.style.translate='0 '+(y*parseFloat(el.dataset.rola)).toFixed(1)+'px' }) }
-  if(!red && rl.length){ addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(rola) } },{passive:true}); rola() }
+  // no computador a capa fica parada (sem paralaxe); o efeito vale só no celular
+  if(!red && rl.length && matchMedia('(max-width:860px)').matches){ addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(rola) } },{passive:true}); rola() }
   // zoom da enfermeira: conforme a página desce, ela cresce como se viesse com a maca em direção a quem lê
   var fig=document.querySelector('.figura'), capa=document.getElementById('capa'), ztick=false;
   function zoom(){ ztick=false; var h=capa.offsetHeight||innerHeight, p=Math.max(0,Math.min(1,scrollY/(h*.75))), k=1-Math.pow(1-p,2);
