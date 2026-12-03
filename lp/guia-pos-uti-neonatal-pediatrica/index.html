@@ -19,7 +19,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://mkt.faculdadeith.com.br/lp/guia-pos-uti-neonatal-pediatrica/assets/og.jpg">
 <link rel="preload" href="assets/owners/Owners-XNarrow-XBlack.otf" as="font" type="font/otf" crossorigin>
-<link rel="preload" href="assets/capa-enfermeira.webp" as="image">
+<link rel="preload" href="assets/capa-corredor.webp" as="image">
+<link rel="preload" href="assets/capa-incubadora.webp" as="image">
 <style>
   /* Owners: a mesma família dos motions da ITH. "Owners" (largura normal) no texto; "Owners XNarrow" (condensada pesada) nos títulos */
   @font-face{ font-family:"Owners"; src:url(assets/owners/Owners-Light.otf) format("opentype"); font-weight:300; font-display:swap }
@@ -81,35 +82,37 @@
   @keyframes pisca{ 0%,100%{ opacity:1 } 50%{ opacity:.25 } }
 
   /* ---------- 1 · capa ---------- */
-  .capa{ padding:0 var(--pad); min-height:min(100svh,1060px); display:flex; flex-direction:column; background:radial-gradient(70% 70% at 50% 62%,#4A1806 0%,#2A0E05 34%,var(--bk) 66%,var(--bk-3) 100%) }
-  .capa .ondas{ bottom:0; opacity:.5 }
-  .capa .ring.a{ width:62vw; height:62vw; left:-24vw; bottom:-38vw }
-  .capa .ring.c{ width:36vw; height:36vw; right:6vw; top:-20vw }
+  .capa{ position:relative; isolation:isolate; overflow:hidden; padding:0 var(--pad); min-height:max(640px,min(100svh,1060px)); display:flex; flex-direction:column; background:var(--bk-3) }
+  /* duas camadas: o corredor da UTI atrás do nome e a incubadora recortada na frente; a cúpula de acrílico é translúcida e deixa o nome aparecer através dela */
+  .capa .foto{ position:absolute; inset:0; pointer-events:none; opacity:0; animation:surge 1.6s .05s ease forwards }
+  .capa .foto.fundo{ z-index:0 }
+  .capa .foto.fundo img{ width:100%; height:100%; object-fit:cover; object-position:50% 40%; filter:blur(1.5px) saturate(.85) }
+  /* corredor escurecido para o nome branco e laranja ler bem; mais escuro no topo (menu e título) e nas laterais (2027 e ficha) */
+  .capa .foto.fundo::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(5,3,3,.88) 0%,rgba(5,3,3,.55) 30%,rgba(5,3,3,.42) 60%,rgba(5,3,3,.7) 100%),linear-gradient(90deg,rgba(5,3,3,.55) 0%,rgba(5,3,3,0) 30%,rgba(5,3,3,0) 70%,rgba(5,3,3,.55) 100%) }
+  .capa .foto.frente{ z-index:2 }
+  .capa .foto.frente img{ position:absolute; left:50%; bottom:-17%; height:min(67%,720px); width:auto; max-width:none; translate:-50% 0; filter:drop-shadow(0 30px 40px rgba(0,0,0,.55)) }
+  .capa .veu{ position:absolute; left:0; right:0; bottom:0; height:30%; z-index:3; pointer-events:none; background:linear-gradient(180deg,rgba(5,3,3,0) 0%,rgba(5,3,3,.7) 62%,var(--bk-3) 100%) }
+  @keyframes surge{ to{ opacity:1 } }
   .nav{ position:relative; z-index:5; display:flex; align-items:center; gap:clamp(20px,4vw,64px); height:clamp(84px,9vw,124px); max-width:1240px; width:100%; margin:0 auto }
   .nav nav{ display:flex; gap:clamp(18px,3.2vw,52px); font-size:10.5px; font-weight:400; letter-spacing:.32em; text-transform:uppercase; color:#DADADF }
   .nav nav a{ white-space:nowrap; padding:6px 0; border-bottom:1px solid transparent; transition:border-color .3s }
   .nav nav a:hover{ border-color:var(--rd) }
   .nav .tag{ margin-left:auto; white-space:nowrap; display:flex; align-items:center; gap:10px; border:1px solid rgba(255,93,48,.6); color:#fff; padding:13px 22px; font-size:10px; font-weight:500; letter-spacing:.36em; text-transform:uppercase }
   .nav .tag::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--rd-2); box-shadow:0 0 12px var(--rd-2); animation:pisca 1.6s ease-in-out infinite }
-  .capa5{ --fs:clamp(64px,15.4vw,232px); --topo:calc(34px + var(--fs) * .2); position:relative; z-index:2; flex:1; width:100%; max-width:1240px; margin:0 auto; display:grid; grid-template-columns:1fr minmax(0,560px) 1fr; column-gap:clamp(14px,2.6vw,36px); padding-top:6px }
+  .capa5{ --fs:clamp(64px,15.4vw,232px); --topo:calc(34px + var(--fs) * .2); position:relative; flex:1; width:100%; max-width:1240px; margin:0 auto; display:grid; grid-template-columns:1fr minmax(0,560px) 1fr; column-gap:clamp(14px,2.6vw,36px); padding-top:6px }
   .pre0{ grid-column:1/-1; grid-row:1; align-self:start; text-align:center; z-index:4; font-size:clamp(12px,1.1vw,15px); color:var(--rd-3); padding-top:8px }
   .palavra,.palavra2{ grid-column:1/-1; grid-row:1; align-self:start; text-align:center; white-space:nowrap; font-size:var(--fs); line-height:.98 }
   .palavra{ margin-top:var(--topo); color:#fff; z-index:1; font-style:italic }
   .palavra .ch{ padding-right:.04em }
-  .palavra2{ margin-top:calc(var(--topo) + var(--fs) * .96); z-index:3 }
-  .sub0{ grid-column:1/-1; grid-row:1; align-self:start; z-index:4; text-align:center; margin-top:calc(var(--topo) + var(--fs) * 2.04); font-size:clamp(28px,3.2vw,48px); line-height:1; color:#fff; text-shadow:0 2px 20px rgba(0,0,0,.85) }
+  .palavra2{ margin-top:calc(var(--topo) + var(--fs) * .96); z-index:1 }
+  .sub0{ grid-column:1/-1; grid-row:1; align-self:end; z-index:4; text-align:center; margin-bottom:clamp(40px,5vw,72px); font-size:clamp(28px,3.2vw,48px); line-height:1; color:#fff; text-shadow:0 2px 20px rgba(0,0,0,.85) }
   .sub0 span{ color:var(--rd-2) }
   .ch{ display:inline-block; opacity:0; transform:translateY(.3em); animation:sobe 1s cubic-bezier(.2,.7,.2,1) forwards; animation-delay:calc(var(--i) * 60ms + .15s) }
   /* o degradê só pinta dentro da caixa da letra: a folga em cima mantém o acento do Ê visível */
   .palavra2 .ch{ padding-top:.16em; margin-top:-.16em; background:var(--verm); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; animation-delay:calc(var(--i) * 60ms + .7s) }
   /* folga em volta de cada letra da capa: o degradê só pinta dentro da caixa, então cedilha (Ç), acentos e pontas inclinadas do itálico precisam caber nela; a margem negativa mantém o espaçamento */
   .palavra2 .ch{ padding:.16em .14em .26em .08em; margin:-.16em -.14em -.26em -.08em }
-  .figura{ grid-column:2; grid-row:1; position:relative; z-index:2; align-self:end; aspect-ratio:1/1.1; margin-top:calc(var(--topo) + var(--fs) * 2.1) }
-  .figura .arco{ position:absolute; left:8%; right:8%; top:-16%; bottom:12%; border:1px solid rgba(255,138,94,.55); border-bottom:0; border-radius:999px 999px 0 0; opacity:0; animation:sobe 1.6s .4s cubic-bezier(.2,.7,.2,1) forwards }
-  .figura .brilho{ position:absolute; left:50%; top:30%; width:120%; aspect-ratio:1; translate:-50% -50%; border-radius:50%; background:radial-gradient(closest-side,rgba(255,93,48,.4),rgba(255,93,48,0)) }
-  .figura .gente{ position:absolute; left:50%; bottom:0; width:118%; max-width:none; margin-left:-59%; opacity:0; animation:sobe 1.4s .5s cubic-bezier(.2,.7,.2,1) forwards;
-    -webkit-mask-image:radial-gradient(ellipse 52% 58% at 50% 46%,#000 58%,transparent 100%); mask-image:radial-gradient(ellipse 52% 58% at 50% 46%,#000 58%,transparent 100%) }
-  .lado{ grid-row:1; z-index:4; align-self:end; padding-bottom:clamp(110px,15vw,230px) }
+  .lado{ grid-row:1; z-index:4; align-self:end; padding-bottom:clamp(40px,5vw,72px) }
   .lado.e{ grid-column:1 } .lado.d{ grid-column:3; justify-self:end; text-align:right }
   .lado ul{ display:grid; gap:12px; color:#DADADF }
   .lado li{ padding-bottom:12px; border-bottom:1px solid var(--line) }
@@ -319,7 +322,7 @@
   @media (prefers-reduced-motion:reduce){
     html{ scroll-behavior:auto }
     .js .rv,.js .disc.rv:not(.on),.js .disc.rv:nth-child(even):not(.on){ opacity:1; transform:none; transition:none }
-    .ch,.figura .gente,.figura .arco{ animation:none; opacity:1; transform:none }
+    .ch,.capa .foto{ animation:none; opacity:1; transform:none }
     .faixa div,.selo-gira svg,.monitor .pulso,.nav .tag::before,.monitor .leitura b::before{ animation:none }
     .monitor .pulso{ stroke-dasharray:none; stroke-dashoffset:0 }
   }
@@ -332,14 +335,28 @@
     .logo{ width:84px }
     .ring{ display:none } .fecho .ring.a{ display:block; width:120vw; height:120vw }
     .ondas{ width:220%; left:-60% }
-    .capa{ min-height:0 }
-    .capa5{ --fs:clamp(60px,19vw,132px); --topo:38px; grid-template-columns:1fr; padding-top:12px }
-    .figura{ grid-column:1; width:90%; justify-self:center; margin-top:calc(var(--topo) + var(--fs) * 2.2) }
-    .sub0{ font-size:clamp(24px,7vw,34px) }
-    .lado.e,.lado.d{ grid-row:auto; grid-column:1; justify-self:stretch; text-align:center; padding:22px 0 0 }
-    .lado.d{ padding-bottom:52px }
-    .lado ul{ display:flex; justify-content:center; gap:0; padding-top:20px; border-top:1px solid var(--line); font-size:9.5px; letter-spacing:.24em }
-    .lado li{ padding:0 12px; border-bottom:0; white-space:nowrap } .lado li + li{ border-left:1px solid var(--line) }
+    .capa{ min-height:max(680px,100svh) }
+    /* no celular a incubadora ocupa a largura da tela e sobe até cruzar o PEDIÁTRICA */
+    .capa .foto.frente img{ left:50%; top:calc(var(--m-topo) + 96px + 19vw * 1.2); bottom:auto; height:auto; width:min(74vw,400px) }
+    .capa .foto.fundo img{ object-position:50% 30% }
+    .capa .veu{ height:46%; background:linear-gradient(180deg,rgba(5,3,3,0) 0%,rgba(5,3,3,.6) 30%,rgba(5,3,3,.9) 62%,var(--bk-3) 100%) }
+    .capa{ --m-topo:160px }
+    .capa5{ --fs:clamp(60px,19vw,132px); --topo:var(--m-topo); grid-template-columns:1fr; grid-template-rows:1fr auto auto auto; padding-top:12px }
+    .pre0{ margin-top:calc(var(--topo) - 30px); padding-top:0 }
+    /* no celular o logo sai do menu e fica centralizado logo acima do título */
+    .nav .logo{ visibility:hidden }
+    .logo-capa{ display:block; grid-column:1/-1; grid-row:1; align-self:start; justify-self:center; z-index:4; width:104px; margin-top:calc(var(--topo) - 100px) }
+    .sub0{ grid-row:2; margin:0; padding:0 0 26px; border-bottom:1px solid var(--line); font-size:clamp(24px,7vw,34px) }
+    /* rodapé da capa centralizado: 2027 com as cidades ao lado e a ficha do curso em três colunas */
+    .lado.e,.lado.d{ grid-column:1; justify-self:center; text-align:center }
+    .lado.e{ grid-row:3; padding:24px 0 0 }
+    .lado.d{ grid-row:4; width:100%; padding:22px 0 48px }
+    .lado .data{ display:grid; grid-template-columns:auto auto; align-items:center; column-gap:14px; text-align:left; font-size:9.5px; letter-spacing:.26em; line-height:1.75 }
+    .lado .data b{ grid-row:1 / span 3; font-size:56px; margin:0 }
+    .lado .data br{ display:none } .lado .data .nw{ display:block }
+    .lado ul{ grid-template-columns:repeat(3,1fr); gap:0; border-top:1px solid var(--line); padding-top:18px; font-size:9px; letter-spacing:.26em }
+    .lado li{ padding:0 4px; border-bottom:0; white-space:nowrap } .lado li + li{ border-left:1px solid var(--line) }
+    .lado li b{ display:block; font-family:var(--tit); font-size:30px; line-height:1; letter-spacing:0; color:#fff; margin-bottom:6px }
     .duo,.quem .duo,.sobre .topo,.encontros .cab,.cartoes,.eixos{ grid-template-columns:1fr }
     .quadro{ width:100%; margin-bottom:64px } .quadro::before{ inset:14px -8px -14px 8px }
     .quadro .cartao{ left:50%; right:auto; bottom:-38px; transform:translateX(-50%); text-align:center; white-space:nowrap; background:#1E0B05; -webkit-backdrop-filter:none; backdrop-filter:none }
@@ -407,6 +424,7 @@
   @media (max-width:860px){ .profs .cab{ grid-template-columns:1fr } .plist{ grid-template-columns:1fr } .prof{ display:grid; grid-template-columns:120px 1fr } .prof .ft{ aspect-ratio:auto; height:100% } }
 
   .lado .data .nw{ white-space:nowrap }
+  @media (min-width:861px){ .lado li b{ font:inherit } .logo-capa{ display:none } }
 
   /* vídeo de apresentação na seção 2 (prévia muda em loop; o botão troca pelo vídeo completo com som) */
   .mercado .duo{ grid-template-columns:minmax(0,1.18fr) minmax(0,1fr) }
@@ -426,28 +444,25 @@
 
 <!-- 1 · CAPA -->
 <section class="capa" id="capa" data-n="01">
-  <span class="ring a"></span><span class="ring c"></span>
-  <svg class="ondas" viewBox="0 0 1640 420" preserveAspectRatio="none" aria-hidden="true" data-ondas="3"></svg>
+  <div class="foto fundo" data-rola="0.22"><img src="assets/capa-corredor.webp" alt="" fetchpriority="high"></div>
+  <div class="foto frente" data-rola="0.22"><img src="assets/capa-incubadora.webp" alt="Incubadora neonatal no corredor da UTI" fetchpriority="high"></div>
+  <span class="veu" aria-hidden="true"></span>
   <header class="nav">
     <a href="#capa" class="logo" aria-label="ITH"></a>
     <nav><a href="#sobre">O curso</a><a href="#diferenciais">Diferenciais</a><a href="#grade">Grade</a><a href="#encontros">Encontros</a></nav>
     <div class="tag">Guia do curso</div>
   </header>
   <div class="capa5">
+    <span class="logo logo-capa" aria-hidden="true" data-rola="-0.10"></span>
     <div class="pre0" data-rola="-0.10">Pós-graduação em UTI</div>
     <h1 class="palavra v" aria-label="UTI Neonatal e Pediátrica" data-rola="-0.10"><span class="ch" style="--i:0">N</span><span class="ch" style="--i:1">e</span><span class="ch" style="--i:2">o</span><span class="ch" style="--i:3">n</span><span class="ch" style="--i:4">a</span><span class="ch" style="--i:5">t</span><span class="ch" style="--i:6">a</span><span class="ch" style="--i:7">l</span></h1>
-    <div class="figura">
-      <span class="brilho" aria-hidden="true"></span>
-      <span class="arco" aria-hidden="true"></span>
-      <img class="gente" src="assets/capa-enfermeira.webp" alt="Enfermeira sorrindo para o recém-nascido que segura no colo" data-rola="0.24">
-    </div>
     <div class="palavra2 v" aria-hidden="true" data-rola="-0.04"><span class="ch" style="--i:0">P</span><span class="ch" style="--i:1">e</span><span class="ch" style="--i:2">d</span><span class="ch" style="--i:3">i</span><span class="ch" style="--i:4">á</span><span class="ch" style="--i:5">t</span><span class="ch" style="--i:6">r</span><span class="ch" style="--i:7">i</span><span class="ch" style="--i:8">c</span><span class="ch" style="--i:9">a</span></div>
     <p class="sub0 it" data-rola="-0.04">Não há <span>margem para erros</span></p>
     <div class="lado e">
       <div class="data"><b class="red">2027</b><span class="nw">Turmas em</span><br><span class="nw">Goiânia · GO</span><br><span class="nw">Brasília · DF</span></div>
     </div>
     <div class="lado d">
-      <ul><li>440 horas</li><li>Híbrido</li><li>15 meses</li></ul>
+      <ul><li><b>440</b> horas</li><li><b>15</b> meses</li><li><b>6</b> vivências</li></ul>
     </div>
   </div>
 </section>
