@@ -73,7 +73,7 @@
 
   <div class="passo">
     <div class="n">Último passo</div>
-    <p>Toque no botão e entre no grupo para concluir sua inscrição.</p>
+    <p>Entre para o nosso grupo e receba todas as informações.</p>
     <a class="wa" id="cta" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.03c-.25.69-1.44 1.33-2 1.4-.51.07-1.16.1-1.87-.12-.43-.14-.98-.32-1.69-.62-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.6-1.21-3.06 0-1.45.76-2.17 1.03-2.46.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.39-.25.66-.15.27.1 1.72.81 2.02.96.3.15.49.22.57.34.07.12.07.71-.18 1.4Z"/></svg><span id="ctaTxt">Entrar no grupo do WhatsApp</span></a>
   </div>
 
@@ -92,7 +92,7 @@
   var WA_COMERCIAL = 'https://wa.me/5562982445664?text=' + encodeURIComponent('Olá! Entrei na lista de espera da Pós em Urgência, Emergência e UTI em São Paulo.');
   var cta = document.getElementById('cta');
   if (GRUPO_URL.indexOf('http') === 0) { cta.href = GRUPO_URL; }
-  else { cta.href = WA_COMERCIAL; document.getElementById('ctaTxt').textContent = 'Falar com a ITH no WhatsApp'; }
+  else { cta.href = WA_COMERCIAL; }
   cta.addEventListener('click', function(){
     try{ fbq('track','Contact',{content_name:'Lista de espera SP · Urgência e Emergência + UTI'}); }catch(e){}
     try{ gtag('event','join_group',{group:'lista-espera-urgencia-sp'}); }catch(e){}
