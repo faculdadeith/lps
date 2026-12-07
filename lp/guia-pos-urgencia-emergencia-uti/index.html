@@ -445,6 +445,10 @@
   .filme .toca:hover i{ scale:1.07 }
   @keyframes pulsa{ 0%,100%{ box-shadow:0 0 0 12px rgba(255,90,78,.22),0 0 60px rgba(255,90,78,.6) } 50%{ box-shadow:0 0 0 22px rgba(255,90,78,.08),0 0 80px rgba(255,90,78,.8) } }
   @media (max-width:860px){ .mercado .duo{ grid-template-columns:1fr } .filme{ margin:0 calc(var(--pad) * -1) 8px; border-left:0; border-right:0 } }
+
+  /* logo da American Safety & Health Institute no cartão do BLS */
+  .bls .ashi{ position:relative; z-index:1 }
+  .bls .ashi img{ display:block; width:clamp(150px,14vw,210px); height:auto; background:#fff; padding:8px 10px; border-radius:4px }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -529,7 +533,7 @@
     <div class="faixas" aria-label="PICC, APH, Trauma, ECG, Ventilação mecânica, Classificação de risco, Suporte de vida obstétrico, Monitorização, Imaginologia, Segurança do paciente, Urgências psiquiátricas, Neurotrauma, Farmacologia, Biossegurança, BLS"><div class="faixa"><div><span>PICC</span><span>APH</span><span>Trauma</span><span>ECG</span><span>Ventilação mecânica</span><span>Classificação de risco</span><span>Suporte de vida obstétrico</span><span>Monitorização</span><span>PICC</span><span>APH</span><span>Trauma</span><span>ECG</span><span>Ventilação mecânica</span><span>Classificação de risco</span><span>Suporte de vida obstétrico</span><span>Monitorização</span></div></div><div class="faixa r"><div><span>Imaginologia</span><span>Segurança do paciente</span><span>Urgências psiquiátricas</span><span>Neurotrauma</span><span>Farmacologia</span><span>Biossegurança</span><span>BLS</span><span>Paciente crítico</span><span>Imaginologia</span><span>Segurança do paciente</span><span>Urgências psiquiátricas</span><span>Neurotrauma</span><span>Farmacologia</span><span>Biossegurança</span><span>BLS</span><span>Paciente crítico</span></div></div></div>
     <div class="rot rv">Além da técnica</div>
     <div class="cartoes">
-      <article class="vidro rv"><h3 class="v">Prática</h3><p>As disciplinas marcadas com <strong>VC</strong> têm <strong>vivência clínica</strong>: você treina APH, ECG, ventilação mecânica, equipamentos e trauma neurológico em laboratório de <strong>simulação realística</strong>, antes de aplicar no plantão.</p></article>
+      <article class="vidro rv"><h3 class="v">Prática</h3><p>Nas <strong>vivências clínicas</strong> com <strong>simulação realística</strong>, você treina APH, ECG, ventilação mecânica, equipamentos de alta tecnologia, trauma neurológico e sutura, tudo antes de aplicar no plantão.</p></article>
       <article class="vidro rv"><h3 class="v">Negócio</h3><p>A disciplina <strong>Saúde ITH 4.0: prática e negócio</strong> substitui o TCC tradicional: você entrega um <strong>plano de negócio</strong> para levar à sua instituição ou à sua consultoria.</p></article>
     </div>
     <p class="frase v rv">Seu próximo plantão<br><span class="red">começa na ITH.</span></p>
@@ -545,9 +549,9 @@
       <div class="kicker">Diferenciais</div>
       <h2 class="v">O que vem com a sua formação</h2>
     </div>
-    <div class="dgrid"><article class="vidro rv"><b class="v">01</b><h3 class="v">Dupla certificação · 880h</h3><p>Especialista em Urgência e Emergência + especialista em UTI, com diploma digital e QR Code de autenticidade.</p></article><article class="vidro rv"><b class="v">02</b><h3 class="v">Certificação por módulo</h3><p>Cada módulo que você conclui gera o seu certificado. Você não espera o fim da pós para comprovar o que já aprendeu: terminou o módulo, está certificado nele.</p></article><article class="vidro rv"><b class="v">03</b><h3 class="v">Aulas práticas</h3><p>Seis aulas práticas em simulação realística, uma em cada encontro presencial, além das aulas ao vivo.</p></article><article class="vidro rv"><b class="v">04</b><h3 class="v">Bônus: curso BLS</h3><p>Basic Life Support com credencial e carteirinha internacional da American Safety &amp; Health Institute.</p></article><article class="vidro rv"><b class="v">05</b><h3 class="v">Professores do plantão</h3><p>Professores que atuam em SAMU, pronto-socorro e terapia intensiva e trazem para a aula o que acontece de verdade no atendimento.</p></article></div>
+    <div class="dgrid"><article class="vidro rv"><b class="v">01</b><h3 class="v">Dupla certificação · 880h</h3><p>Especialista em Urgência e Emergência + especialista em UTI, com diploma digital e QR Code de autenticidade MEC.</p></article><article class="vidro rv"><b class="v">02</b><h3 class="v">Certificação por módulo</h3><p>Cada módulo que você conclui gera o seu certificado. Você não espera o fim da pós para comprovar o que já aprendeu: terminou o módulo, está certificado nele.</p></article><article class="vidro rv"><b class="v">03</b><h3 class="v">Aulas práticas</h3><p>Seis aulas práticas em simulação realística, uma em cada encontro presencial, além das aulas ao vivo e EAD.</p></article><article class="vidro rv"><b class="v">04</b><h3 class="v">Bônus: curso BLS</h3><p>Basic Life Support com credencial e carteirinha internacional da American Safety &amp; Health Institute.</p></article><article class="vidro rv"><b class="v">05</b><h3 class="v">Professores do plantão</h3><p>Professores que atuam em SAMU, pronto-socorro e terapia intensiva e trazem para a aula o que acontece de verdade no atendimento.</p></article></div>
     <div class="casa vidro rv">
-      <div><b class="v">+12 mil</b><span>alunos formados</span></div>
+      <div><b class="v">+15 mil</b><span>alunos formados</span></div>
       <div><b class="v">5</b><span>nota máxima no MEC</span></div>
       <p>A ITH é uma edtech de educação continuada em saúde e gestão, com alunos em mais de 6 países. Você aprende a conduta, treina com supervisão e <strong>segue conectado</strong> a conteúdos, comunidade e eventos depois da certificação.</p>
     </div>
@@ -571,7 +575,7 @@
         <div class="kicker">Público</div>
         <h2 class="v">Para quem é o curso?</h2>
         <p class="lead" style="margin-top:28px"><strong>Enfermeiros</strong> que atuam ou querem atuar no atendimento crítico e precisam de segurança e título para liderar:</p>
-        <ul class="chips5"><li>Pronto-socorro</li><li>SAMU</li><li>APH</li><li>UTI</li><li>Sala vermelha</li><li>Alta complexidade</li></ul>
+        <ul class="chips5"><li>Pronto-socorro</li><li>APH</li><li>Sala vermelha</li><li>UTI e raciocínio clínico</li><li>Trauma e emergências</li><li>Paciente crítico</li></ul>
         <div class="prog">
           <div><b class="v red">880</b>horas</div>
           <div><b class="v red">15</b>disciplinas</div>
@@ -593,7 +597,7 @@
     <div class="cab rv">
       <div>
         <div class="kicker">Grade curricular · 2027</div>
-        <h2 class="v">Um mês, <span class="red">uma disciplina</span></h2>
+        <h2 class="v">Disciplina liberada, <span class="red">por mês</span></h2>
       </div>
       <div class="legs"><div class="leg">Ao vivo + presencial</div><div class="leg vc">Com vivência clínica (VC)</div></div>
     </div>
@@ -625,7 +629,7 @@
       <ul>
         <li><b>Módulo</b>Concluiu o módulo, recebe o certificado dele.</li>
         <li><b>Entrada</b>Você começa pela disciplina do mês em que entrar, sem esperar nova turma.</li>
-        <li><b>Final</b>Com todos os módulos, recebe os dois títulos de especialista.</li>
+        <li><b>Final</b>Com todos os módulos, recebe os dois títulos de especialista com certificação MEC autorizada.</li>
       </ul>
     </div>
   </div>
@@ -640,7 +644,7 @@
         <div class="kicker">Mão na massa</div>
         <h2 class="v">Encontros presenciais</h2>
       </div>
-      <p class="lead rv">Uma vez a cada dois meses você vai a <strong>Goiânia</strong>, <strong>Brasília</strong>, <strong>Caldas Novas</strong> ou <strong>São Paulo</strong> para a aula presencial, depois das aulas ao vivo da disciplina. Todos têm <strong>aula prática</strong> em simulação realística.</p>
+      <p class="lead rv">Uma vez a cada dois meses você vai a <strong>Goiânia</strong>, <strong>Brasília</strong>, <strong>Caldas Novas</strong> ou <strong>São Paulo</strong> para a aula presencial, depois das aulas ao vivo da disciplina. Todos têm <strong>aula prática</strong> em simulação realística. O calendário é entregue ao se matricular.</p>
     </div>
     <div class="encs">
 <article class="enc rv"><div class="ph"><img src="assets/encontros/jan.webp" alt="Professor conduzindo atendimento ao paciente crítico no simulador monitorado" width="800" height="640" loading="lazy" decoding="async"></div><div class="corpo"><div class="data"><b class="v">Janeiro</b><span>Presencial · 2027</span></div><h3 class="v">PICC: cateter central de inserção periférica</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
@@ -649,7 +653,6 @@
 <article class="enc rv"><div class="ph"><img src="assets/encontros/jul.webp" alt="Alunas ventilando o simulador com bolsa-válvula-máscara" width="800" height="640" loading="lazy" decoding="async"><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">Julho</b><span>Presencial · 2027</span></div><h3 class="v">Ventilação mecânica e distúrbios respiratórios</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
 <article class="enc rv"><div class="ph"><img src="assets/encontros/set.webp" alt="Professor demonstrando o DEA para a turma" width="800" height="640" loading="lazy" decoding="async"><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">Setembro</b><span>Presencial · 2027</span></div><h3 class="v">Equipamentos em U/E e UTI: práticas avançadas</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
 <article class="enc rv"><div class="ph"><img src="assets/encontros/nov.webp" alt="Paciente imobilizado na prancha com proteção da coluna" width="800" height="640" loading="lazy" decoding="async"><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">Novembro</b><span>Presencial · 2027</span></div><h3 class="v">Emergências neurológicas: crânio e coluna</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
-<div class="enc fim rv"><b class="v">6</b><span>encontros presenciais em 2027<br>6 aulas práticas em simulação</span></div>
     </div>
     <div class="bls rv">
       <span class="bonus">Bônus</span>
@@ -658,7 +661,7 @@
         <p>Credencial com <strong>carteirinha internacional</strong> da American Safety &amp; Health Institute, em formato híbrido.</p>
         <small>A participação no curso de formação em BLS é opcional e não dá direito a reposição em caso de não comparecimento na data ofertada.</small>
       </div>
-      <div class="quando"><b>Jun</b>2028 · híbrido</div>
+      <div class="ashi"><img src="assets/ashi.webp" alt="American Safety &amp; Health Institute" width="324" height="126" loading="lazy" decoding="async"></div>
     </div>
   </div>
 </section>
@@ -669,7 +672,6 @@
   <span class="ring a"></span><span class="ring b"></span>
   <div class="wrap">
     <div class="selo-gira rv"><svg viewBox="0 0 132 132" aria-hidden="true"><defs><path id="cg" d="M66 66 m-52 0 a52 52 0 1 1 104 0 a52 52 0 1 1 -104 0"/></defs><text><textPath href="#cg" textLength="324" lengthAdjust="spacing">&#160;Urgência · Emergência · UTI · ITH ·</textPath></text></svg><span class="logo"></span></div>
-    <span class="logo rv"></span>
     <div class="pre rv">Pós-graduação em</div>
     <h2 class="v rv">Urgência, emergência<br><span class="red">e UTI</span></h2>
     <p class="cta it rv">Fale com um consultor ITH e garanta a sua vaga na turma 2027.</p>
