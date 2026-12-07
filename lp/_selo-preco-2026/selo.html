@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Selo "Últimos dias com preço de 2026" (substitui o selo Super Black). Exportar com exportar.sh -->
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@1,62..125,700..900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:transparent}
+.s{position:relative;width:1120px;height:399px;font-family:Archivo,sans-serif;font-style:italic}
+.orb{position:absolute;inset:0}
+.top{position:absolute;left:128px;top:10px;font-weight:900;font-stretch:100%;font-size:54px;line-height:1;letter-spacing:-.01em;color:#eef1fb;-webkit-text-stroke:3px var(--dk);paint-order:stroke fill;text-transform:uppercase;white-space:nowrap}
+.top em{font-style:italic;color:transparent;background:var(--g3);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:0}
+.big{position:absolute;left:96px;top:62px;padding-right:40px;font-weight:900;font-stretch:88%;font-size:330px;line-height:.98;letter-spacing:-.035em;color:transparent;background:var(--g);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:4px var(--dk);paint-order:stroke fill;filter:drop-shadow(0 6px 0 rgba(0,0,0,.25))}
+.ith{position:absolute;left:900px;bottom:62px;padding-right:24px;font-weight:900;font-stretch:80%;font-size:112px;line-height:1;letter-spacing:-.02em;color:transparent;background:var(--g2);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:3px var(--dk);paint-order:stroke fill}
+.cruz{position:absolute;left:930px;top:96px;width:92px;height:92px}
+</style></head>
+<body><div class="s" id="s">
+  <svg class="orb" viewBox="0 0 1120 399"><path d="M240 330 C 40 300, -10 210, 120 150 M1030 160 C 1110 200, 1110 260, 1060 295" fill="none" stroke="var(--dk)" stroke-width="12" stroke-linecap="round"/><path d="M240 330 C 40 300, -10 210, 120 150 M1030 160 C 1110 200, 1110 260, 1060 295" fill="none" stroke="#eef1fb" stroke-width="6" stroke-linecap="round"/></svg>
+  <div class="top">Últimos dias com <em>preço de</em></div>
+  <div class="big">2026</div>
+  <svg class="cruz" viewBox="0 0 12 12"><path d="M4 0h4v4h4v4H8v4H4V8H0V4h4z" fill="#eef1fb" stroke="var(--dk)" stroke-width=".6" paint-order="stroke"/><path d="M5 1h2v4h4v2H7v4H5V7H1V5h4z" fill="none" stroke="var(--dk)" stroke-width=".35"/></svg>
+  <div class="ith">ITH</div>
+</div>
+<script>
+var C={azul:['#0a3fd6','#0a52ff','#00e1ff','#041a5c'],vermelho:['#a50000','#e00000','#ff3b2b','#3a0000'],salmao:['#d9533a','#ee6a50','#ffb08f','#521b0e'],roxo:['#5a17a8','#8b2be2','#d3a2fa','#2a0a45']};
+var c=C[(location.hash||'#azul').slice(1)]||C.azul, s=document.getElementById('s').style;
+s.setProperty('--g','linear-gradient(180deg,'+c[0]+' 0%,'+c[1]+' 45%,'+c[2]+' 100%)');
+s.setProperty('--g2','linear-gradient(180deg,'+c[2]+','+c[1]+')');
+s.setProperty('--g3','linear-gradient(180deg,'+c[2]+','+c[2]+')');
+s.setProperty('--dk',c[3]);
+</script>
+</body></html>
