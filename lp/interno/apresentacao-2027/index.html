@@ -161,7 +161,7 @@ var MP=[0,8.49,16.16,24.66,32.88,41.37,49.59,58.08,66.58,74.79,83.29,91.51,100];
 var DIM=[31,28,31,30,31,30,31,31,30,31,30,31];
 
 /* campanhas principais do ano: nome, tipo, início %, largura %, dias de oferta, mês(es) */
-var GP=[["Virada ITH","p",0.82,7.67,28,[0]],["Mês do Consumidor","p",16.16,8.49,31,[2]],["Semana Nova ITH","t",26.03,1.64,6,[3]],["Mês da Enfermagem","p",35.89,5.48,20,[4]],["Aniversário ITH","p",49.59,8.49,31,[6]],["Início do 2º semestre","p",58.36,8.22,30,[7]],["Black dos Alunos","a",79.45,12.05,44,[9,10]],["Super Black","p",83.29,8.22,30,[10]],["Últimos dias · preço 2027","p",91.51,8.49,31,[11]]];
+var GP=[["Virada ITH","p",0.82,7.67,28,[0]],["Mês do Consumidor","p",16.16,8.49,31,[2]],["Nova ITH","t",26.03,6.85,25,[3]],["Mês da Enfermagem","p",35.89,5.48,20,[4]],["Aniversário ITH","p",49.59,8.49,31,[6]],["Início do 2º semestre","p",58.36,8.22,30,[7]],["Black dos Alunos","a",79.45,12.05,44,[9,10]],["Super Black","p",83.29,8.22,30,[10]],["Últimos dias · preço 2027","p",91.51,8.49,31,[11]]];
 var COL={p:"var(--verde)",t:"var(--azul)",h:"var(--h72)",a:"#0B8F5C"};
 
 function gantt(m){
@@ -192,10 +192,10 @@ var M=[
   ks:[["Mês do Consumidor","todas as frentes"],["1–31/mar","oferta aberta"],["15/mar","Dia do Consumidor"],["Turma SP","aula inaugural · data a definir"]],
   b:[[1,7,"Follow-up dos inscritos da Imersão"]],c:[],v:[[1,31,"Mês do Consumidor · condição a definir","vp"]],d:[[8,"Dia da Mulher"],[15,"Dia do Consumidor"]],
   cards:[["Para quem","Todas as frentes, com abertura no primeiro dia útil de março, segunda 1/mar."],["A oferta","Março inteiro de oferta. A condição e os lotes ficam com a diretoria."],["Destaque","Sem evento principal: o Dia do Consumidor, segunda 15/mar, é o ponto alto do mês."]]},
- {k:"turma",tag:"Rebrand · lançamento",t:"Lançamento da Nova ITH",big:["6/abr","live de revelação do rebrand"],
-  ks:[["Nova ITH","rebrand · todas as frentes"],["6–11/abr","Semana Nova ITH"],["12/mai","próxima oferta"],["2 datas","Saúde e Segurança no Trabalho"]],
-  b:[[1,5,"Contagem regressiva · lista “primeiro a ver”"],[19,30,"Inscrições da Jornada de Enfermagem"]],c:[[6,"Live de revelação"]],v:[[6,11,"Semana Nova ITH","vt"]],d:[[7,"Dia Mundial da Saúde"],[28,"Dia Mundial da Segurança no Trabalho"]],
-  cards:[["O que é","A ITH Educação apresenta a nova marca numa live de revelação na terça 6/abr, véspera do Dia Mundial da Saúde."],["A oferta","Semana Nova ITH, de 6 a 11/abr: primeira oferta com a marca nova, em todas as frentes, com bônus e sem desconto de pico."],["Evento-chave","Live de revelação da Nova ITH na terça 6/abr, com a oferta aberta logo em seguida."]]},
+ {k:"turma",tag:"Rebrand · apresentação pública",t:"Nova ITH",big:["25 dias","de oferta · 6 a 30/abr"],
+  ks:[["Nova ITH","apresentação pública · rebrand ITH"],["6–30/abr","oferta aberta"],["ter 6/abr","live de revelação"],["12/mai","Mês da Enfermagem"]],
+  b:[[1,5,"Contagem regressiva · lista “primeiro a ver”"],[19,30,"Inscrições da Jornada de Enfermagem"]],c:[[6,"Live de revelação"]],v:[[6,30,"Nova ITH (apresentação pública · rebrand ITH)","vt"]],d:[[7,"Dia Mundial da Saúde"],[28,"Dia Mundial da Segurança no Trabalho"]],
+  cards:[["O que é","Nova ITH (apresentação pública · rebrand ITH): a ITH Educação apresenta a nova marca numa live de revelação na terça 6/abr."],["A oferta","De terça 6 a sexta 30/abr: primeira oferta com a marca nova, em todas as frentes, com bônus e sem desconto de pico."],["Evento-chave","Live de revelação na terça 6/abr, a única live do ano, com a oferta aberta logo em seguida."]]},
  {k:"pico",tag:"Campanha · condição única",t:"Mês da Enfermagem",big:["20 dias","de oferta · 12 a 31/mai"],
   ks:[["Mês da Enfermagem","enfermagem e estética"],["12–31/mai","oferta aberta"],["Junho","Imersão ITH, só captação"],["3 datas","Parteira, Enfermeiro, CCIH"]],
   b:[[1,7,"Inscrições da Jornada"],[8,"Jornada presencial"]],c:[],v:[[12,31,"Mês da Enfermagem · condição única, sem lotes","vp"]],d:[[5,"Dia Internacional da Parteira"],[12,"Dia do Enfermeiro"],[15,"Dia do Controle de Infecção Hospitalar"]],
@@ -276,7 +276,7 @@ function calSlide(i){
   h+='<div class="gp-ks in" style="--d:2">'+o.ks.map(function(k,j){return '<div class="gp-k'+(j===0&&o.k!=="quiet"?" hl":"")+'"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>'}).join("")+'</div>';
   return h+'</div><span class="num"></span></section>';
 }
-var html='<section class="slide"><div class="top"><span class="eyebrow">Visão do ano</span>'+LOGO+'</div><div class="body" style="gap:10px"><h2 class="in" style="font-size:44px">As <em>campanhas</em> de 2027</h2><div class="in" style="--d:1">'+gantt(null)+'<p class="note">Imersão ITH online em fevereiro, junho, agosto e setembro. Fevereiro, junho e setembro não têm campanha de vendas. Agosto tem Imersão online e Jornada presencial junto com a campanha.</p></div><div class="gp-ks in" style="--d:2"><div class="gp-k"><b>9 meses</b><span>com campanha de vendas</span></div><div class="gp-k"><b>4 Imersões</b><span>online · fev, jun, ago e set</span></div><div class="gp-k"><b>18/out → 30/nov</b><span>Black para alunos e não alunos</span></div><div class="gp-k"><b>221 dias</b><span>de campanha · 61% do ano</span></div></div></div><span class="num"></span></section>';
+var html='<section class="slide"><div class="top"><span class="eyebrow">Visão do ano</span>'+LOGO+'</div><div class="body" style="gap:10px"><h2 class="in" style="font-size:44px">As <em>campanhas</em> de 2027</h2><div class="in" style="--d:1">'+gantt(null)+'<p class="note">Imersão ITH online em fevereiro, junho, agosto e setembro. Fevereiro, junho e setembro não têm campanha de vendas. Agosto tem Imersão online e Jornada presencial junto com a campanha.</p></div><div class="gp-ks in" style="--d:2"><div class="gp-k"><b>9 meses</b><span>com campanha de vendas</span></div><div class="gp-k"><b>4 Imersões</b><span>online · fev, jun, ago e set</span></div><div class="gp-k"><b>18/out → 30/nov</b><span>Black para alunos e não alunos</span></div><div class="gp-k"><b>240 dias</b><span>de campanha · 66% do ano</span></div></div></div><span class="num"></span></section>';
 for(var i=0;i<12;i++) html+=calSlide(i)+monthSlide(i);
 var host=document.getElementById("gen");host.insertAdjacentHTML("beforebegin",html);host.remove();
 
