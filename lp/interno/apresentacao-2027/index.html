@@ -161,7 +161,7 @@ var MP=[0,8.49,16.16,24.66,32.88,41.37,49.59,58.08,66.58,74.79,83.29,91.51,100];
 var DIM=[31,28,31,30,31,30,31,31,30,31,30,31];
 
 /* campanhas principais do ano: nome, tipo, início %, largura %, dias de oferta, mês(es) */
-var GP=[["Virada ITH","p",0.00,8.49,31,[0]],["Mês do Consumidor","p",16.16,8.49,31,[2]],["Semana Nova ITH","t",26.03,1.64,6,[3]],["Semana da Enfermagem","p",35.89,5.48,20,[4]],["Aniversário ITH","p",49.59,8.49,31,[6]],["Semana das Pós Híbridas","t",58.36,1.92,7,[7]],["Black antecipada · alunos","a",79.45,12.05,44,[9,10]],["Super Black","p",83.29,8.22,30,[10]],["Últimos dias · preço 2027","p",91.51,8.49,31,[11]]];
+var GP=[["Virada ITH","p",0.82,7.67,28,[0]],["Mês do Consumidor","p",16.16,8.49,31,[2]],["Semana Nova ITH","t",26.03,1.64,6,[3]],["Semana da Enfermagem","p",35.89,5.48,20,[4]],["Aniversário ITH","p",49.59,8.49,31,[6]],["Semana das Pós Híbridas","t",58.36,1.92,7,[7]],["Black antecipada · alunos","a",79.45,12.05,44,[9,10]],["Super Black","p",83.29,8.22,30,[10]]];
 var COL={p:"var(--verde)",t:"var(--azul)",h:"var(--h72)",a:"#0B8F5C"};
 
 function gantt(m){
@@ -180,10 +180,10 @@ function gantt(m){
 /* ---------- conteúdo de cada mês ---------- */
 /* faixas: b = aumento de base, c = coordenação/Open Lab/live, v = vendas, d = datas. Item: [dia, texto] ou [início, fim, texto(, estilo)] */
 var M=[
- {k:"pico",tag:"Campanha · lotes",t:"Virada ITH",big:["31 dias","de oferta · 1 a 31/jan"],
-  ks:[["Virada ITH","avanço e novos horizontes"],["1–31/jan","últimos dias do preço de 2026"],["1/fev","entra a tabela 2027"],["2 datas","Esteticista e Farmacêutico"]],
-  b:[[1,2,"Lista de dezembro"],[30,"Workshop presencial HOSPCOM · São Paulo · tema a definir"]],c:[[3,"Live “Tabela 2027”"],[26,"Live tira-dúvidas"]],v:[[1,17,"Lote 1","vp"],[18,25,"Lote 2","vp"],[26,31,"Lote 3","vp"]],d:[[18,"Esteticista"],[20,"Farmacêutico"]],
-  cards:[["Tema","Avanço e novos horizontes. Subtema: “aproveite os últimos dias com o preço de 2026 para dar a sua virada”."],["A oferta","Emenda com a campanha de dezembro. Preço de 2026 até 31/jan; em 1/fev entra a tabela 2027, sem volta."],["Por que funciona","O prazo é real: depois de 31/jan o preço sobe. Dá urgência sem inventar desconto."]]},
+ {k:"pico",tag:"Campanha · lotes",t:"Virada ITH",big:["28 dias","de oferta · 4 a 31/jan"],
+  ks:[["Virada ITH","avanço e novos horizontes"],["20/dez–3/jan","captação · só lista"],["4–31/jan","venda · preço de 2026"],["2 datas","Esteticista e Farmacêutico"]],
+  b:[[1,3,"Captação · desde 20/dez"],[30,"Workshop presencial HOSPCOM · São Paulo · tema a definir"]],c:[[3,"Live “Tabela 2027”"],[26,"Live tira-dúvidas"]],v:[[4,17,"Lote 1","vp"],[18,25,"Lote 2","vp"],[26,31,"Lote 3","vp"]],d:[[18,"Esteticista"],[20,"Farmacêutico"]],
+  cards:[["Tema","Avanço e novos horizontes. Subtema: “aproveite os últimos dias com o preço de 2026 para dar a sua virada”."],["A oferta","Captação de 20/dez a 3/jan, só lista. Venda de 4 a 31/jan com o preço de 2026; em 1/fev entra a tabela 2027, sem volta."],["Por que funciona","O prazo é real: depois de 31/jan o preço sobe. Dá urgência sem inventar desconto."]]},
  {k:"quiet",tag:"Sem oferta · aumento de base",t:"Imersão ITH",big:["15 dias","de Imersão · 14 a 28/fev"],
   ks:[["Imersão ITH","minicursos grátis com certificado"],["14–28/fev","cursos abertos"],["1 por pós","com live tira-dúvidas"],["1/mar","próxima oferta"]],
   b:[[1,13,"Inscrições da Imersão ITH"],[14,28,"Imersão ITH · um minicurso grátis por pós, com certificado"]],c:[[22,25,"Lives tira-dúvidas","ic"]],v:[[1,28,"Sem carrinho · tabela 2027 vigente","vq"]],d:[[9,"Carnaval"]],
@@ -224,10 +224,10 @@ var M=[
   ks:[["Super Black","todas as frentes"],["1–30/nov","novembro inteiro"],["26/nov","Black Friday · último lote"],["3 datas","Qualidade, Prematuridade, Biomédico"]],
   b:[],c:[[1,"Live de abertura"],[6,"Open Lab Black"]],v:[[1,14,"Lote 1","vp"],[15,25,"Lote 2","vp"],[26,30,"Lote 3 · Black Friday","vp"]],d:[[11,"Qualidade"],[17,"Prematuridade"],[20,"Biomédico"]],
   cards:[["Para quem","Todas as frentes. Alunos seguem com a condição de outubro até 30/nov."],["A oferta","Novembro inteiro, menor preço do ano para o público geral, em 3 lotes. O último lote abre na Black Friday, sexta 26/nov."],["Evento-chave","Live de abertura em 1/nov e Open Lab Black no sábado 6/nov."]]},
- {k:"pico",tag:"Campanha · virada de preço",t:"Últimos dias com o preço de 2027",big:["31 dias","de oferta · 1 a 31/dez"],
-  ks:[["Preço de 2027","últimos dias"],["1–31/dez","emenda com a Black"],["jan/2028","Virada ITH 2028"],["Retrospectiva","alunos e professores"]],
-  b:[[1,31,"Leads da Black que não fecharam"]],c:[],v:[[1,31,"Últimos dias com o preço de 2027","vp"]],d:[[25,"Natal"]],
-  cards:[["A oferta","Abre logo depois da Black, quarta 1/dez, com o preço de 2027 até a virada."],["Depois","Em janeiro/2028 vira a Virada ITH 2028, com os últimos dias do preço de 2027."],["Conteúdo","Retrospectiva 2027 com alunos e professores."]]}
+ {k:"quiet",tag:"Sem oferta · captação",t:"Captação da Virada 2028",big:["12 dias","de captação · 20 a 31/dez"],
+  ks:[["Sem oferta","depois da Black"],["1–19/dez","pausa e retrospectiva"],["20/dez–3/jan","captação · só lista"],["4/jan/2028","abre a venda"]],
+  b:[[20,31,"Captação da Virada 2028 · até 3/jan"]],c:[[1,19,"Retrospectiva 2027 com alunos e professores","ic"]],v:[[1,31,"Sem carrinho · perpétuo","vq"]],d:[[25,"Natal"]],
+  cards:[["Foco","Pausa depois da Black, com retrospectiva de alunos e professores até 19/dez."],["Captação","De 20/dez a 3/jan, só lista para a Virada ITH 2028, sem venda."],["Depois","A venda da Virada 2028 abre em 4/jan, com o preço de 2027 até 31/jan."]]}
 ];
 
 function lane(items,N,cls){
@@ -276,7 +276,7 @@ function calSlide(i){
   h+='<div class="gp-ks in" style="--d:2">'+o.ks.map(function(k,j){return '<div class="gp-k'+(j===0&&o.k!=="quiet"?" hl":"")+'"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>'}).join("")+'</div>';
   return h+'</div><span class="num"></span></section>';
 }
-var html='<section class="slide"><div class="top"><span class="eyebrow">Visão do ano</span>'+LOGO+'</div><div class="body" style="gap:10px"><h2 class="in" style="font-size:44px">Uma <em>campanha principal</em> por mês</h2><div class="in" style="--d:1">'+gantt(null)+'<p class="note">Fevereiro e junho são Imersões ITH, só de captação. Setembro fica sem campanha. As ações secundárias (72h e Semana do Fisio) estão no calendário completo.</p></div><div class="gp-ks in" style="--d:2"><div class="gp-k"><b>9 meses</b><span>com campanha de vendas</span></div><div class="gp-k"><b>2 Imersões</b><span>só de captação · fev e jun</span></div><div class="gp-k"><b>18/out → 31/dez</b><span>oferta contínua: Black e preço de 2027</span></div><div class="gp-k"><b>201 dias</b><span>de campanha principal · 55% do ano</span></div></div></div><span class="num"></span></section>';
+var html='<section class="slide"><div class="top"><span class="eyebrow">Visão do ano</span>'+LOGO+'</div><div class="body" style="gap:10px"><h2 class="in" style="font-size:44px">Uma <em>campanha principal</em> por mês</h2><div class="in" style="--d:1">'+gantt(null)+'<p class="note">Fevereiro e junho são Imersões ITH, só de captação. Setembro fica sem campanha. As ações secundárias (72h e Semana do Fisio) estão no calendário completo.</p></div><div class="gp-ks in" style="--d:2"><div class="gp-k"><b>8 meses</b><span>com campanha de vendas</span></div><div class="gp-k"><b>2 Imersões</b><span>só de captação · fev e jun</span></div><div class="gp-k"><b>18/out → 30/nov</b><span>Black em três fases</span></div><div class="gp-k"><b>167 dias</b><span>de campanha principal · 46% do ano</span></div></div></div><span class="num"></span></section>';
 for(var i=0;i<12;i++) html+=calSlide(i)+monthSlide(i);
 var host=document.getElementById("gen");host.insertAdjacentHTML("beforebegin",html);host.remove();
 
