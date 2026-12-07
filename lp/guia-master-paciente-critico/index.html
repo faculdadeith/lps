@@ -7,19 +7,20 @@
 <meta name="theme-color" content="#070707">
 <meta name="robots" content="noindex">
 <title>Guia do curso · Master em Procedimentos Avançados no Paciente Crítico · ITH</title>
-<meta name="description" content="Guia do curso do Master em Procedimentos Avançados no Paciente Crítico da ITH: seis módulos presenciais em Goiânia, para quem fez ou está terminando a Pós em Urgência, Emergência e UTI.">
+<meta name="description" content="Guia do curso do Master em Procedimentos Avançados no Paciente Crítico da ITH: seis módulos presenciais em Goiânia (GO) e Brasília (DF), para quem fez ou está terminando a Pós em Urgência, Emergência e UTI.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ITH">
 <meta property="og:title" content="Guia do curso · Master em Procedimentos Avançados no Paciente Crítico · ITH">
-<meta property="og:description" content="Turmas 2027 em Goiânia: máscara laríngea, punção intraóssea, PICC guiado por USG, sutura, catástrofes e suporte avançado de vida.">
+<meta property="og:description" content="Turmas 2027 em Goiânia e Brasília: máscara laríngea, punção intraóssea, PICC guiado por USG, sutura, catástrofes e suporte avançado de vida.">
 <meta property="og:image" content="https://mkt.faculdadeith.com.br/lp/guia-master-paciente-critico/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Equipe do SAMU 192 em frente à ambulância: guia do Master em Procedimentos Avançados no Paciente Crítico da ITH">
+<meta property="og:image:alt" content="Enfermeira empurrando a maca no corredor do hospital: guia do Master em Procedimentos Avançados no Paciente Crítico da ITH">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://mkt.faculdadeith.com.br/lp/guia-master-paciente-critico/assets/og.jpg">
 <link rel="preload" href="assets/owners/Owners-XNarrow-XBlack.otf" as="font" type="font/otf" crossorigin>
-<link rel="preload" href="assets/samu-equipe.webp" as="image">
+<link rel="preload" href="assets/enfermeira-maca.webp" as="image">
+<link rel="preload" href="assets/corredor.webp" as="image">
 <style>
   /* Owners: a mesma família dos motions da ITH. "Owners" (largura normal) no texto; "Owners XNarrow" (condensada pesada) nos títulos */
   @font-face{ font-family:"Owners"; src:url(assets/owners/Owners-Light.otf) format("opentype"); font-weight:300; font-display:swap }
@@ -398,6 +399,27 @@
   /* o "h" de horas fica colado ao número no bloco do combo */
   .bls .quando b{ white-space:nowrap; padding-right:.14em; margin-right:-.14em }
   .bls .quando b small{ display:inline; margin:0 0 0 .04em; font-size:.5em; line-height:1; color:inherit }
+
+  /* ---------- capa em camadas: corredor ao fundo, PACIENTE atrás da enfermeira, CRÍTICO e o subtítulo na frente ---------- */
+  .capa .fundo{ position:absolute; left:0; right:0; top:-40%; bottom:0; z-index:0; pointer-events:none; background:url(assets/corredor.webp) center 62%/cover no-repeat; filter:saturate(.5) brightness(.5) contrast(1.05) }
+  .capa .fundo::after{ content:""; position:absolute; inset:0; background:radial-gradient(62% 52% at 50% 58%,rgba(58,9,6,.25) 0%,rgba(7,7,7,.78) 78%),linear-gradient(180deg,rgba(7,7,7,.8) 0%,rgba(7,7,7,0) 34%,rgba(7,7,7,0) 64%,#030303 100%) }
+  .figura .arco{ display:none }
+  .figura .gente{ left:0; top:0; bottom:auto; width:100%; margin-left:0; -webkit-mask-image:none; mask-image:none }
+  .figura .brilho{ top:42% }
+  .lado .data,.lado ul{ text-shadow:0 2px 14px rgba(0,0,0,.9) }
+  @media (min-width:861px){
+    .figura{ align-self:start; justify-self:center; width:155%; aspect-ratio:600/570; margin-top:calc(var(--topo) - var(--fs) * .27) }
+    /* 2027 e a ficha do curso começam abaixo do CRÍTICO, na linha do subtítulo: nunca encostam nos títulos */
+    .lado{ align-self:start; padding-bottom:0; margin-top:calc(var(--topo) + var(--fs) * 2.04 + 10px) }
+  }
+  @media (max-width:860px){
+    /* no celular: título inteiro em cima, enfermeira logo abaixo do subtítulo, maior e parada (só o corredor anda) */
+    .figura{ width:128%; aspect-ratio:600/570; margin-top:calc(var(--topo) + var(--fs) * 2.5) }
+    .figura .gente{ translate:none !important }
+    .sub0{ z-index:5 }
+    .palavra2{ margin-top:calc(var(--topo) + var(--fs) * 1.02) }
+    .sub0{ margin-top:calc(var(--topo) + var(--fs) * 2.12) }
+  .lado .data .nw{ white-space:nowrap }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -405,6 +427,7 @@
 
 <!-- 1 · CAPA -->
 <section class="capa" id="capa" data-n="01">
+  <div class="fundo" aria-hidden="true" data-rola="0.38"></div>
   <span class="ring a"></span><span class="ring c"></span>
   <svg class="ondas" viewBox="0 0 1640 420" preserveAspectRatio="none" aria-hidden="true" data-ondas="3"></svg>
   <header class="nav">
@@ -418,12 +441,12 @@
     <div class="figura">
       <span class="brilho" aria-hidden="true"></span>
       <span class="arco" aria-hidden="true"></span>
-      <img class="gente" src="assets/samu-equipe.webp" alt="Dupla do SAMU 192 de uniforme, em frente à ambulância com as luzes acesas" data-rola="0.24">
+      <img class="gente" src="assets/enfermeira-maca.webp" alt="Enfermeira de máscara e touca correndo pelo corredor do hospital empurrando a maca com um paciente em oxigênio" data-rola="-0.13">
     </div>
     <div class="palavra2 v" aria-hidden="true" data-rola="-0.04"><span class="ch" style="--i:0">C</span><span class="ch" style="--i:1">r</span><span class="ch" style="--i:2">í</span><span class="ch" style="--i:3">t</span><span class="ch" style="--i:4">i</span><span class="ch" style="--i:5">c</span><span class="ch" style="--i:6">o</span></div>
     <p class="sub0 it" data-rola="-0.04">Procedimentos <span>avançados</span></p>
     <div class="lado e">
-      <div class="data"><b class="red">2027</b>Turmas Goiânia · GO</div>
+      <div class="data"><b class="red">2027</b><span class="nw">Turmas em</span><br><span class="nw">Goiânia · GO</span><br><span class="nw">Brasília · DF</span></div>
     </div>
     <div class="lado d">
       <ul><li>6 módulos</li><li>Presencial</li><li>12 dias</li></ul>
@@ -436,7 +459,7 @@
   <div class="wrap">
     <div class="duo">
       <div class="quadro rv">
-        <div class="foto"><img src="assets/bg-hero-samu.webp" alt="Equipe do SAMU 192 reunida em frente à ambulância, à noite" loading="lazy" style="object-position:62% 50%"></div>
+        <div class="foto"><img src="assets/treino-rcp.webp" alt="Turma treinando compressões torácicas no manequim de reanimação" loading="lazy" style="object-position:45% 50%"></div>
         <div class="cartao vidro"><b class="v">6</b>módulos práticos</div>
         <div class="selo-gira"><svg viewBox="0 0 132 132" aria-hidden="true"><defs><path id="cm" d="M66 66 m-52 0 a52 52 0 1 1 104 0 a52 52 0 1 1 -104 0"/></defs><text><textPath href="#cm" textLength="324" lengthAdjust="spacing">&#160;Paciente · Crítico · Procedimentos ·</textPath></text></svg><span class="logo"></span></div>
       </div>
@@ -478,7 +501,7 @@
     <div class="faixas" aria-label="Máscara laríngea, Via aérea, Punção intraóssea, PICC, Ultrassom, Cateterismo umbilical, Sutura, Catástrofes, Múltiplas vítimas, Triagem, Suporte avançado de vida, Sala vermelha"><div class="faixa"><div><span>Máscara laríngea</span><span>Via aérea</span><span>Punção intraóssea</span><span>PICC</span><span>Ultrassom</span><span>Cateterismo umbilical</span><span>Máscara laríngea</span><span>Via aérea</span><span>Punção intraóssea</span><span>PICC</span><span>Ultrassom</span><span>Cateterismo umbilical</span></div></div><div class="faixa r"><div><span>Sutura</span><span>Catástrofes</span><span>Múltiplas vítimas</span><span>Triagem</span><span>Suporte avançado de vida</span><span>Sala vermelha</span><span>Sutura</span><span>Catástrofes</span><span>Múltiplas vítimas</span><span>Triagem</span><span>Suporte avançado de vida</span><span>Sala vermelha</span></div></div></div>
     <div class="rot rv">Além da técnica</div>
     <div class="cartoes">
-      <article class="vidro rv"><h3 class="v">Prática</h3><p>Cada módulo é um <strong>encontro presencial de dois dias</strong> em Goiânia, com simuladores e o procedimento feito por você: inserir a máscara laríngea, puncionar o acesso intraósseo, passar o PICC e suturar.</p></article><article class="vidro rv"><h3 class="v">Carreira</h3><p>Procedimentos avançados no currículo abrem portas em <strong>SAMU, pronto-socorro, UTI e equipes de resgate</strong>, onde a vaga vai para quem já chega treinado.</p></article>
+      <article class="vidro rv"><h3 class="v">Prática</h3><p>Cada módulo é um <strong>encontro presencial de dois dias</strong> em Goiânia ou Brasília, com simuladores e o procedimento feito por você: inserir a máscara laríngea, puncionar o acesso intraósseo, passar o PICC e suturar.</p></article><article class="vidro rv"><h3 class="v">Carreira</h3><p>Procedimentos avançados no currículo abrem portas em <strong>SAMU, pronto-socorro, UTI e equipes de resgate</strong>, onde a vaga vai para quem já chega treinado.</p></article>
     </div>
     <p class="frase v rv">Seu próximo nível<br><span class="red">começa na ITH.</span></p>
   </div>
@@ -520,7 +543,7 @@
         <h2 class="v">Para quem é o curso?</h2>
         <p class="lead" style="margin-top:28px"><strong>Enfermeiros</strong> que já concluíram a Pós em Urgência, Emergência e UTI, ou estão terminando, e querem dominar os procedimentos do paciente crítico em:</p>
         <ul class="chips5"><li>SAMU</li><li>Pronto-socorro</li><li>UTI</li><li>Sala vermelha</li><li>APH</li><li>Resgate</li></ul>
-        <div class="prog"><div><b class="v red">6</b>módulos</div><div><b class="v red">12 dias</b>de prática presencial</div><div><b class="v red">2 dias</b>por encontro presencial</div><div><b class="v red">Presencial</b>Goiânia · GO</div></div>
+        <div class="prog"><div><b class="v red">6</b>módulos</div><div><b class="v red">12 dias</b>de prática presencial</div><div><b class="v red">2 dias</b>por encontro presencial</div><div><b class="v red">Presencial</b>Goiânia · GO e Brasília · DF</div></div>
         <p class="nota">Pré-requisito: Pós em Urgência, Emergência e UTI concluída ou em fase final</p>
       </div>
       <div class="vaga" aria-hidden="true"></div>
@@ -567,7 +590,7 @@
         <div class="kicker">Mão na massa</div>
         <h2 class="v">Encontros presenciais</h2>
       </div>
-      <p class="lead rv">Uma vez por mês você vem a <strong>Goiânia</strong> para dois dias de imersão em um módulo. Escolha a turma que cabe na sua agenda: os módulos são os mesmos.</p>
+      <p class="lead rv">Uma vez por mês você vem a <strong>Goiânia ou Brasília</strong> para dois dias de imersão em um módulo. Escolha a turma que cabe na sua agenda: os módulos são os mesmos.</p>
     </div>
     <div class="encs">
 <article class="enc rv"><div class="ph"><img src="assets/encontros/mascara.webp" alt="Alunas ventilando o simulador com bolsa-válvula-máscara" loading="lazy" decoding="async"></div><div class="corpo"><div class="data"><b class="v">Abril</b><span>Turma 1 · 2027</span></div><h3 class="v">Máscara laríngea</h3><div class="quando">Turma 2 <em>outubro · 2027</em></div></div></article>
@@ -576,7 +599,7 @@
 <article class="enc rv"><div class="ph"><img src="assets/encontros/sutura.webp" alt="Professora e aluno posicionando os eletrodos do ECG em paciente modelo" loading="lazy" decoding="async"></div><div class="corpo"><div class="data"><b class="v">Julho</b><span>Turma 1 · 2027</span></div><h3 class="v">Técnicas de sutura</h3><div class="quando">Turma 2 <em>janeiro · 2028</em></div></div></article>
 <article class="enc rv"><div class="ph"><img src="assets/encontros/catastrofes.webp" alt="Alunas imobilizando paciente na prancha rígida" loading="lazy" decoding="async"></div><div class="corpo"><div class="data"><b class="v">Agosto</b><span>Turma 1 · 2027</span></div><h3 class="v">Catástrofes e acidentes</h3><div class="quando">Turma 2 <em>fevereiro · 2028</em></div></div></article>
 <article class="enc rv"><div class="ph"><img src="assets/encontros/sav.webp" alt="Professor demonstrando o DEA para a turma" loading="lazy" decoding="async"></div><div class="corpo"><div class="data"><b class="v">Setembro</b><span>Turma 1 · 2027</span></div><h3 class="v">Suporte avançado de vida</h3><div class="quando">Turma 2 <em>março · 2028</em></div></div></article>
-<div class="enc fim rv"><b class="v">12</b><span>dias de imersão presencial em Goiânia por turma<br>6 módulos, 2 dias cada, 2 turmas por ano</span></div>
+<div class="enc fim rv"><b class="v">12</b><span>dias de imersão presencial por turma, em Goiânia ou Brasília<br>6 módulos, 2 dias cada, 2 turmas por ano</span></div>
     </div>
     <div class="bls rv">
       <span class="bonus">Combo</span>
