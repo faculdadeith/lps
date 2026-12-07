@@ -161,9 +161,9 @@ footer img{height:24px;width:auto}
     <div class="brand"><img src="logo-ith-branco.png" alt="ITH Educação" width="112" height="40"><span class="tag">Uso interno · Marketing</span></div>
     <span class="eyebrow">Planejamento anual de marketing e eventos · 4 frentes</span>
     <h1>Calendário de marketing <em>2027</em></h1>
-    <p class="lede">Pós-graduações em saúde, com polos em Goiânia, Brasília e São Paulo e cursos 100% online. Oito campanhas de vendas no ano (Virada ITH, Mês do Consumidor, Nova ITH, Mês da Enfermagem, Aniversário ITH, Início do 2º semestre e a Black para alunos e para não alunos), as datas de cada profissão que pode fazer a pós e eventos online para gerar base. Todo evento de vendas segue a mesma sequência:</p>
+    <p class="lede">Pós-graduações em saúde, com polos em Goiânia, Brasília e São Paulo e cursos 100% online. Nove campanhas de vendas no ano (Virada ITH, Mês do Consumidor, Nova ITH, Mês da Enfermagem, Aniversário ITH, Início do 2º semestre, a Black para alunos e para não alunos e os Últimos dias com preço de 2027), as datas de cada profissão que pode fazer a pós e eventos online para gerar base. Todo evento de vendas segue a mesma sequência:</p>
     <div class="logic"><span>1. Aumento de base · evento grátis com certificado</span><i>→</i><span>2. Consciência · conteúdo e eventos</span><i>→</i><span class="l3">3. Evento de vendas · condição com prazo pelo consultor</span></div>
-    <p class="alert"><b>Agora:</b> a captação da <b>Virada ITH</b> vai de <b>dom 20/dez/2026 a dom 3/jan/2027</b>, só lista, sem venda. A venda abre em <b>seg 4/jan</b>, com o preço de 2026 até <b>dom 31/jan</b>.</p>
+    <p class="alert"><b>Agora:</b> as LPs <b>“Últimos dias com preço de 2026”</b> vendem até <b>31/dez</b>. De <b>dom 20/dez a dom 3/jan</b> corre a captação da <b>Virada ITH</b>, que abre a venda em <b>seg 4/jan</b>, com o preço de 2026 até <b>dom 31/jan</b>.</p>
   </div>
 </header>
 
@@ -171,7 +171,7 @@ footer img{height:24px;width:auto}
 
 <section>
   <div class="stats">
-    <div class="stat"><b>8</b><span>campanhas de vendas · fev e jun só captação · set sem campanha</span></div>
+    <div class="stat"><b>9</b><span>campanhas de vendas · fev, jun e set só captação</span></div>
     <div class="stat"><b>2</b><span>Imersões ITH só de captação (fev e jun)</span></div>
     <div class="stat"><b>18/out</b><span>Black dos Alunos, sem fases</span></div>
     <div class="stat"><b>20</b><span>datas comemorativas mapeadas</span></div>
@@ -256,7 +256,6 @@ footer img{height:24px;width:auto}
   <div class="sec-head"><span class="eyebrow">Antes de rodar</span><h2>O que falta confirmar</h2></div>
   <div class="two">
     <div class="box todo"><ul>
-      <li><b>LPs “Últimos dias com preço de 2026”:</b> hoje vendem com contagem até 31/dez/2026. Pelo plano, 20/dez a 3/jan é só captação e a venda abre em 4/jan: ajustar as LPs.</li>
       <li><b>Mês do Consumidor:</b> definir a condição (desconto, bônus) e os lotes.</li>
       <li><b>Black dos Alunos:</b> definir a condição única (18/out a 30/nov).</li>
       <li><b>Agosto:</b> confirmar as datas da Imersão (proposta: 9 a 22/ago) e o local e o tema da Jornada (proposta: sáb 28/ago).</li>
@@ -306,6 +305,7 @@ var BARS=[
  [ALL,"base",[16,9],[30,9],"Imersão set."],
  [ALL,"pico",[18,10],[31,10],"Black dos Alunos"],
  [ALL,"pico",[1,11],[30,11],"Super Black"],
+ [ALL,"pico",[1,12],[31,12],"Últimos dias 2027"],
  [ALL,"base",[20,12],[31,12],"Captação 2028"]
 ];
 var PINS=[
@@ -342,6 +342,7 @@ var CAMP=[
  ["cap","Set","Imersão ITH de setembro","Sem campanha. Imersão online na segunda quinzena, que começa a captação da Black.","Todas","Inscrições 1–15/set · Imersão 16–30/set","—","—","—","—"],
  ["unica","Out","Black dos Alunos","Black só para alunos e ex-alunos, sem fases, com Masters e segunda pós.","Alunos e ex-alunos","Imersão de setembro · lista da Super Black (não alunos) a partir de 18/out","—","seg 18/out","—","ter 30/nov"],
  ["pico","Nov","Super Black ITH","Black de novembro para quem ainda não é aluno. Menor preço do ano para o público geral.","Não alunos","Lista da Super Black desde 18/out","—","seg 1/nov","Novembro Roxo qua 17/nov · onda biomédicos sáb 20/nov · Black Friday sex 26/nov (último lote)","ter 30/nov"],
+ ["pico","Dez","Últimos dias com preço de 2027","Carrinho aberto logo depois da Black, igual a dezembro de 2026. A captação da Virada 2028 corre de 20/dez a 3/jan.","Todas","Leads da Black que não fecharam","—","qua 1/dez","Captação da Virada 2028 a partir de 20/dez","sex 31/dez"],
 ];
 document.getElementById("t-camp").innerHTML=CAMP.map(function(c){
  c=[c[0]].concat(c.slice(2)).concat([c[1]]);
@@ -399,7 +400,7 @@ document.getElementById("t-ev").innerHTML=EV.map(function(e){
 var RULES=[
  ["Uma campanha por vez","Nem todo mês tem campanha, e quem tem usa um tema só."],
  ["Imersões só de captação","Fevereiro e junho não têm oferta: a Imersão ITH (online) gera base nova para março e para o Aniversário em julho. Setembro fica sem campanha."],
- ["Captação antes da virada","De 20/dez a 3/jan só captação, sem venda. A venda abre em 4/jan com o preço do ano que acabou até 31/jan; em 1/fev entra a tabela nova."],
+ ["Virada de preço","Em dezembro, carrinho “Últimos dias com o preço do ano” de 1 a 31/dez. De 20/dez a 3/jan, captação da virada; a venda de janeiro abre em 4/jan com o preço do ano que acabou até 31/jan, e em 1/fev entra a tabela nova."],
  ["Lotes em toda campanha com desconto","Lote 1 da abertura até o primeiro evento, Lote 2 até a última semana, Lote 3 até o encerramento. O consultor usa a virada de lote como motivo de contato. O Mês da Enfermagem é a exceção: condição única, sem lotes."],
  ["Escada de preço","Super Black é o menor preço do ano para o público geral, e a Black dos Alunos (a partir de 18/out) é a melhor condição para a base. Consumidor, Enfermagem e Aniversário nunca ficam abaixo da Black."],
  ["Medir a base","Em cada evento, contar leads novos e antigos (painel de leads e Eduq). Se a parte de antigos subir evento a evento, a base está cansando e é hora de abrir públicos novos."],
@@ -420,7 +421,7 @@ var M=[
  ["Setembro",0,"Imersão ITH de setembro",[["Vendas","Sem campanha"],["Base","Imersão ITH online 16–30/set (inscrições 1–15/set): começa a captação da Black"],["Datas","Biólogo 3/9 · Segurança do Paciente 17/9"]]],
  ["Outubro",1,"Black dos Alunos",[["Vendas","Black só para alunos e ex-alunos, sem fases: seg 18/out a ter 30/nov"],["Base","Lista da Super Black (não alunos) a partir de 18/out"],["Datas","Fisioterapeuta 13/10 · Professor 15/10"]]],
  ["Novembro",1,"Super Black ITH",[["Vendas","Para não alunos, novembro inteiro: seg 1/nov a ter 30/nov, lotes 1→3 · Black Friday sex 26/nov"],["Base","Lista da Super Black desde 18/out"],["Datas","Qualidade 11/11 · Prematuridade 17/11 · Biomédico 20/11"]]],
- ["Dezembro",0,"Captação da Virada 2028",[["Vendas","Sem oferta depois da Black"],["Conteúdo","Retrospectiva 2027 com alunos e professores até 19/dez"],["Base","Captação 20/dez a 3/jan/2028, só lista; a venda abre em 4/jan/2028"]]]
+ ["Dezembro",1,"Últimos dias com preço de 2027",[["Vendas","Carrinho de qua 1/dez a sex 31/dez, igual a dezembro de 2026"],["Base","Captação da Virada 2028 de 20/dez a 3/jan/2028; a venda abre em 4/jan/2028"]]]
 ];
 document.getElementById("meses").innerHTML=M.map(function(m){
  return '<article class="mc'+(m[1]?" hot":"")+'"><header><h3>'+m[0]+"</h3>"+(m[1]?'<span class="chip c-pico">Pico</span>':"")+'</header><p class="foco">'+m[2]+"</p><ul>"+m[3].map(function(x){return '<li><span class="k">'+x[0]+"</span> · "+x[1]+"</li>"}).join("")+"</ul></article>";
