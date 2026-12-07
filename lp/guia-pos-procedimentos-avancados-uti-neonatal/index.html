@@ -432,6 +432,11 @@
   .parc .nomes li{ display:flex; align-items:center; justify-content:center; text-align:center; min-height:86px; padding:14px 10px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); font-family:var(--tit); font-weight:400; text-transform:uppercase; font-size:clamp(17px,1.45vw,22px); line-height:1.05; letter-spacing:.02em; color:#E6E6EC }
   @media (max-width:1100px){ .parc .nomes{ grid-template-columns:repeat(4,minmax(0,1fr)) } }
   @media (max-width:860px){ .parc .nomes{ grid-template-columns:repeat(2,minmax(0,1fr)) } .parc .nomes li{ min-height:64px; font-size:18px } }
+
+  /* logos dos parceiros: brancos sobre preto, como na faixa antiga */
+  .parc .nomes img{ display:block; max-width:80%; max-height:56px; width:auto; height:auto; filter:grayscale(1) invert(1) contrast(1.35) brightness(1.1); opacity:.92 }
+  .parc .nomes li.txt{ font-size:clamp(15px,1.25vw,19px) }
+  @media (max-width:860px){ .parc .nomes img{ max-height:44px } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -532,7 +537,7 @@
     </div>
     <div class="parc rv">
       <div class="rot">Nossos parceiros</div>
-      <ul class="nomes" aria-label="Parceiros da ITH"><li>Coren-GO</li><li>Coren-DF</li><li>Coren-MT</li><li>SES/GO</li><li>SMS/GO</li><li>SMS/AP Gyn</li><li>Hospcom</li><li>CRD Ensino</li><li>Maternidade Dona Íris</li><li>Laboratório Saúde</li><li>Unimed GO</li><li>Clínica São Marcelo</li><li>Nascer Cidadão</li><li>SUS</li></ul>
+      <ul class="nomes" aria-label="Parceiros da ITH"><li><img src="assets/parceiros/coren-go.webp" alt="Coren-GO" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/coren-df.webp" alt="Coren-DF" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/coren-mt.webp" alt="Coren-MT" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/ses-go.webp" alt="Secretaria de Estado da Saúde de Goiás" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/sms-goiania.webp" alt="Prefeitura de Goiânia · Secretaria Municipal de Saúde" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/sms-aparecida.webp" alt="Prefeitura de Aparecida de Goiânia · Secretaria Municipal de Saúde" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/hospcom.webp" alt="Hospcom" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/crd-ensino.webp" alt="CRD Ensino" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/dona-iris.webp" alt="Hospital e Maternidade Dona Íris" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/laboratorio-saude.webp" alt="Laboratório Saúde" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/unimed-goiania.webp" alt="Unimed Goiânia" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/sao-marcelo.webp" alt="Clínica São Marcelo" loading="lazy" decoding="async"></li><li class="txt">Maternidade Nascer Cidadão</li><li><img src="assets/parceiros/sus.webp" alt="SUS" loading="lazy" decoding="async"></li></ul>
     </div>
   </div>
 </section>
