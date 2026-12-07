@@ -160,12 +160,12 @@ var MS=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"]
 var MP=[0,8.49,16.16,24.66,32.88,41.37,49.59,58.08,66.58,74.79,83.29,91.51,100];
 var DIM=[31,28,31,30,31,30,31,31,30,31,30,31];
 
-/* ofertas do ano: nome, tipo, início %, largura %, dias sem oferta depois, mês(es) */
-var GP=[["Novos Preços","p",0.82,7.67,35,[0]],["Turmas de abril","t",18.08,3.84,16,[2]],["Semana Nova ITH","t",26.3,1.37,30,[3]],["Semana da Enfermagem","p",35.89,5.48,30,[4]],["Aniversário ITH","p",49.59,8.49,15,[6]],["72h Agosto Dourado","h",62.19,0.82,29,[7]],["72h Segurança do Paciente","h",70.96,0.82,23,[8]],["Semana do Fisioterapeuta","t",78.08,1.37,25,[9]],["Super Black (com alunos)","p",86.3,5.21,33,[10]]];
-var COL={p:"var(--verde)",t:"var(--azul)",h:"var(--h72)"};
+/* campanhas principais do ano: nome, tipo, início %, largura %, dias de oferta, mês(es) */
+var GP=[["Virada ITH","p",0.00,8.49,31,[0]],["Mês do Consumidor","p",16.16,8.49,31,[2]],["Semana Nova ITH","t",26.03,1.64,6,[3]],["Semana da Enfermagem","p",35.89,5.48,20,[4]],["Aniversário ITH","p",49.59,8.49,31,[6]],["Semana das Pós Híbridas","t",58.36,1.92,7,[7]],["Black antecipada · alunos","a",79.45,12.05,44,[9,10]],["Super Black","p",83.29,8.22,30,[10]],["Últimos dias · preço 2027","p",91.51,8.49,31,[11]]];
+var COL={p:"var(--verde)",t:"var(--azul)",h:"var(--h72)",a:"#0B8F5C"};
 
 function gantt(m){
-  var h='<div class="gp-leg"><span><i style="background:var(--verde)"></i>Pico de desconto</span><span><i style="background:var(--azul)"></i>Turma ou semana da profissão</span><span><i style="background:var(--h72)"></i>Oferta de 72h</span><span style="margin-left:auto;color:var(--mute)">Dias sem oferta até a próxima</span></div>';
+  var h='<div class="gp-leg"><span><i style="background:var(--verde)"></i>Campanha com desconto</span><span><i style="background:#0B8F5C"></i>Black só para alunos</span><span><i style="background:var(--azul)"></i>Lançamento ou semana temática</span><span style="margin-left:auto;color:var(--mute)">Dias de oferta</span></div>';
   h+='<div class="gp-wrap"><div class="gp-lines">';
   for(var i=0;i<12;i++) h+='<i style="left:'+MP[i]+'%"></i>';
   if(m!=null) h+='<div class="gp-hl" style="left:'+MP[m]+'%;width:'+(MP[m+1]-MP[m])+'%"></div>';
@@ -180,54 +180,54 @@ function gantt(m){
 /* ---------- conteúdo de cada mês ---------- */
 /* faixas: b = aumento de base, c = coordenação/Open Lab/live, v = vendas, d = datas. Item: [dia, texto] ou [início, fim, texto(, estilo)] */
 var M=[
- {k:"pico",tag:"Pico de desconto · lotes",t:"Novos Preços 2027",big:["28 dias","de oferta · 4 a 31/jan"],
-  ks:[["Novos Preços","pico · todas as frentes"],["4–31/jan","oferta aberta"],["35 dias","sem oferta depois"],["2 datas","Esteticista e Farmacêutico"]],
-  b:[[1,3,"Lista de aviso · desde 7/dez"],[30,"Workshop presencial HOSPCOM · São Paulo · tema a definir"]],c:[[3,"Live “Tabela 2027”"],[26,"Live tira-dúvidas"]],v:[[4,17,"Lote 1","vp"],[18,25,"Lote 2","vp"],[26,31,"Lote 3","vp"]],d:[[18,"Esteticista"],[20,"Farmacêutico"]],
-  cards:[["Para quem","Todas as frentes. Onda de Estética e Farmácia de 18 a 22/jan, nas datas das duas profissões."],["A oferta","Preço de 2026 congelado até 31/jan. Em 1/fev entra a tabela 2027, sem volta."],["Por que funciona","O prazo é real: depois de 31/jan o preço sobe. Dá urgência sem inventar desconto."]]},
+ {k:"pico",tag:"Campanha · lotes",t:"Virada ITH",big:["31 dias","de oferta · 1 a 31/jan"],
+  ks:[["Virada ITH","avanço e novos horizontes"],["1–31/jan","últimos dias do preço de 2026"],["1/fev","entra a tabela 2027"],["2 datas","Esteticista e Farmacêutico"]],
+  b:[[1,2,"Lista de dezembro"],[30,"Workshop presencial HOSPCOM · São Paulo · tema a definir"]],c:[[3,"Live “Tabela 2027”"],[26,"Live tira-dúvidas"]],v:[[1,17,"Lote 1","vp"],[18,25,"Lote 2","vp"],[26,31,"Lote 3","vp"]],d:[[18,"Esteticista"],[20,"Farmacêutico"]],
+  cards:[["Tema","Avanço e novos horizontes. Subtema: “aproveite os últimos dias com o preço de 2026 para dar a sua virada”."],["A oferta","Emenda com a campanha de dezembro. Preço de 2026 até 31/jan; em 1/fev entra a tabela 2027, sem volta."],["Por que funciona","O prazo é real: depois de 31/jan o preço sobe. Dá urgência sem inventar desconto."]]},
  {k:"quiet",tag:"Sem oferta · aumento de base",t:"Imersão ITH",big:["15 dias","de Imersão · 14 a 28/fev"],
-  ks:[["Imersão ITH","minicursos grátis com certificado"],["14–28/fev","cursos abertos"],["1 por pós","com live tira-dúvidas"],["8/mar","próxima oferta"]],
+  ks:[["Imersão ITH","minicursos grátis com certificado"],["14–28/fev","cursos abertos"],["1 por pós","com live tira-dúvidas"],["1/mar","próxima oferta"]],
   b:[[1,13,"Inscrições da Imersão ITH"],[14,28,"Imersão ITH · um minicurso grátis por pós, com certificado"]],c:[[22,25,"Lives tira-dúvidas","ic"]],v:[[1,28,"Sem carrinho · tabela 2027 vigente","vq"]],d:[[9,"Carnaval"]],
-  cards:[["O que é","Um minicurso gratuito em cada pós da ITH, com certificado, aberto de 14 a 28/fev."],["Como funciona","Inscrição de 1 a 13/fev. Cada minicurso tem a sua live tira-dúvidas com a coordenação, de 22 a 25/fev."],["Por que","Gera base nova e quente, por curso, para as Turmas de abril, que abrem em 8/mar."]]},
- {k:"turma",tag:"Turma · BLS de bônus",t:"Turmas de abril",big:["14 dias","de oferta · 8 a 21/mar"],
-  ks:[["Turmas de abril","enfermagem e fisio"],["8–21/mar","oferta aberta"],["16 dias","sem oferta depois"],["Turma SP","aula inaugural · data a definir"]],
-  b:[[1,7,"Follow-up dos alunos da Imersão"]],c:[[8,"Aula aberta de Obstetrícia"],[13,"Open Lab GYN e BSB"]],v:[[8,21,"Turmas de abril · bônus, sem desconto","vt"]],d:[[8,"Dia Internacional da Mulher"]],
-  cards:[["Para quem","Enfermagem híbrida e Fisioterapia, com turmas que começam em abril."],["A oferta","Sem desconto. O bônus é o curso BLS com certificação internacional."],["Eventos-chave","Open Lab no sábado 13/mar e aula inaugural da turma de São Paulo (data a definir)."]]},
- {k:"turma",tag:"Rebrand · lançamento",t:"Lançamento da Nova ITH",big:["7/abr","revelação da nova marca"],
-  ks:[["Nova ITH","rebrand · todas as frentes"],["7–11/abr","Semana Nova ITH"],["30 dias","sem oferta depois"],["2 datas","Saúde e Segurança no Trabalho"]],
-  b:[[1,6,"Contagem regressiva · lista “primeiro a ver”"],[19,30,"Inscrições da Jornada de Enfermagem"]],c:[[7,"Live de revelação"],[10,"Open House Nova ITH · GYN e BSB"]],v:[[7,11,"Semana Nova ITH","vt"]],d:[[7,"Dia Mundial da Saúde"],[28,"Segurança no Trabalho"]],
-  cards:[["O que é","A ITH Educação apresenta a nova marca numa live de revelação no Dia Mundial da Saúde, quarta 7/abr."],["A oferta","Semana Nova ITH, de 7 a 11/abr: primeira oferta com a marca nova, em todas as frentes, com bônus e sem desconto de pico."],["Evento-chave","Open House Nova ITH no sábado 10/abr: os polos de Goiânia e Brasília com a identidade nova e laboratório aberto."]]},
+  cards:[["O que é","Um minicurso gratuito em cada pós da ITH, com certificado, aberto de 14 a 28/fev."],["Como funciona","Inscrição de 1 a 13/fev. Cada minicurso tem a sua live tira-dúvidas com a coordenação, de 22 a 25/fev."],["Por que","Gera base nova e quente, por curso, para o Mês do Consumidor, que abre em 1/mar."]]},
+ {k:"pico",tag:"Campanha do mês",t:"Mês do Consumidor",big:["31 dias","de oferta · março inteiro"],
+  ks:[["Mês do Consumidor","todas as frentes"],["1–31/mar","oferta aberta"],["15/mar","Dia do Consumidor"],["Turma SP","aula inaugural · data a definir"]],
+  b:[[1,7,"Follow-up dos inscritos da Imersão"]],c:[[8,"Aula aberta de Obstetrícia"]],v:[[1,31,"Mês do Consumidor · condição a definir","vp"]],d:[[8,"Dia da Mulher"],[15,"Dia do Consumidor"]],
+  cards:[["Para quem","Todas as frentes, com abertura no primeiro dia útil de março, segunda 1/mar."],["A oferta","Março inteiro de oferta. A condição e os lotes ficam com a diretoria."],["Destaque","Sem evento principal: o Dia do Consumidor, segunda 15/mar, é o ponto alto do mês."]]},
+ {k:"turma",tag:"Rebrand · lançamento",t:"Lançamento da Nova ITH",big:["6/abr","live de revelação do rebrand"],
+  ks:[["Nova ITH","rebrand · todas as frentes"],["6–11/abr","Semana Nova ITH"],["12/mai","próxima oferta"],["2 datas","Saúde e Segurança no Trabalho"]],
+  b:[[1,5,"Contagem regressiva · lista “primeiro a ver”"],[19,30,"Inscrições da Jornada de Enfermagem"]],c:[[6,"Live de revelação"],[10,"Open House Nova ITH · GYN e BSB"]],v:[[6,11,"Semana Nova ITH","vt"]],d:[[7,"Dia Mundial da Saúde"],[28,"Segurança no Trabalho"]],
+  cards:[["O que é","A ITH Educação apresenta a nova marca numa live de revelação na terça 6/abr, véspera do Dia Mundial da Saúde."],["A oferta","Semana Nova ITH, de 6 a 11/abr: primeira oferta com a marca nova, em todas as frentes, com bônus e sem desconto de pico."],["Evento-chave","Open House Nova ITH no sábado 10/abr: os polos de Goiânia e Brasília com a identidade nova e laboratório aberto."]]},
  {k:"pico",tag:"Pico de desconto · lotes",t:"Semana da Enfermagem",big:["20 dias","de oferta · 12 a 31/mai"],
-  ks:[["Semana da Enfermagem","enfermagem, técnicos, estética"],["12–31/mai","oferta aberta"],["30 dias","sem oferta depois"],["4 datas","Parteira, Enfermeiro, CCIH, Técnico"]],
+  ks:[["Semana da Enfermagem","enfermagem, técnicos, estética"],["12–31/mai","oferta aberta"],["Junho","Imersão ITH, só captação"],["4 datas","Parteira, Enfermeiro, CCIH, Técnico"]],
   b:[[1,9,"Inscrições da Jornada"],[10,11,"Jornada"]],c:[[15,"Open Lab GYN"],[22,"Open Lab BSB"],[26,"Live tira-dúvidas"]],v:[[12,19,"Lote 1","vp"],[20,26,"Lote 2 · técnicos","vp"],[27,31,"Lote 3","vp"]],d:[[5,"Parteira"],[12,"Enfermeiro"],[15,"Infecção hospitalar"],[20,"Técnico"]],
   cards:[["Para quem","Enfermeiros e técnicos, o maior público da ITH. Estética entra com condição para enfermeiros."],["A oferta","Pico de desconto em 3 lotes. Abre na live do Dia do Enfermeiro; onda dos técnicos no dia 20."],["Evento-chave","Jornada ITH de Enfermagem online e grátis, depois dois Open Labs nos polos."]]},
- {k:"quiet",tag:"Sem oferta",t:"Pausa e aquecimento do aniversário",big:["30 dias","sem oferta depois de maio"],
-  ks:[["Sem carrinho","perpétuo e SDR"],["14–30/jun","inscrições da Experiência ITH"],["1/jul","Aniversário ITH começa"],["Bastidores","laboratórios e professores"]],
-  b:[[14,30,"Inscrições da Experiência ITH"]],c:[[14,30,"Contagem regressiva e bastidores dos laboratórios"]],v:[[1,30,"Sem carrinho · perpétuo","vq"]],d:[],
-  cards:[["Foco","Respirar depois da Semana da Enfermagem e encher a Experiência ITH."],["Aumento de base","LP da Experiência ITH com vagas por polo, anúncios e SDR do Instagram."],["Conteúdo","Contagem regressiva para o aniversário e bastidores dos laboratórios."]]},
- {k:"pico",tag:"Pico de desconto · lotes",t:"Aniversário ITH",big:["31 dias","de oferta · julho inteiro"],
-  ks:[["Aniversário ITH","todas as frentes"],["1–31/jul","julho inteiro"],["15 dias","sem oferta depois"],["1 data","Dia do Hospital"]],
+ {k:"quiet",tag:"Sem oferta · captação",t:"Imersão ITH de junho",big:["14 dias","de Imersão · 7 a 20/jun"],
+  ks:[["Imersão ITH","evento só de captação"],["7–20/jun","datas propostas"],["21–30/jun","inscrições da Experiência ITH"],["1/jul","Aniversário ITH começa"]],
+  b:[[1,6,"Inscrições da Imersão"],[7,20,"Imersão ITH · minicurso grátis por pós"],[21,30,"Inscrições da Experiência ITH"]],c:[[14,20,"Lives tira-dúvidas","ic"]],v:[[1,30,"Sem carrinho · perpétuo","vq"]],d:[],
+  cards:[["O que é","Evento exclusivo de captação: um minicurso grátis em cada pós, com certificado."],["Como funciona","Inscrição de 1 a 6/jun e Imersão de 7 a 20/jun (datas propostas), com live tira-dúvidas por área."],["Por que","Enche a base para o Aniversário ITH, que abre em 1/jul, e para a Experiência ITH de 3/jul."]]},
+ {k:"pico",tag:"Campanha · lotes",t:"Aniversário ITH",big:["31 dias","de oferta · julho inteiro"],
+  ks:[["Aniversário ITH","todas as frentes"],["1–31/jul","julho inteiro"],["2/ago","Semana das Pós Híbridas"],["1 data","Dia do Hospital"]],
   b:[],c:[[1,"Live de abertura"],[3,"Experiência ITH"],[12,15,"Maratona de aulas","ic"],[27,"Live com sorteio de bolsas"]],v:[[1,11,"Lote 1","vp"],[12,26,"Lote 2","vp"],[27,31,"Lote 3","vp"]],d:[[2,"Dia do Hospital"]],
   cards:[["Para quem","Todas as frentes, com uma aula por área na Maratona de aniversário."],["A oferta","Julho inteiro é mês de aniversário: pico de desconto em 3 lotes, com abertura na live de 1/jul."],["Evento-chave","Experiência ITH no sábado 3/jul nos dois polos e sorteio de bolsas na live de 27/jul."]]},
- {k:"h72",tag:"Oferta de 72h",t:"72h Agosto Dourado",big:["3 dias","de oferta · 16 a 18/ago"],
-  ks:[["72h Agosto Dourado","obstétrica e neonatal"],["16–18/ago","oferta aberta"],["29 dias","sem oferta depois"],["Agosto Dourado","aleitamento e Dia do Estudante"]],
-  b:[[4,"Aula aberta: amamentação e Método Canguru"],[30,31,"Simpósio"]],c:[[15,"Live da Obstétrica"]],v:[[16,18,"72h","vh"]],d:[[1,7,"Semana do Aleitamento","id"],[11,"Dia do Estudante"]],
-  cards:[["Para quem","Enfermagem Obstétrica, UTI Neonatal e técnicas de Obstetrícia e Neonatologia."],["A oferta","72h logo depois da live com a coordenação da Obstétrica."],["Aumento de base","Aula aberta online na Semana Mundial do Aleitamento e isca do Método Canguru."]]},
- {k:"h72",tag:"Oferta de 72h",t:"72h Segurança do Paciente",big:["3 dias","de oferta · 17 a 19/set"],
-  ks:[["72h Segurança do Paciente","online e gestão"],["17–19/set","oferta aberta"],["23 dias","sem oferta depois"],["2 datas","Biólogo e Segurança do Paciente"]],
+ {k:"turma",tag:"Semana temática",t:"Semana das Pós Híbridas",big:["7 dias","de oferta · 2 a 8/ago"],
+  ks:[["Pós Híbridas","todas as temáticas"],["2–8/ago","primeira semana"],["1 tema por dia","aula e oferta"],["16–18/ago","72h Agosto Dourado (secundária)"]],
+  b:[[4,"Aula aberta: amamentação e Método Canguru"],[30,31,"Simpósio"]],c:[[2,6,"Uma aula por temática","ic"],[15,"Live da Obstétrica"]],v:[[2,8,"Pós Híbridas","vt"],[16,18,"72h","vh"]],d:[[1,7,"Semana do Aleitamento","id"],[11,"Dia do Estudante"]],
+  cards:[["O que é","Uma semana com todas as temáticas das pós híbridas, na primeira semana de agosto."],["Como funciona","Um tema por dia, de segunda 2 a sexta 6/ago, com aula aberta e oferta da pós do dia. Fecha no domingo 8/ago."],["Secundária","72h Agosto Dourado de 16 a 18/ago, para Obstétrica e Neonatal."]]},
+ {k:"quiet",tag:"Sem campanha",t:"Sem campanha principal",big:["—","mês sem campanha"],
+  ks:[["Sem campanha","mês livre"],["15/set","Simpósio (secundária)"],["17–19/set","72h Seg. Paciente (secundária)"],["18/out","Black antecipada para alunos"]],
   b:[[1,14,"Inscrições do simpósio"],[20,30,"Inscrições da Jornada de Fisio"]],c:[[15,"Simpósio online"]],v:[[17,19,"72h","vh"]],d:[[3,"Biólogo"],[17,"Segurança do Paciente"]],
-  cards:[["Para quem","Segurança do Paciente, MBA SCIRAS, Qualidade e Acreditação, Auditoria e Gestão Hospitalar."],["A oferta","72h que abre no Dia Mundial da Segurança do Paciente, sexta 17/set."],["Evento-chave","Simpósio online, grátis e com certificado, dois dias antes da oferta."]]},
- {k:"turma",tag:"Semana da profissão",t:"Semana do Fisioterapeuta",big:["5 dias","de oferta · 13 a 17/out"],
-  ks:[["Semana do Fisioterapeuta","fisio e estética"],["13–17/out","oferta aberta"],["25 dias","sem oferta depois"],["2 datas","Fisioterapeuta e Professor"]],
-  b:[[2,"Jornada de Fisioterapia Intensiva"]],c:[[9,"Open Lab Fisio · Goiânia"]],v:[[13,17,"Semana do Fisio","vt"]],d:[[13,"Fisioterapeuta"],[15,"Professor"]],
-  cards:[["Para quem","Fisioterapeutas: Fisio UTI e Emergência, Fisio Neo e Pediátrica, e Estética."],["A oferta","Condição só para fisioterapeutas, de quarta 13 a domingo 17/out."],["Evento-chave","Jornada online de Fisio Intensiva e Open Lab Fisio em Goiânia."]]},
- {k:"pico",tag:"Pico de desconto · lotes",t:"Super Black ITH",big:["19 dias","de oferta · 12 a 30/nov"],
-  ks:[["Super Black","todas as frentes"],["12–30/nov","oferta aberta"],["33 dias","até o Novos Preços 2028"],["3 datas","Qualidade, Prematuridade, Biomédico"]],
-  b:[[1,15,"Lista VIP"]],c:[[6,"Open Lab Black"]],v:[[12,15,"Alunos","va"],[16,19,"Lote 1","vp"],[20,25,"Lote 2","vp"],[26,30,"Lote 3 · Black Friday","vp"]],d:[[11,"Qualidade"],[17,"Prematuridade"],[20,"Biomédico"]],
-  cards:[["Para quem","Todas as frentes. Alunos e ex-alunos entram antes, com Masters e segunda pós."],["A oferta","Menor preço do ano, em 3 lotes. O último lote fecha na Black Friday, sexta 26/nov."],["Evento-chave","Lista VIP desde 1/nov e Open Lab Black no sábado 6/nov."]]},
- {k:"quiet",tag:"Sem oferta",t:"Base para 2028",big:["33 dias","sem oferta até 3/jan/2028"],
-  ks:[["Sem carrinho","matrícula perpétua"],["13–31/dez","lista do Novos Preços 2028"],["3/jan/2028","próxima oferta"],["Retrospectiva","alunos e professores"]],
-  b:[[13,31,"Lista de aviso do Novos Preços 2028"]],c:[],v:[[1,31,"Sem carrinho · turmas de fevereiro no perpétuo","vq"]],d:[[25,"Natal"]],
-  cards:[["Foco","Duas semanas sem oferta depois da Black e lista do Novos Preços 2028."],["Conteúdo","Retrospectiva 2027 com alunos e professores."],["Para aprovar","Tabela 2028 aprovada no início de dezembro."]]}
+  cards:[["Foco","Mês sem campanha principal, entre a Semana das Pós Híbridas e a Black de outubro."],["Secundária","Simpósio online de Segurança do Paciente (15/set) e 72h de 17 a 19/set."],["Preparação","Lista de alunos e ex-alunos pronta para a Black antecipada de 18/out."]]},
+ {k:"pico",tag:"Black · só alunos",t:"Black antecipada para alunos",big:["18/out","alunos e ex-alunos entram antes"],
+  ks:[["Black alunos","alunos e ex-alunos"],["18/out","fase 1 · antecipada"],["25/out","fase 2 · melhor condição"],["30/nov","as duas fases fecham"]],
+  b:[[2,"Jornada de Fisio Intensiva"],[18,31,"Lista VIP da Super Black"]],c:[[9,"Open Lab Fisio · Goiânia"]],v:[[13,17,"Sem. Fisio","vt"],[18,24,"Fase 1","va"],[25,31,"Fase 2 · melhor condição","va"]],d:[[13,"Fisioterapeuta"],[15,"Professor"]],
+  cards:[["Para quem","Alunos e ex-alunos da ITH, com Masters e segunda pós."],["A oferta","Fase 1 (antecipada) abre segunda 18/out; fase 2 (Black para alunos, melhor condição) abre segunda 25/out. As duas ficam abertas até 30/nov."],["Secundária","Semana do Fisioterapeuta de 13 a 17/out, com Jornada e Open Lab Fisio."]]},
+ {k:"pico",tag:"Campanha · lotes",t:"Super Black ITH",big:["30 dias","de oferta · novembro inteiro"],
+  ks:[["Super Black","todas as frentes"],["1–30/nov","novembro inteiro"],["26/nov","Black Friday · último lote"],["3 datas","Qualidade, Prematuridade, Biomédico"]],
+  b:[],c:[[1,"Live de abertura"],[6,"Open Lab Black"]],v:[[1,14,"Lote 1","vp"],[15,25,"Lote 2","vp"],[26,30,"Lote 3 · Black Friday","vp"]],d:[[11,"Qualidade"],[17,"Prematuridade"],[20,"Biomédico"]],
+  cards:[["Para quem","Todas as frentes. Alunos seguem com a condição de outubro até 30/nov."],["A oferta","Novembro inteiro, menor preço do ano para o público geral, em 3 lotes. O último lote abre na Black Friday, sexta 26/nov."],["Evento-chave","Live de abertura em 1/nov e Open Lab Black no sábado 6/nov."]]},
+ {k:"pico",tag:"Campanha · virada de preço",t:"Últimos dias com o preço de 2027",big:["31 dias","de oferta · 1 a 31/dez"],
+  ks:[["Preço de 2027","últimos dias"],["1–31/dez","emenda com a Black"],["jan/2028","Virada ITH 2028"],["Retrospectiva","alunos e professores"]],
+  b:[[1,31,"Leads da Black que não fecharam"]],c:[],v:[[1,31,"Últimos dias com o preço de 2027","vp"]],d:[[25,"Natal"]],
+  cards:[["A oferta","Abre logo depois da Black, quarta 1/dez, com o preço de 2027 até a virada."],["Depois","Em janeiro/2028 vira a Virada ITH 2028, com os últimos dias do preço de 2027."],["Conteúdo","Retrospectiva 2027 com alunos e professores."]]}
 ];
 
 function lane(items,N,cls){
@@ -276,7 +276,7 @@ function calSlide(i){
   h+='<div class="gp-ks in" style="--d:2">'+o.ks.map(function(k,j){return '<div class="gp-k'+(j===0&&o.k!=="quiet"?" hl":"")+'"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>'}).join("")+'</div>';
   return h+'</div><span class="num"></span></section>';
 }
-var html='<section class="slide"><div class="top"><span class="eyebrow">Intervalo entre ofertas</span>'+LOGO+'</div><div class="body" style="gap:10px"><h2 class="in" style="font-size:44px">Nenhuma oferta a menos de <em>14 dias</em> da anterior</h2><div class="in" style="--d:1">'+gantt(null)+'<p class="note">O intervalo da Super Black conta até o Novos Preços 2028, em 3/jan.</p></div><div class="gp-ks in" style="--d:2"><div class="gp-k"><b>15 dias</b><span>menor intervalo</span></div><div class="gp-k"><b>35 dias</b><span>maior intervalo</span></div><div class="gp-k"><b>26 dias</b><span>intervalo médio</span></div><div class="gp-k"><b>128 dias</b><span>de oferta aberta · 35% do ano</span></div></div></div><span class="num"></span></section>';
+var html='<section class="slide"><div class="top"><span class="eyebrow">Visão do ano</span>'+LOGO+'</div><div class="body" style="gap:10px"><h2 class="in" style="font-size:44px">Uma <em>campanha principal</em> por mês</h2><div class="in" style="--d:1">'+gantt(null)+'<p class="note">Fevereiro e junho são Imersões ITH, só de captação. Setembro fica sem campanha. As ações secundárias (72h e Semana do Fisio) estão no calendário completo.</p></div><div class="gp-ks in" style="--d:2"><div class="gp-k"><b>9 meses</b><span>com campanha de vendas</span></div><div class="gp-k"><b>2 Imersões</b><span>só de captação · fev e jun</span></div><div class="gp-k"><b>18/out → 31/dez</b><span>oferta contínua: Black e preço de 2027</span></div><div class="gp-k"><b>201 dias</b><span>de campanha principal · 55% do ano</span></div></div></div><span class="num"></span></section>';
 for(var i=0;i<12;i++) html+=calSlide(i)+monthSlide(i);
 var host=document.getElementById("gen");host.insertAdjacentHTML("beforebegin",html);host.remove();
 
