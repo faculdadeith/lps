@@ -956,7 +956,7 @@
         data.event_id=eid; data.fbp=fbp; data.fbc=fbc;
         try{ fetch('https://hook.us1.make.com/yabxmw8lthi8t4a8atupji6ex8mnc0f4',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({event_id:eid,email:data.email,celular:data.celular,fbp:fbp,fbc:fbc,user_agent:navigator.userAgent,url:location.href.split('?')[0],curso:curso})}).catch(function(){}); }catch(err){}
         try{ if(window.fbq){ fbq('track','Lead',{content_name:curso},{eventID:eid}); fbq('track','CompleteRegistration',{content_name:curso},{eventID:eid}); } }catch(e){}
-        var done=function(){ form.hidden=true; ok.hidden=false; if(idx!=='9') ok.scrollIntoView({behavior:'smooth',block:'center'}); };
+        var foi=false, done=function(){ if(foi) return; foi=true; form.hidden=true; ok.hidden=false; window.location.href='/lp/pos-urgencia-emergencia-uti-sp-lista-de-espera/obrigado/'+window.location.search; }; setTimeout(done,2500); // vai para o obrigado (grupo do WhatsApp) depois do envio
         try{
           if(LEAD_WEBHOOK.indexOf('http')===0){ fetch(LEAD_WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true}).then(done,done); }
           else { done(); }
