@@ -424,6 +424,12 @@
   /* 2027 da capa: sem sombra no degradê (a sombra escurecia o número) e com brilho vermelho vivo */
   .lado .data b{ text-shadow:none; background:linear-gradient(100deg,#FF8A7E 0%,#FF3B2E 45%,#FF6A5D 100%); -webkit-background-clip:text; background-clip:text; filter:drop-shadow(0 0 18px rgba(255,59,46,.45)) }
   .lado .data .nw{ white-space:nowrap }
+
+  /* parceiros com os nomes escritos (no lugar da faixa de logos) */
+  .parc .nomes{ list-style:none; margin:26px 0 0; padding:0; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); background:#000; border-top:1px solid var(--line); border-left:1px solid var(--line) }
+  .parc .nomes li{ display:flex; align-items:center; justify-content:center; text-align:center; min-height:86px; padding:14px 10px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); font-family:var(--tit); font-weight:400; text-transform:uppercase; font-size:clamp(17px,1.45vw,22px); line-height:1.05; letter-spacing:.02em; color:#E6E6EC }
+  @media (max-width:1100px){ .parc .nomes{ grid-template-columns:repeat(4,minmax(0,1fr)) } }
+  @media (max-width:860px){ .parc .nomes{ grid-template-columns:repeat(2,minmax(0,1fr)) } .parc .nomes li{ min-height:64px; font-size:18px } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -528,11 +534,7 @@
     </div>
     <div class="parc rv">
       <div class="rot">Nossos parceiros</div>
-      <div class="logos">
-        <img class="p-desk" src="assets/parceiros/ith-parceiros.webp" alt="Parceiros da ITH: Hospital Israelita Albert Einstein, CRF-GO, Hospcom, Coren-GO, SUS e Governo de Goiás, Clínica São Marcelo, Extratos da Terra, Rennovari, Hospital e Maternidade Dona Íris, Hospital e Maternidade Municipal Célia Câmara e Laboratório Saúde" width="1200" height="316" loading="lazy" decoding="async">
-        <img class="p-mob" src="assets/parceiros/ith-parceiros-1.webp" alt="Albert Einstein, CRF-GO, Hospcom, Coren-GO, SUS e Governo de Goiás" width="1000" height="135" loading="lazy" decoding="async">
-        <img class="p-mob" src="assets/parceiros/ith-parceiros-2.webp" alt="Clínica São Marcelo, Extratos da Terra, Rennovari, Dona Íris, Célia Câmara e Laboratório Saúde" width="1000" height="135" loading="lazy" decoding="async">
-      </div>
+      <ul class="nomes" aria-label="Parceiros da ITH"><li>Coren-GO</li><li>Coren-DF</li><li>Coren-MT</li><li>SES/GO</li><li>SMS/GO</li><li>SMS/AP Gyn</li><li>Hospcom</li><li>CRD Ensino</li><li>Maternidade Dona Íris</li><li>Laboratório Saúde</li><li>Unimed GO</li><li>Clínica São Marcelo</li><li>Nascer Cidadão</li><li>SUS</li></ul>
     </div>
   </div>
 </section>
