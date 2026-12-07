@@ -452,6 +452,11 @@
   .sobre .eixos p{ font-size:13.5px }
   .sobre .eixos .mais{ left:33.4% } .sobre .eixos .mais.m2{ left:66.6% }
   @media (max-width:860px){ .sobre .eixos{ grid-template-columns:1fr } .sobre .eixos .mais,.sobre .eixos .mais.m2{ left:50%; top:33.4% } .sobre .eixos .mais.m2{ top:66.6% } }
+
+  /* logo da American Safety & Health Institute no cartão do BLS */
+  .bls .ashi{ position:relative; z-index:1 }
+  .bls .ashi img{ display:block; width:clamp(150px,14vw,210px); height:auto; background:#fff; padding:8px 10px; border-radius:4px }
+  .fecho .cred{ margin-top:28px; font-size:10px; letter-spacing:.06em; color:rgba(255,255,255,.35) }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -635,12 +640,12 @@
     <div class="compl">
       <div class="rot rv">Master em Procedimentos Avançados no Paciente Crítico · presencial em Goiânia e Brasília</div>
       <div class="discs" style="border-top:0;margin-top:0">
-<article class="disc rv"><div class="dn v">16</div><div><div class="grp">Master · módulo 1</div><h3 class="v">Habilitação em máscara laríngea</h3><p>Indicações, escolha do tamanho, inserção e checagem da máscara laríngea no manejo da via aérea do paciente crítico, treinada no simulador.</p><div class="tags"><span class="pres">Encontro presencial</span></div></div></article>
-<article class="disc rv"><div class="dn v">17</div><div><div class="grp">Master · módulo 2</div><h3 class="v">Punção intraóssea</h3><p>Quando o acesso venoso não vem: indicações, locais de punção, dispositivos e cuidados com o acesso intraósseo na emergência.</p><div class="tags"><span class="pres">Encontro presencial</span></div></div></article>
-<article class="disc rv"><div class="dn v">18</div><div><div class="grp">Master · módulo 3</div><h3 class="v">PICC guiado por USG e cateterismo umbilical</h3><p>Inserção do PICC com apoio do ultrassom, posicionamento e manutenção do cateter, e as técnicas do cateterismo umbilical no recém-nascido.</p><div class="tags"><span class="pres">Encontro presencial</span></div></div></article>
-<article class="disc rv"><div class="dn v">19</div><div><div class="grp">Master · módulo 4</div><h3 class="v">Técnicas de sutura</h3><p>Avaliação da ferida, materiais, pontos e nós mais usados e os cuidados com a sutura, praticados em modelo.</p><div class="tags"><span class="pres">Encontro presencial</span></div></div></article>
-<article class="disc rv"><div class="dn v">20</div><div><div class="grp">Master · módulo 5</div><h3 class="v">Manejo em casos de catástrofes e acidentes</h3><p>Atendimento a múltiplas vítimas: organização da cena, triagem, prioridades e transporte em acidentes e desastres.</p><div class="tags"><span class="pres">Encontro presencial</span></div></div></article>
-<article class="disc rv"><div class="dn v">21</div><div><div class="grp">Master · módulo 6</div><h3 class="v">Suporte avançado de vida (SAV)</h3><p>Parada cardiorrespiratória no adulto: ritmos, desfibrilação, drogas e o trabalho em equipe no suporte avançado de vida.</p><div class="tags"><span class="pres">Encontro presencial</span></div></div></article>
+<article class="disc rv"><div class="dn v">16</div><div><div class="grp">Master · presencial</div><h3 class="v">Habilitação em máscara laríngea</h3><p>Indicações, escolha do tamanho, inserção e checagem da máscara laríngea no manejo da via aérea do paciente crítico, treinada no simulador.</p><div class="tags"><span class="pres">Encontro presencial</span></div></div></article>
+<article class="disc rv"><div class="dn v">17</div><div><div class="grp">Master · presencial</div><h3 class="v">Punção intraóssea</h3><p>Quando o acesso venoso não vem: indicações, locais de punção, dispositivos e cuidados com o acesso intraósseo na emergência.</p><div class="tags"><span class="pres">Encontro presencial</span></div></div></article>
+<article class="disc rv"><div class="dn v">18</div><div><div class="grp">Master · presencial</div><h3 class="v">PICC guiado por USG e cateterismo umbilical</h3><p>Inserção do PICC com apoio do ultrassom, posicionamento e manutenção do cateter, e as técnicas do cateterismo umbilical no recém-nascido.</p><div class="tags"><span class="pres">Encontro presencial</span></div></div></article>
+<article class="disc rv"><div class="dn v">19</div><div><div class="grp">Master · presencial</div><h3 class="v">Técnicas de sutura</h3><p>Avaliação da ferida, materiais, pontos e nós mais usados e os cuidados com a sutura, praticados em modelo.</p><div class="tags"><span class="pres">Encontro presencial</span></div></div></article>
+<article class="disc rv"><div class="dn v">20</div><div><div class="grp">Master · presencial</div><h3 class="v">Manejo em casos de catástrofes e acidentes</h3><p>Atendimento a múltiplas vítimas: organização da cena, triagem, prioridades e transporte em acidentes e desastres.</p><div class="tags"><span class="pres">Encontro presencial</span></div></div></article>
+<article class="disc rv"><div class="dn v">21</div><div><div class="grp">Master · presencial</div><h3 class="v">Suporte avançado de vida (SAV)</h3><p>Parada cardiorrespiratória no adulto: ritmos, desfibrilação, drogas e o trabalho em equipe no suporte avançado de vida.</p><div class="tags"><span class="pres">Encontro presencial</span></div></div></article>
       </div>
     </div>
     <div class="ciclo vidro rv">
@@ -648,7 +653,7 @@
       <ul>
         <li><b>Módulo</b>Concluiu o módulo, recebe o certificado dele.</li>
         <li><b>Entrada</b>Você começa pela disciplina do mês em que entrar, sem esperar nova turma.</li>
-        <li><b>Final</b>Com todos os módulos, recebe os três títulos de especialista.</li>
+        <li><b>Final</b>Com todos os módulos, recebe os três títulos de especialista com certificação MEC autorizada.</li>
       </ul>
     </div>
   </div>
@@ -663,9 +668,8 @@
         <div class="kicker">Mão na massa</div>
         <h2 class="v">Encontros presenciais</h2>
       </div>
-      <p class="lead rv">Uma vez a cada dois meses você vai a <strong>Goiânia</strong>, <strong>Brasília</strong>, <strong>Caldas Novas</strong> ou <strong>São Paulo</strong> para a aula presencial, depois das aulas ao vivo da disciplina. Todos têm <strong>aula prática</strong> em simulação realística. Depois da pós, vêm os <strong>seis módulos do Master</strong>, de dois dias cada, em Goiânia ou Brasília.</p>
+      <p class="lead rv">Uma vez a cada dois meses você vai a <strong>Goiânia</strong>, <strong>Brasília</strong>, <strong>Caldas Novas</strong> ou <strong>São Paulo</strong> para a aula presencial. Já os módulos do <strong>Master são mensais</strong>, ou seja, você terá <strong>aula prática em simulação realística todos os meses</strong>. O calendário é entregue ao se matricular.</p>
     </div>
-    <div class="rot rv">Pós em Urgência, Emergência e UTI · 6 encontros</div>
     <div class="encs" style="margin-top:28px">
 <article class="enc rv"><div class="ph"><img src="assets/encontros/jan.webp" alt="Professor conduzindo atendimento ao paciente crítico no simulador monitorado" width="800" height="640" loading="lazy" decoding="async"></div><div class="corpo"><div class="data"><b class="v">Janeiro</b><span>Presencial · 2027</span></div><h3 class="v">PICC: cateter central de inserção periférica</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
 <article class="enc rv"><div class="ph"><img src="assets/alunos/u01.webp" alt="Aluno fazendo compressões torácicas no simulador durante a aula de emergências" width="720" height="960" loading="lazy" decoding="async" style="object-position:50% 70%"><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">Março</b><span>Presencial · 2027</span></div><h3 class="v">Emergências traumáticas: APH e intra-hospitalar</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
@@ -673,17 +677,15 @@
 <article class="enc rv"><div class="ph"><img src="assets/encontros/jul.webp" alt="Alunas ventilando o simulador com bolsa-válvula-máscara" width="800" height="640" loading="lazy" decoding="async"><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">Julho</b><span>Presencial · 2027</span></div><h3 class="v">Ventilação mecânica e distúrbios respiratórios</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
 <article class="enc rv"><div class="ph"><img src="assets/encontros/set.webp" alt="Professor demonstrando o DEA para a turma" width="800" height="640" loading="lazy" decoding="async"><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">Setembro</b><span>Presencial · 2027</span></div><h3 class="v">Equipamentos em U/E e UTI: práticas avançadas</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
 <article class="enc rv"><div class="ph"><img src="assets/encontros/nov.webp" alt="Paciente imobilizado na prancha com proteção da coluna" width="800" height="640" loading="lazy" decoding="async"><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">Novembro</b><span>Presencial · 2027</span></div><h3 class="v">Emergências neurológicas: crânio e coluna</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
-<div class="enc fim rv"><b class="v">6</b><span>encontros presenciais em 2027<br>6 aulas práticas em simulação</span></div>
     </div>
     <div class="rot rv">Master em Paciente Crítico · 6 módulos presenciais</div>
     <div class="encs" style="margin-top:28px">
 <article class="enc rv"><div class="ph"><img src="assets/master/mascara.webp" alt="Paciente recebendo oxigênio pela máscara facial" width="800" height="640" loading="lazy" decoding="async"></div><div class="corpo"><div class="data"><b class="v">Módulo 1</b><span>Master · presencial</span></div><h3 class="v">Máscara laríngea</h3><div class="quando">Encontro <em>presencial</em></div></div></article>
-<article class="enc rv"><div class="ph" style="aspect-ratio:5/4"><span class="num" aria-hidden="true">02</span></div><div class="corpo"><div class="data"><b class="v">Módulo 2</b><span>Master · presencial</span></div><h3 class="v">Punção intraóssea</h3><div class="quando">Encontro <em>presencial</em></div></div></article>
+<article class="enc rv"><div class="ph"><img src="assets/master/intraossea.webp" alt="Kit de agulha e perfurador EZ-IO para punção intraóssea" width="800" height="640" loading="lazy" decoding="async"></div><div class="corpo"><div class="data"><b class="v">Módulo 2</b><span>Master · presencial</span></div><h3 class="v">Punção intraóssea</h3><div class="quando">Encontro <em>presencial</em></div></div></article>
 <article class="enc rv"><div class="ph"><img src="assets/master/picc.webp" alt="Enfermeira paramentada ajustando o monitor no centro cirúrgico" width="800" height="640" loading="lazy" decoding="async"></div><div class="corpo"><div class="data"><b class="v">Módulo 3</b><span>Master · presencial</span></div><h3 class="v">PICC por USG e cateterismo umbilical</h3><div class="quando">Encontro <em>presencial</em></div></div></article>
 <article class="enc rv"><div class="ph"><img src="assets/master/sutura.webp" alt="Pad de treino com pontos simples, porta-agulhas e pinça" width="800" height="640" loading="lazy" decoding="async"></div><div class="corpo"><div class="data"><b class="v">Módulo 4</b><span>Master · presencial</span></div><h3 class="v">Técnicas de sutura</h3><div class="quando">Encontro <em>presencial</em></div></div></article>
 <article class="enc rv"><div class="ph"><img src="assets/master/catastrofes.webp" alt="Dois carros batidos de frente após uma colisão" width="800" height="640" loading="lazy" decoding="async"></div><div class="corpo"><div class="data"><b class="v">Módulo 5</b><span>Master · presencial</span></div><h3 class="v">Catástrofes e acidentes</h3><div class="quando">Encontro <em>presencial</em></div></div></article>
 <article class="enc rv"><div class="ph"><img src="assets/master/sav.webp" alt="Enfermeira ajustando o ventilador e o monitor no leito da UTI" width="800" height="640" loading="lazy" decoding="async"></div><div class="corpo"><div class="data"><b class="v">Módulo 6</b><span>Master · presencial</span></div><h3 class="v">Suporte avançado de vida</h3><div class="quando">Encontro <em>presencial</em></div></div></article>
-<div class="enc fim rv"><b class="v">6</b><span>encontros presenciais no Master<br>em Goiânia ou Brasília</span></div>
     </div>
     <div class="bls rv">
       <span class="bonus">Bônus</span>
@@ -692,7 +694,7 @@
         <p>Credencial com <strong>carteirinha internacional</strong> da American Safety &amp; Health Institute, em formato híbrido.</p>
         <small>A participação no curso de formação em BLS é opcional e não dá direito a reposição em caso de não comparecimento na data ofertada.</small>
       </div>
-      <div class="quando"><b>Jun</b>2028 · híbrido</div>
+      <div class="ashi"><img src="assets/ashi.webp" alt="American Safety &amp; Health Institute" width="324" height="126" loading="lazy" decoding="async"></div>
     </div>
   </div>
 </section>
@@ -703,7 +705,6 @@
   <span class="ring a"></span><span class="ring b"></span>
   <div class="wrap">
     <div class="selo-gira rv"><svg viewBox="0 0 132 132" aria-hidden="true"><defs><path id="cg" d="M66 66 m-52 0 a52 52 0 1 1 104 0 a52 52 0 1 1 -104 0"/></defs><text><textPath href="#cg" textLength="324" lengthAdjust="spacing">&#160;Urgência · Emergência · UTI · ITH ·</textPath></text></svg><span class="logo"></span></div>
-    <span class="logo rv"></span>
     <div class="pre rv">Pós-graduação Premium em</div>
     <h2 class="v rv">Urgência, emergência<br><span class="red">e UTI + Master</span></h2>
     <p class="cta it rv">Fale com um consultor ITH e garanta a sua vaga na turma 2027.</p>
@@ -712,6 +713,7 @@
       <span><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>/ithposgraduacao</span>
       <span><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.75 15.02V8.98L15.5 12z"/></svg>/ithposgraduacao</span>
     </div>
+    <p class="cred">Foto da punção intraóssea: Ahoms, CC BY-SA 4.0, via Wikimedia Commons</p>
   </div>
 </section>
 
