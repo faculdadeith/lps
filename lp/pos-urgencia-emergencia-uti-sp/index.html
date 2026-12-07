@@ -465,6 +465,13 @@
   .enc-cta h3{ font-size:clamp(30px,2.8vw,42px); color:#fff; line-height:1 }
   .enc-cta p{ font-size:16px; line-height:1.6 }
   .enc-cta .btn{ margin-top:6px }
+  .topbar{ position:relative; z-index:8; display:flex; align-items:center; justify-content:center; gap:12px; width:100%; border:0; background:var(--rd); color:#fff; padding:11px var(--pad); font-family:var(--txt); font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; line-height:1.45; text-align:center; transition:background .25s }
+  .topbar:hover{ background:var(--rd-2) }
+  .topbar b{ font-weight:700; color:#fff }
+  .topbar .dot{ flex:none; width:7px; height:7px; border-radius:50%; background:#fff; animation:pisca 1.6s ease-in-out infinite }
+  .topbar .seta{ flex:none; font-size:15px; letter-spacing:0 }
+  @media (max-width:860px){ .topbar{ font-size:10px; letter-spacing:.12em; padding:10px 16px; gap:10px } }
+  @media (prefers-reduced-motion:reduce){ .topbar .dot{ animation:none } }
   /* ---------- captura (formulário, pop-up, botões) ---------- */
   button{ font:inherit; cursor:pointer }
   .nav button.tag{ background:none }
@@ -540,6 +547,7 @@
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=735147367298275&ev=PageView&noscript=1" alt=""></noscript>
 </head>
 <body>
+<button class="topbar js-open" type="button"><span class="dot" aria-hidden="true"></span><span>Condição especial com <b>vagas limitadas</b> para a <b>turma magna em São Paulo</b></span><span class="seta" aria-hidden="true">→</span></button>
 
 <!-- 1 · CAPA -->
 <section class="capa" id="capa" data-n="01">
