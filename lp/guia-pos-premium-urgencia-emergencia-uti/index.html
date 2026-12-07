@@ -444,6 +444,14 @@
   .filme .toca:hover i{ scale:1.07 }
   @keyframes pulsa{ 0%,100%{ box-shadow:0 0 0 12px rgba(255,90,78,.22),0 0 60px rgba(255,90,78,.6) } 50%{ box-shadow:0 0 0 22px rgba(255,90,78,.08),0 0 80px rgba(255,90,78,.8) } }
   @media (max-width:860px){ .mercado .duo{ grid-template-columns:1fr } .filme{ margin:0 calc(var(--pad) * -1) 8px; border-left:0; border-right:0 } }
+
+  /* três caixas de horas (Urgência, UTI e Paciente crítico) com o + entre elas */
+  .sobre .eixos{ grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .sobre .eixos b{ font-size:clamp(36px,3.2vw,52px) }
+  .sobre .eixos span{ letter-spacing:.22em }
+  .sobre .eixos p{ font-size:13.5px }
+  .sobre .eixos .mais{ left:33.4% } .sobre .eixos .mais.m2{ left:66.6% }
+  @media (max-width:860px){ .sobre .eixos{ grid-template-columns:1fr } .sobre .eixos .mais,.sobre .eixos .mais.m2{ left:50%; top:33.4% } .sobre .eixos .mais.m2{ top:66.6% } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -515,7 +523,8 @@
         <p class="lead" style="margin-top:28px">Você estuda <strong>Urgência e Emergência</strong>, <strong>Terapia Intensiva</strong> e <strong>Protocolos avançados em pacientes críticos</strong>: pré-hospitalar, sala vermelha e paciente crítico.</p>
         <div class="eixos">
           <article class="vidro"><b class="v red">440<small>h</small></b><span>Urgência e Emergência</span><p>APH, trauma, ECG, classificação de risco e pronto-socorro.</p></article><span class="mais" aria-hidden="true"></span>
-          <article class="vidro"><b class="v red">440<small>h</small></b><span>UTI</span><p>Ventilação mecânica, PICC, neurologia e paciente crítico.</p></article>
+          <article class="vidro"><b class="v red">440<small>h</small></b><span>UTI</span><p>Ventilação mecânica, PICC, neurologia e paciente crítico.</p></article><span class="mais m2" aria-hidden="true"></span>
+          <article class="vidro"><b class="v red">360<small>h</small></b><span>Paciente crítico</span><p>Máscara laríngea, punção intraóssea, manejo em catástrofes, suporte avançado de vida e outros.</p></article>
         </div>
       </div>
       <figure class="monitor rv" aria-label="Monitor cardíaco com o traçado do ECG correndo">
@@ -532,7 +541,7 @@
     <div class="faixas" aria-label="PICC, APH, Trauma, ECG, Ventilação mecânica, Classificação de risco, Suporte de vida obstétrico, Monitorização, Imaginologia, Segurança do paciente, Urgências psiquiátricas, Neurotrauma, Farmacologia, Biossegurança, BLS"><div class="faixa"><div><span>PICC</span><span>APH</span><span>Trauma</span><span>ECG</span><span>Ventilação mecânica</span><span>Classificação de risco</span><span>Suporte de vida obstétrico</span><span>Monitorização</span><span>PICC</span><span>APH</span><span>Trauma</span><span>ECG</span><span>Ventilação mecânica</span><span>Classificação de risco</span><span>Suporte de vida obstétrico</span><span>Monitorização</span></div></div><div class="faixa r"><div><span>Imaginologia</span><span>Segurança do paciente</span><span>Urgências psiquiátricas</span><span>Neurotrauma</span><span>Farmacologia</span><span>Biossegurança</span><span>BLS</span><span>Paciente crítico</span><span>Imaginologia</span><span>Segurança do paciente</span><span>Urgências psiquiátricas</span><span>Neurotrauma</span><span>Farmacologia</span><span>Biossegurança</span><span>BLS</span><span>Paciente crítico</span></div></div></div>
     <div class="rot rv">Além da técnica</div>
     <div class="cartoes">
-      <article class="vidro rv"><h3 class="v">Prática</h3><p>As disciplinas marcadas com <strong>VC</strong> têm <strong>vivência clínica</strong>: você treina APH, ECG, ventilação mecânica, equipamentos e trauma neurológico em laboratório de <strong>simulação realística</strong>, antes de aplicar no plantão.</p></article>
+      <article class="vidro rv"><h3 class="v">Prática</h3><p>Nas <strong>vivências clínicas</strong> com <strong>simulação realística</strong>, você treina APH, ECG, ventilação mecânica, equipamentos de alta tecnologia, trauma neurológico e sutura, tudo antes de aplicar no plantão.</p></article>
       <article class="vidro rv"><h3 class="v">Negócio</h3><p>A disciplina <strong>Saúde ITH 4.0: prática e negócio</strong> substitui o TCC tradicional: você entrega um <strong>plano de negócio</strong> para levar à sua instituição ou à sua consultoria.</p></article>
     </div>
     <p class="frase v rv">Seu próximo plantão<br><span class="red">começa na ITH.</span></p>
@@ -548,9 +557,9 @@
       <div class="kicker">Diferenciais</div>
       <h2 class="v">O que vem com a sua formação</h2>
     </div>
-    <div class="dgrid"><article class="vidro rv"><b class="v">01</b><h3 class="v">3 pós · 21 meses</h3><p>Primeiro a pós em Urgência, Emergência e UTI; depois o Master em Procedimentos Avançados no Paciente Crítico, com seis módulos presenciais de dois dias em Goiânia ou Brasília.</p></article><article class="vidro rv"><b class="v">02</b><h3 class="v">Tripla certificação · 1240h</h3><p>Especialista em Urgência e Emergência (440h), em UTI (440h) e em Procedimentos Avançados no Paciente Crítico (360h), com diploma digital e QR Code de autenticidade.</p></article><article class="vidro rv"><b class="v">03</b><h3 class="v">Certificação por módulo</h3><p>Cada módulo que você conclui gera o seu certificado. Você não espera o fim da pós para comprovar o que já aprendeu: terminou o módulo, está certificado nele.</p></article><article class="vidro rv"><b class="v">04</b><h3 class="v">Aulas práticas</h3><p>Seis aulas práticas em simulação realística, uma em cada encontro presencial, além das aulas ao vivo.</p></article><article class="vidro rv"><b class="v">05</b><h3 class="v">Bônus: curso BLS</h3><p>Basic Life Support com credencial e carteirinha internacional da American Safety &amp; Health Institute.</p></article><article class="vidro rv"><b class="v">06</b><h3 class="v">Professores do plantão</h3><p>Professores que atuam em SAMU, pronto-socorro e terapia intensiva e trazem para a aula o que acontece de verdade no atendimento.</p></article></div>
+    <div class="dgrid"><article class="vidro rv"><b class="v">01</b><h3 class="v">Duas pós + Master · 21 meses</h3><p>Primeiro as pós em Urgência, Emergência e UTI; depois o Master em Procedimentos Avançados no Paciente Crítico, com 12 módulos presenciais aos finais de semana em Goiânia, Caldas Novas, Brasília e São Paulo.</p></article><article class="vidro rv"><b class="v">02</b><h3 class="v">Tripla certificação · 1240h</h3><p>Especialista em Urgência e Emergência + UTI + Master em Pacientes Críticos, com diploma digital e QR Code de autenticidade MEC.</p></article><article class="vidro rv"><b class="v">03</b><h3 class="v">Certificação por módulo</h3><p>Cada módulo que você conclui gera o seu certificado. Você não espera o fim da pós para comprovar o que já aprendeu: terminou o módulo, está certificado nele.</p></article><article class="vidro rv"><b class="v">04</b><h3 class="v">Aulas práticas</h3><p>Doze aulas práticas em simulação realística, uma em cada encontro presencial, além das aulas ao vivo e EAD.</p></article><article class="vidro rv"><b class="v">05</b><h3 class="v">Bônus: curso BLS</h3><p>Basic Life Support com credencial e carteirinha internacional da American Safety &amp; Health Institute.</p></article><article class="vidro rv"><b class="v">06</b><h3 class="v">Professores do plantão</h3><p>Professores que atuam em SAMU, resgates aéreos, bombeiros, pronto-socorro e terapia intensiva de alta complexidade e trazem para a aula o que acontece de verdade no plantão.</p></article></div>
     <div class="casa vidro rv">
-      <div><b class="v">+12 mil</b><span>alunos formados</span></div>
+      <div><b class="v">+15 mil</b><span>alunos formados</span></div>
       <div><b class="v">5</b><span>nota máxima no MEC</span></div>
       <p>A ITH é uma edtech de educação continuada em saúde e gestão, com alunos em mais de 6 países. Você aprende a conduta, treina com supervisão e <strong>segue conectado</strong> a conteúdos, comunidade e eventos depois da certificação.</p>
     </div>
