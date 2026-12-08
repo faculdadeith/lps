@@ -789,5 +789,94 @@
   if(!red && fig && capa && matchMedia('(max-width:860px)').matches){ addEventListener('scroll',function(){ if(!ztick){ ztick=true; requestAnimationFrame(zoom) } },{passive:true}); addEventListener('resize',zoom); zoom() }
 })();
 </script>
+<!-- monitor: bip a cada pico do ECG e simulação de parada cardiorrespiratória (FV, assistolia, choque e volta ao ritmo) -->
+<style>
+  .monitor .som{ position:absolute; left:18px; top:16px; z-index:3; display:flex; align-items:center; gap:9px; padding:8px 13px 7px; border:1px solid rgba(255,74,61,.45); background:rgba(7,7,7,.6); color:#FF8A7E; font:500 10px/1 var(--txt); letter-spacing:.28em; text-transform:uppercase; cursor:pointer }
+  .monitor .som svg{ position:static; width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round }
+  .monitor .som .on{ display:none }
+  .monitor .som[aria-pressed="true"] .on{ display:inline }
+  .monitor .som[aria-pressed="true"] .off{ display:none }
+  .monitor .som:hover{ color:#fff; border-color:#FF4A3D }
+  .monitor .flash{ position:absolute; inset:0; z-index:2; background:radial-gradient(60% 60% at 50% 50%,rgba(255,255,255,.95),rgba(255,180,170,.35) 60%,rgba(255,74,61,0)); opacity:0; pointer-events:none }
+  .monitor.choque .flash{ animation:choque .7s ease-out }
+  @keyframes choque{ 0%{ opacity:0 } 12%{ opacity:1 } 100%{ opacity:0 } }
+  .monitor.pcr{ border-color:rgba(255,74,61,.85); box-shadow:0 0 0 1px rgba(255,74,61,.4),0 0 40px rgba(255,40,30,.25) }
+  .monitor.pcr::after{ content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:rgba(255,40,30,.10); animation:alarme .5s steps(2) infinite }
+  @keyframes alarme{ 50%{ opacity:0 } }
+  .monitor.pcr .leitura b::before{ animation-duration:.25s }
+  .monitor.pcr figcaption{ color:#FF4A3D; animation:pisca .5s steps(2) infinite }
+  .monitor.choque figcaption{ color:#fff; animation:none }
+  .monitor.assis .pulso{ filter:drop-shadow(0 0 4px rgba(255,74,61,.7)) }
+</style>
+<script>
+(function(){
+  var mon = document.querySelector('.monitor'); if(!mon) return;
+  var pulso = mon.querySelector('.pulso'), base = mon.querySelector('.base'), leitura = mon.querySelector('.leitura b'), cap = mon.querySelector('figcaption');
+  if(!pulso || !leitura || !cap) return;
+  var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var D_NORMAL = pulso.getAttribute('d'), CAP0 = cap.textContent;
+  // fibrilação ventricular: ondas irregulares e rápidas
+  var fv = 'M0 300', x = 0, k = 0;
+  while(x < 800){ x += 9 + (k * 7 % 5); var y = 300 + Math.sin(k * 1.7) * (38 + (k * 13 % 30)) + Math.sin(k * .55) * 22; fv += ' L' + x + ' ' + y.toFixed(0); k++; }
+  var D_FV = fv, D_ASS = 'M0 300 L800 300';
+
+  // som: só depois de um toque/clique (regra dos navegadores); o botão liga e desliga
+  var ctx = null, ligado = true, visivel = false;
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'som'; btn.setAttribute('aria-pressed', 'false');
+  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg><span>Ouvir o monitor</span>';
+  mon.appendChild(btn);
+  var flash = document.createElement('span'); flash.className = 'flash'; mon.appendChild(flash);
+  function audio(){ if(!ctx){ try{ ctx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ return null; } } if(ctx.state === 'suspended') ctx.resume(); return ctx; }
+  function atualizaBtn(){ var on = ligado && ctx && ctx.state === 'running'; btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.querySelector('span').textContent = on ? 'Som ligado' : 'Ouvir o monitor'; }
+  btn.addEventListener('click', function(e){ e.stopPropagation(); if(!ctx || ctx.state !== 'running'){ ligado = true; audio(); } else { ligado = !ligado; } setTimeout(atualizaBtn, 80); });
+  var liberado = false; function libera(e){ if(liberado || (e.target && e.target.closest && e.target.closest('.monitor .som'))) return; liberado = true; if(ligado){ audio(); setTimeout(atualizaBtn, 80); } } ['pointerdown','keydown','touchstart'].forEach(function(ev){ window.addEventListener(ev, libera, {passive:true}); });
+  function tom(freq, dur, vol, tipo){
+    if(!ligado || !visivel || !ctx || ctx.state !== 'running') return null;
+    var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+    o.type = tipo || 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.setValueAtTime(vol, t + dur - .03); g.gain.linearRampToValueAtTime(0, t + dur);
+    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + dur + .02); return o;
+  }
+
+  // posição dos picos (R) no traçado normal, em fração do caminho
+  var picos = [];
+  (function(){ var L = pulso.getTotalLength(), ant = 1e9, desce = false;
+    for(var s = 0; s <= 400; s++){ var p = pulso.getPointAtLength(L * s / 400); if(p.y < 200){ if(p.y > ant && !desce){ picos.push((s - 1) / 400); desce = true; } } else desce = false; ant = p.y; }
+  })();
+
+  new IntersectionObserver(function(es){ visivel = es[0].isIntersecting; }, {threshold:.35}).observe(mon);
+  if(reduz) return;
+
+  // ciclo: ritmo normal 12,8 s · FV 4,8 s · assistolia 3,2 s · choque e volta
+  var FASES = [['normal', 12.8], ['fv', 4.8], ['assis', 3.2], ['choque', 1.6]], TOT = 22.4;
+  var inicio = null, faseAt = '', ultHead = 0, ultAlarme = 0, tomCont = null, bpmVolta = 0;
+  function fase(t){ var a = 0; for(var i = 0; i < FASES.length; i++){ a += FASES[i][1]; if(t < a) return FASES[i][0]; } return 'normal'; }
+  function entra(f){
+    mon.classList.remove('pcr', 'assis', 'choque');
+    if(tomCont){ try{ tomCont.stop(); }catch(e){} tomCont = null; }
+    if(f === 'normal'){ pulso.setAttribute('d', D_NORMAL); base && base.setAttribute('d', D_NORMAL); cap.textContent = CAP0; bpmVolta = performance.now(); }
+    if(f === 'fv'){ pulso.setAttribute('d', D_FV); base && base.setAttribute('d', D_FV); mon.classList.add('pcr'); cap.textContent = 'Parada cardiorrespiratória · FV'; leitura.textContent = 'FV'; }
+    if(f === 'assis'){ pulso.setAttribute('d', D_ASS); base && base.setAttribute('d', D_ASS); mon.classList.add('pcr', 'assis'); cap.textContent = 'Assistolia · inicie a RCP'; leitura.textContent = '0'; tomCont = tom(990, 3.1, .07); }
+    if(f === 'choque'){ mon.classList.add('choque'); cap.textContent = 'Choque · 200 J'; leitura.textContent = '—'; tom(520, .25, .12, 'triangle'); }
+  }
+  function loop(now){
+    requestAnimationFrame(loop);
+    if(!visivel && inicio === null) return;
+    if(inicio === null) inicio = now;
+    var t = ((now - inicio) / 1000) % TOT, f = fase(t);
+    if(f !== faseAt){ var primeira = faseAt === ''; entra(f); if(primeira) bpmVolta = -1e9; faseAt = f; }
+    if(f === 'normal'){
+      var bp = Math.min(1, (now - bpmVolta) / 1400); leitura.textContent = String(Math.round(40 + 46 * bp));
+      var an = pulso.getAnimations ? pulso.getAnimations()[0] : null; if(!an) return;
+      var head = ((an.currentTime % 3200) / 3200 + 260 / 2000) % 1;
+      for(var i = 0; i < picos.length; i++){ var pk = picos[i]; var cruzou = ultHead <= head ? (ultHead < pk && head >= pk) : (ultHead < pk || head >= pk); if(cruzou) tom(1046, .1, .12); }
+      ultHead = head;
+    }
+    if(f === 'fv' && now - ultAlarme > 500){ ultAlarme = now; tom((Math.floor(now / 500) % 2) ? 880 : 660, .18, .09, 'square'); }
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
 </body>
 </html>
