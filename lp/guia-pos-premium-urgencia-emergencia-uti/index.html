@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#070707">
 <meta name="robots" content="noindex">
 <title>Guia do curso · Pós Premium em Urgência, Emergência e UTI + Master em Paciente Crítico · ITH</title>
-<meta name="description" content="Guia do curso da Pós Premium da ITH: 3 pós-graduações e 1.240 horas, com Urgência e Emergência, UTI e o Master em Procedimentos Avançados no Paciente Crítico, em 21 meses, com encontros presenciais em Goiânia e Brasília.">
+<meta name="description" content="Guia do curso da Pós Premium da ITH: 3 pós-graduações e 1.240 horas, com Urgência e Emergência, UTI e o Master em Procedimentos Avançados no Paciente Crítico, em 21 meses, com encontros presenciais em Goiânia, Brasília, Caldas Novas e São Paulo.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ITH">
 <meta property="og:title" content="Guia do curso · Pós Premium em Urgência, Emergência e UTI + Master em Paciente Crítico · ITH">
@@ -162,8 +162,8 @@
   .monitor figcaption::before{ content:""; width:38px; height:1px; background:currentColor }
   .rot{ color:var(--rd-2); margin-top:clamp(52px,6.5vw,92px); padding-bottom:18px; border-bottom:1px solid var(--line) }
   .faixas{ margin:26px calc(var(--pad) * -1) 0; display:grid; gap:4px; -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent) }
-  .faixa{ overflow:hidden } .faixa div{ display:flex; width:max-content; animation:corre 60s linear infinite }
-  .faixa.r div{ animation-direction:reverse; animation-duration:72s }
+  .faixa{ overflow:hidden } .faixa div{ display:flex; width:max-content; animation:corre 46s linear infinite }
+  .faixa.r div{ animation-direction:reverse; animation-duration:55s }
   .faixa span{ display:flex; align-items:center; gap:.5em; padding-right:.5em; font-family:var(--tit); font-weight:400; text-transform:uppercase; font-size:clamp(38px,5.4vw,80px); line-height:1.12; color:#fff; white-space:nowrap }
   .faixa span::after{ content:"+"; font-size:.5em; color:var(--rd) }
   .faixa span:nth-child(3n+2){ color:var(--rd-2) }
@@ -474,6 +474,16 @@
     .capa5{ --fs:clamp(64px,min(15.4vw,calc((100svh - 150px) / 3.5)),232px) }
     .figura{ width:calc(var(--fs) * 3.74) }
   }
+
+  /* certificação por módulo: borda vermelha mais forte, textos alinhados numa coluna só e menos espaço até o próximo bloco */
+  .ciclo{ border-color:rgba(255,74,61,.7); box-shadow:inset 0 0 0 1px rgba(227,36,27,.18) }
+  .ciclo ul{ grid-template-columns:max-content minmax(0,1fr); column-gap:18px; row-gap:12px; align-items:baseline }
+  .ciclo li{ display:contents }
+  .grade{ padding-bottom:clamp(52px,7vw,104px) }
+
+  /* sobre: as três caixas de horas saem da coluna do texto e ocupam a largura toda, abaixo do texto e do monitor */
+  .sobre > .wrap > .eixos{ margin-top:clamp(30px,4vw,56px) }
+  @media (min-width:861px){ .sobre .eixos article{ padding:clamp(24px,2.6vw,36px) } .sobre .eixos b{ font-size:clamp(44px,4vw,64px) } .sobre .eixos p{ font-size:15px; max-width:34ch } .sobre .eixos span{ letter-spacing:.3em } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -539,11 +549,6 @@
         <div class="kicker">Sobre a pós-graduação</div>
         <h2 class="v">Três pós em <span class="red">imersão completa</span></h2>
         <p class="lead" style="margin-top:28px">Você estuda <strong>Urgência e Emergência</strong>, <strong>Terapia Intensiva</strong> e <strong>Protocolos avançados em pacientes críticos</strong>: pré-hospitalar, sala vermelha e paciente crítico.</p>
-        <div class="eixos">
-          <article class="vidro"><b class="v red">440<small>h</small></b><span>Urgência e Emergência</span><p>APH, trauma, ECG, classificação de risco e pronto-socorro.</p></article><span class="mais" aria-hidden="true"></span>
-          <article class="vidro"><b class="v red">440<small>h</small></b><span>UTI</span><p>Ventilação mecânica, PICC, neurologia e paciente crítico.</p></article><span class="mais m2" aria-hidden="true"></span>
-          <article class="vidro"><b class="v red">360<small>h</small></b><span>Paciente crítico</span><p>Máscara laríngea, punção intraóssea, manejo em catástrofes, suporte avançado de vida e outros.</p></article>
-        </div>
       </div>
       <figure class="monitor rv" aria-label="Monitor cardíaco com o traçado do ECG correndo">
         <span class="grade-mon"></span>
@@ -554,6 +559,11 @@
         <div class="leitura"><b>86</b><span>bpm</span></div>
         <figcaption>Decisão rápida sob pressão</figcaption>
       </figure>
+    </div>
+    <div class="eixos rv">
+      <article class="vidro"><b class="v red">440<small>h</small></b><span>Urgência e Emergência</span><p>APH, trauma, ECG, classificação de risco e pronto-socorro.</p></article><span class="mais" aria-hidden="true"></span>
+      <article class="vidro"><b class="v red">440<small>h</small></b><span>UTI</span><p>Ventilação mecânica, PICC, neurologia e paciente crítico.</p></article><span class="mais m2" aria-hidden="true"></span>
+      <article class="vidro"><b class="v red">360<small>h</small></b><span>Paciente crítico</span><p>Máscara laríngea, punção intraóssea, manejo em catástrofes, suporte avançado de vida e outros.</p></article>
     </div>
     <div class="rot rv">O que você vai dominar</div>
     <div class="faixas" aria-label="PICC, APH, Trauma, ECG, Ventilação mecânica, Classificação de risco, Suporte de vida obstétrico, Monitorização, Imaginologia, Segurança do paciente, Urgências psiquiátricas, Neurotrauma, Farmacologia, Biossegurança, BLS"><div class="faixa"><div><span>PICC</span><span>APH</span><span>Trauma</span><span>ECG</span><span>Ventilação mecânica</span><span>Classificação de risco</span><span>Suporte de vida obstétrico</span><span>Monitorização</span><span>PICC</span><span>APH</span><span>Trauma</span><span>ECG</span><span>Ventilação mecânica</span><span>Classificação de risco</span><span>Suporte de vida obstétrico</span><span>Monitorização</span></div></div><div class="faixa r"><div><span>Imaginologia</span><span>Segurança do paciente</span><span>Urgências psiquiátricas</span><span>Neurotrauma</span><span>Farmacologia</span><span>Biossegurança</span><span>BLS</span><span>Paciente crítico</span><span>Imaginologia</span><span>Segurança do paciente</span><span>Urgências psiquiátricas</span><span>Neurotrauma</span><span>Farmacologia</span><span>Biossegurança</span><span>BLS</span><span>Paciente crítico</span></div></div></div>
@@ -647,7 +657,7 @@
       </div>
     </div>
     <div class="compl">
-      <div class="rot rv">Master em Procedimentos Avançados no Paciente Crítico · presencial em Goiânia e Brasília</div>
+      <div class="rot rv">Master em Procedimentos Avançados no Paciente Crítico · presencial em Goiânia, Brasília, Caldas Novas e São Paulo</div>
       <div class="discs" style="border-top:0;margin-top:0">
 <article class="disc rv"><div class="dn v">16</div><div><div class="grp">Master · presencial</div><h3 class="v">Habilitação em máscara laríngea</h3><p>Indicações, escolha do tamanho, inserção e checagem da máscara laríngea no manejo da via aérea do paciente crítico, treinada no simulador.</p><div class="tags"><span class="pres">Encontro presencial</span></div></div></article>
 <article class="disc rv"><div class="dn v">17</div><div><div class="grp">Master · presencial</div><h3 class="v">Punção intraóssea</h3><p>Quando o acesso venoso não vem: indicações, locais de punção, dispositivos e cuidados com o acesso intraósseo na emergência.</p><div class="tags"><span class="pres">Encontro presencial</span></div></div></article>

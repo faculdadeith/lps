@@ -162,8 +162,8 @@
   .monitor figcaption::before{ content:""; width:38px; height:1px; background:currentColor }
   .rot{ color:var(--rd-2); margin-top:clamp(52px,6.5vw,92px); padding-bottom:18px; border-bottom:1px solid var(--line) }
   .faixas{ margin:26px calc(var(--pad) * -1) 0; display:grid; gap:4px; -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent) }
-  .faixa{ overflow:hidden } .faixa div{ display:flex; width:max-content; animation:corre 60s linear infinite }
-  .faixa.r div{ animation-direction:reverse; animation-duration:72s }
+  .faixa{ overflow:hidden } .faixa div{ display:flex; width:max-content; animation:corre 46s linear infinite }
+  .faixa.r div{ animation-direction:reverse; animation-duration:55s }
   .faixa span{ display:flex; align-items:center; gap:.5em; padding-right:.5em; font-family:var(--tit); font-weight:400; text-transform:uppercase; font-size:clamp(38px,5.4vw,80px); line-height:1.12; color:#fff; white-space:nowrap }
   .faixa span::after{ content:"+"; font-size:.5em; color:var(--rd) }
   .faixa span:nth-child(3n+2){ color:var(--rd-2) }
@@ -465,6 +465,12 @@
     .capa5{ --fs:clamp(64px,min(15.4vw,calc((100svh - 150px) / 3.5)),232px) }
     .figura{ width:calc(var(--fs) * 3.74) }
   }
+
+  /* certificação por módulo: borda vermelha mais forte, textos alinhados numa coluna só e menos espaço até o próximo bloco */
+  .ciclo{ border-color:rgba(255,74,61,.7); box-shadow:inset 0 0 0 1px rgba(227,36,27,.18) }
+  .ciclo ul{ grid-template-columns:max-content minmax(0,1fr); column-gap:18px; row-gap:12px; align-items:baseline }
+  .ciclo li{ display:contents }
+  .grade{ padding-bottom:clamp(52px,7vw,104px) }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
