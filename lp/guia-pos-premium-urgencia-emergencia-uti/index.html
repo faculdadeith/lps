@@ -490,8 +490,13 @@
   /* no celular o + fica entre as duas caixas, no meio do espaço, qualquer que seja a altura delas */
   @media (max-width:860px){ .eixos .mais,.sobre .eixos .mais,.sobre .eixos .mais.m2{ position:relative; left:auto; top:auto; translate:none; justify-self:center; align-self:center; margin:-22px 0 } }
 
-  /* logo da ITH maior no topo da capa */
-  .nav .logo{ width:clamp(112px,10.5vw,152px) }
+  /* logo da ITH maior e centralizada no topo da capa: menu à esquerda, logo no meio, "Guia do curso" à direita */
+  .nav{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center }
+  .nav nav{ grid-column:1; grid-row:1 }
+  .nav .logo{ grid-column:2; grid-row:1; width:clamp(150px,13vw,196px) }
+  .nav .tag{ grid-column:3; grid-row:1; justify-self:end; margin-left:0 }
+  @media (min-width:861px) and (max-width:1180px){ .nav nav{ display:none } }
+  @media (max-width:860px){ .nav{ grid-template-columns:1fr; justify-items:center } .nav .logo{ grid-column:1; width:150px } .nav .tag{ display:none } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
