@@ -484,6 +484,9 @@
   /* sobre: as três caixas de horas saem da coluna do texto e ocupam a largura toda, abaixo do texto e do monitor */
   .sobre > .wrap > .eixos{ margin-top:clamp(30px,4vw,56px) }
   @media (min-width:861px){ .sobre .eixos article{ padding:clamp(24px,2.6vw,36px) } .sobre .eixos b{ font-size:clamp(44px,4vw,64px) } .sobre .eixos p{ font-size:15px; max-width:34ch } .sobre .eixos span{ letter-spacing:.3em } }
+
+  /* no celular o + fica entre as duas caixas, no meio do espaço, qualquer que seja a altura delas */
+  @media (max-width:860px){ .eixos .mais,.sobre .eixos .mais,.sobre .eixos .mais.m2{ position:relative; left:auto; top:auto; translate:none; justify-self:center; align-self:center; margin:-22px 0 } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>

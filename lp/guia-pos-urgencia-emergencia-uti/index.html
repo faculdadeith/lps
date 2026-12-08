@@ -471,6 +471,9 @@
   .ciclo ul{ grid-template-columns:max-content minmax(0,1fr); column-gap:18px; row-gap:12px; align-items:baseline }
   .ciclo li{ display:contents }
   .grade{ padding-bottom:clamp(52px,7vw,104px) }
+
+  /* no celular o + fica entre as duas caixas, no meio do espaço, qualquer que seja a altura delas */
+  @media (max-width:860px){ .eixos .mais,.sobre .eixos .mais,.sobre .eixos .mais.m2{ position:relative; left:auto; top:auto; translate:none; justify-self:center; align-self:center; margin:-22px 0 } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
