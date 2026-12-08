@@ -739,7 +739,10 @@
   function audio(){ if(!ctx){ try{ ctx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ return null; } } if(ctx.state === 'suspended') ctx.resume(); return ctx; }
   function atualizaBtn(){ var on = ligado && ctx && ctx.state === 'running'; btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.querySelector('span').textContent = on ? 'Som ligado' : 'Ouvir o monitor'; }
   btn.addEventListener('click', function(e){ e.stopPropagation(); if(!ctx || ctx.state !== 'running'){ ligado = true; audio(); } else { ligado = !ligado; } setTimeout(atualizaBtn, 80); });
-  var liberado = false; function libera(e){ if(liberado || (e.target && e.target.closest && e.target.closest('.monitor .som'))) return; liberado = true; if(ligado){ audio(); setTimeout(atualizaBtn, 80); } } ['pointerdown','keydown','touchstart'].forEach(function(ev){ window.addEventListener(ev, libera, {passive:true}); });
+  function libera(e){ if(e && e.target && e.target.closest && e.target.closest('.monitor .som')) return; if(ligado && (!ctx || ctx.state !== 'running')){ audio(); setTimeout(atualizaBtn, 80); } }
+  // o som liga sozinho: tenta ao abrir e ao aparecer na tela (vale onde o navegador permite) e, no mais tardar, no primeiro toque ou clique em qualquer lugar da página
+  ['pointerdown','pointerup','click','touchend','keydown'].forEach(function(ev){ window.addEventListener(ev, libera, {passive:true, capture:true}); });
+  libera();
   function tom(freq, dur, vol, tipo){
     if(!ligado || !visivel || !ctx || ctx.state !== 'running') return null;
     var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
@@ -754,7 +757,7 @@
     for(var s = 0; s <= 400; s++){ var p = pulso.getPointAtLength(L * s / 400); if(p.y < 200){ if(p.y > ant && !desce){ picos.push((s - 1) / 400); desce = true; } } else desce = false; ant = p.y; }
   })();
 
-  new IntersectionObserver(function(es){ visivel = es[0].isIntersecting; }, {threshold:.35}).observe(mon);
+  new IntersectionObserver(function(es){ visivel = es[0].isIntersecting; if(visivel) libera(); }, {threshold:.35}).observe(mon);
   if(reduz) return;
 
   // ciclo: ritmo normal 12,8 s · FV 4,8 s · assistolia 3,2 s · choque e volta
