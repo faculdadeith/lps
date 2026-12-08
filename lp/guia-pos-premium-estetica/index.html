@@ -599,6 +599,11 @@
     .chips5{ display:grid; grid-template-columns:1fr 1fr; gap:10px } .chips5 li{ display:flex; align-items:center; justify-content:center; text-align:center; padding:13px 8px; font-size:19px; letter-spacing:.03em }
     .ondas{ display:block; width:220%; left:-60% }
   }
+  /* notebook (tela larga e baixa): o título e a figura da capa também seguem a altura da tela, para a capa caber sem cortar */
+  @media (min-width:861px){
+    .capa5{ --fs:clamp(54px,min(13.6vw,calc((100svh - 150px) / 4.6)),204px) }
+    .capa5 .figura{ width:min(100%,calc((100svh - 150px) * .62)); justify-self:center }
+  }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>

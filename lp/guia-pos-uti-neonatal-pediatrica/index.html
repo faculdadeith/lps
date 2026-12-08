@@ -452,6 +452,10 @@
   .parc .nomes img{ display:block; max-width:80%; max-height:56px; width:auto; height:auto; filter:grayscale(1) invert(1) contrast(1.35) brightness(1.1); opacity:.92 }
   .parc .nomes li.txt{ font-size:clamp(15px,1.25vw,19px) }
   @media (max-width:860px){ .parc .nomes img{ max-height:44px } }
+  /* notebook (tela larga e baixa): o título e a figura da capa também seguem a altura da tela, para a capa caber sem cortar */
+  @media (min-width:861px){
+    .capa5{ --fs:clamp(64px,min(15.4vw,calc((100svh - 150px) / 3.5)),232px) }
+  }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
