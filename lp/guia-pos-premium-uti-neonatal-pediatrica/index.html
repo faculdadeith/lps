@@ -457,6 +457,23 @@
   @media (min-width:861px){
     .capa5{ --fs:clamp(64px,min(15.4vw,calc((100svh - 150px) / 3.5)),232px) }
   }
+
+  /* sobre: três quadros (440h + 360h + EAD/VC) em largura total, abaixo do texto e do monitor, com o + entre eles */
+  .eixos{ position:relative }
+  .eixos .mais{ position:absolute; z-index:2; left:50%; top:50%; translate:-50% -50%; width:44px; height:44px; border-radius:50%; background:var(--rd); box-shadow:0 0 0 6px var(--bk),0 0 22px rgba(0,0,0,.5) }
+  .eixos .mais::before,.eixos .mais::after{ content:""; position:absolute; left:50%; top:50%; width:16px; height:3px; border-radius:2px; background:#fff; translate:-50% -50% }
+  .eixos .mais::after{ width:3px; height:16px }
+  .sobre .eixos{ grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .sobre > .wrap > .eixos{ margin-top:clamp(30px,4vw,56px) }
+  .sobre .eixos b{ font-size:clamp(36px,3.2vw,52px) }
+  .sobre .eixos span{ letter-spacing:.22em; line-height:1.6 }
+  .sobre .eixos p{ font-size:13.5px }
+  .sobre .eixos .ead span + p + span{ margin-top:18px }
+  .sobre .eixos .mais{ left:33.4% } .sobre .eixos .mais.m2{ left:66.6% }
+  @media (min-width:861px){ .sobre .eixos article{ padding:clamp(24px,2.6vw,36px) } .sobre .eixos b{ font-size:clamp(44px,4vw,64px) } .sobre .eixos p{ font-size:15px; max-width:34ch } .sobre .eixos span{ letter-spacing:.3em } }
+  @media (max-width:860px){ .sobre .eixos{ grid-template-columns:1fr } .eixos .mais,.sobre .eixos .mais,.sobre .eixos .mais.m2{ position:relative; left:auto; top:auto; translate:none; justify-self:center; align-self:center; margin:-22px 0 } }
+  /* encontros: módulos de Procedimentos Avançados em lista, no mesmo formato da grade */
+  .encontros .discs.mods{ margin-top:0; border-top:0 }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -482,7 +499,7 @@
       <div class="data"><b class="red">2027</b><span class="nw">Turmas em</span><br><span class="nw">Goiânia · GO</span><br><span class="nw">Brasília · DF</span></div>
     </div>
     <div class="lado d">
-      <ul><li><b>800</b> horas</li><li><b>21</b> meses</li><li><b>2</b> títulos</li></ul>
+      <ul><li><b>800</b> horas</li><li><b>20</b> meses</li><li><b>2</b> títulos</li></ul>
     </div>
   </div>
 </section>
@@ -505,8 +522,9 @@
     </div>
     <div class="nums rv">
       <div><b class="v"><data data-cnt="800">800</data><small>h</small></b><span>somando as duas pós, com dois títulos de especialista</span></div>
-      <div><b class="v"><data data-cnt="21">21</data></b><span>meses: 15 de pós e 6 de Procedimentos Avançados</span></div>
+      <div><b class="v"><data data-cnt="20">20</data></b><span>meses: 14 de pós e 6 de Procedimentos Avançados</span></div>
       <div><b class="v"><data data-cnt="6">6</data></b><span>vivências clínicas em simulação realística</span></div>
+      <div><b class="v">BLS</b><span>certificação internacional, com carteirinha da American Safety &amp; Health Institute</span></div>
     </div>
   </div>
 </section>
@@ -521,10 +539,6 @@
         <div class="kicker">Sobre a pós-graduação</div>
         <h2 class="v">Do bebê <span class="red">à criança</span></h2>
         <p class="lead" style="margin-top:28px">Do recém-nascido à criança crítica: você estuda a <strong>terapia intensiva neonatal</strong> e a <strong>pediátrica</strong> no mesmo percurso, num formato <strong>híbrido</strong>: aulas na plataforma, encontros ao vivo e vivências presenciais em Goiânia ou Brasília.</p>
-        <div class="eixos">
-          <article class="vidro"><b class="v red">EAD</b><span>Na plataforma</span><p>Videoaulas teórico-práticas liberadas todo mês, no celular, tablet ou computador.</p></article>
-          <article class="vidro"><b class="v red">VC</b><span>Vivência clínica</span><p>Prática supervisionada no laboratório de simulação realística da ITH.</p></article>
-        </div>
       </div>
       <figure class="monitor rv" aria-label="Monitor neonatal com o traçado do ECG correndo">
         <span class="grade-mon"></span>
@@ -536,6 +550,11 @@
         <figcaption>Do nascimento à alta da UTI</figcaption>
       </figure>
     </div>
+    <div class="eixos rv">
+      <article class="vidro"><b class="v red">440<small>h</small></b><span>UTI Neonatal e Pediátrica</span><p>PICC, cateterismo umbilical, ventilação mecânica, manuseio e programação de equipamentos, exame físico e farmacologia aplicada.</p></article><span class="mais" aria-hidden="true"></span>
+      <article class="vidro"><b class="v red">360<small>h</small></b><span>Procedimentos Avançados em UTI Neonatal e Pediátrica</span><p>Manejo avançado: prematuridade, reanimação e estabilização, Método Canguru, consultoria em amamentação e lactação.</p></article><span class="mais m2" aria-hidden="true"></span>
+      <article class="vidro ead"><b class="v red">EAD <small>+</small> VC</b><span>Na plataforma</span><p>Videoaulas teórico-práticas liberadas em meses alternados, com acesso no celular, tablet ou computador.</p><span>Vivências clínicas</span><p>Prática supervisionada no mais completo laboratório de simulação realística da ITH.</p></article>
+    </div>
     <div class="rot rv">O que você vai dominar</div>
     <div class="faixas" aria-label="PICC, Ventilação mecânica, Prematuridade, Reanimação neonatal, Urgência neopediátrica, Cuidado humanizado, Icterícia, Cardiopatias, Exame físico do neonato, Farmacologia, Equipamentos de UTI, Aleitamento materno, Banco de leite, Segurança do paciente, Processo de enfermagem, BLS"><div class="faixa"><div><span>PICC</span><span>Ventilação mecânica</span><span>Prematuridade</span><span>Reanimação neonatal</span><span>Urgência neopediátrica</span><span>Cuidado humanizado</span><span>Icterícia</span><span>Cardiopatias</span><span>PICC</span><span>Ventilação mecânica</span><span>Prematuridade</span><span>Reanimação neonatal</span><span>Urgência neopediátrica</span><span>Cuidado humanizado</span><span>Icterícia</span><span>Cardiopatias</span></div></div><div class="faixa r"><div><span>Exame físico do neonato</span><span>Farmacologia</span><span>Equipamentos de UTI</span><span>Aleitamento materno</span><span>Banco de leite</span><span>Segurança do paciente</span><span>Processo de enfermagem</span><span>BLS</span><span>Exame físico do neonato</span><span>Farmacologia</span><span>Equipamentos de UTI</span><span>Aleitamento materno</span><span>Banco de leite</span><span>Segurança do paciente</span><span>Processo de enfermagem</span><span>BLS</span></div></div></div>
     <div class="rot rv">Além da técnica</div>
@@ -543,7 +562,7 @@
       <article class="vidro rv"><h3 class="v">Prática</h3><p>As disciplinas marcadas com <strong>VC</strong> têm <strong>vivência clínica</strong>: você treina PICC, ventilação mecânica, equipamentos e aleitamento no laboratório de <strong>simulação realística</strong>, com incubadora e manequins neonatais.</p></article>
       <article class="vidro rv"><h3 class="v">Liderança</h3><p>Processo de enfermagem, segurança do paciente e indicadores preparam você para <strong>coordenar a UTI</strong>. E a disciplina <strong>Saúde ITH 4.0</strong> substitui o TCC por um plano de negócio.</p></article>
     </div>
-    <p class="frase v rv">Seu próximo plantão na UTI<br><span class="red">começa na ITH.</span></p>
+    <p class="frase v rv">Seu próximo plantão<br>na UTI Neo e Pedi<br><span class="red">começa na ITH.</span></p>
   </div>
 </section>
 
@@ -556,7 +575,7 @@
       <div class="kicker">Diferenciais</div>
       <h2 class="v">O que vem com a sua formação</h2>
     </div>
-    <div class="dgrid"><article class="vidro rv"><b class="v">01</b><h3 class="v">Duas pós · 21 meses</h3><p>Primeiro a pós em UTI Neonatal e Pediátrica; depois a pós em Procedimentos Avançados, com seis módulos presenciais mensais em Goiânia ou Brasília.</p></article><article class="vidro rv"><b class="v">02</b><h3 class="v">Dupla certificação · 800h</h3><p>Especialista em UTI Neonatal e Pediátrica (440h) + especialista em Procedimentos Avançados em UTI Neonatal e Pediátrica (360h), com diploma digital e QR Code, emitidos pela ITH, conceito máximo no MEC.</p></article><article class="vidro rv"><b class="v">03</b><h3 class="v">Certificação por módulo</h3><p>Cada módulo que você conclui gera o seu certificado. Você não espera o fim da pós para comprovar o que já aprendeu: terminou o módulo, está certificado nele.</p></article><article class="vidro rv"><b class="v">04</b><h3 class="v">Material exclusivo</h3><p>Livro digital da ITH, mais de 60 videoaulas, 50 estudos de caso e 40 e-books, além de artigos, protocolos e POPs atualizados.</p></article><article class="vidro rv"><b class="v">05</b><h3 class="v">Bônus: curso BLS</h3><p>Basic Life Support com credencial e carteirinha internacional da American Safety &amp; Health Institute.</p></article></div>
+    <div class="dgrid"><article class="vidro rv"><b class="v">01</b><h3 class="v">Duas pós · 20 meses</h3><p>Primeiro a pós em UTI Neonatal e Pediátrica; depois a pós em Procedimentos Avançados, com seis módulos presenciais mensais em Goiânia ou Brasília.</p></article><article class="vidro rv"><b class="v">02</b><h3 class="v">Dupla certificação · 800h</h3><p>Especialista em UTI Neonatal e Pediátrica + Especialista em Procedimentos Avançados em UTI Neonatal e Pediátrica, com certificados digitais e QR Code de validação, emitidos pela Faculdade ITH, instituição com conceito máximo no MEC.</p></article><article class="vidro rv"><b class="v">03</b><h3 class="v">Certificação por módulo</h3><p>Cada módulo que você conclui gera o seu certificado. Você não espera o fim da pós para comprovar o que já aprendeu: terminou o módulo, está certificado nele.</p></article><article class="vidro rv"><b class="v">04</b><h3 class="v">Material exclusivo</h3><p>Livro digital da ITH, mais de 60 videoaulas, 50 estudos de caso e 40 e-books, além de artigos, protocolos e POPs atualizados.</p></article><article class="vidro rv"><b class="v">05</b><h3 class="v">Bônus: curso BLS</h3><p>Basic Life Support com credencial e carteirinha internacional da American Safety &amp; Health Institute.</p></article></div>
     <div class="casa vidro rv">
       <div><b class="v">+15 mil</b><span>alunos formados</span></div>
       <div><b class="v">5</b><span>nota máxima no MEC</span></div>
@@ -581,7 +600,7 @@
         <ul class="chips5"><li>UTI neonatal</li><li>UTI pediátrica</li><li>Sala de parto</li><li>Alojamento conjunto</li><li>Banco de leite</li><li>Coordenação</li></ul>
         <div class="prog">
           <div><b class="v red">800</b>horas</div>
-          <div><b class="v red">14</b>disciplinas</div>
+          <div><b class="v red">20</b>módulos</div>
           <div><b class="v red">Ao vivo</b>aulas com foco na prática</div>
           <div><b class="v red">Presencial</b>Goiânia e Brasília</div>
         </div>
@@ -674,21 +693,21 @@
       <p class="lead rv">A cada dois meses você vai a <strong>Goiânia</strong> ou a <strong>Brasília</strong> para a aula presencial, depois das aulas ao vivo da disciplina: sexta das 18h às 22h e sábado das 8h às 19h. Traga só o seu <strong>jaleco branco e sapato fechado</strong>; os materiais estão inclusos. Já os módulos de <strong>Procedimentos Avançados são mensais</strong>, ou seja, você terá <strong>aula prática todos os meses</strong>. O calendário é entregue ao se matricular.</p>
     </div>
     <div class="encs" style="margin-top:28px">
-<article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">01</span><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">Janeiro</b><span>Presencial · 2027</span></div><h3 class="v">PICC: cateter central de inserção periférica</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
-<article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">02</span><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">Março</b><span>Presencial · 2027</span></div><h3 class="v">Ventilação mecânica avançada</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
-<article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">03</span><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">Maio</b><span>Presencial · 2027</span></div><h3 class="v">Parto humanizado e puerpério imediato</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
-<article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">04</span><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">Julho</b><span>Presencial · 2027</span></div><h3 class="v">Ventilação mecânica e distúrbios respiratórios</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
-<article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">05</span><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">Setembro</b><span>Presencial · 2027</span></div><h3 class="v">Equipamentos em U/E e UTI</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
-<article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">06</span><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">Novembro</b><span>Presencial · 2027</span></div><h3 class="v">Puerpério, banco de leite e aleitamento</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
+<article class="enc rv"><div class="ph"><img src="assets/encontros/jan.webp" alt="Aluna segurando o manequim neonatal ao lado do berço da UTI" width="800" height="640" loading="lazy" decoding="async"><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">Janeiro</b><span>Presencial · 2027</span></div><h3 class="v">PICC: cateter central de inserção periférica</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
+<article class="enc rv"><div class="ph"><img src="assets/encontros/mar.webp" alt="Professora explicando a ventilação mecânica ao lado do ventilador e do manequim intubado" width="800" height="640" loading="lazy" decoding="async"><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">Março</b><span>Presencial · 2027</span></div><h3 class="v">Ventilação mecânica avançada</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
+<article class="enc rv"><div class="ph"><img src="assets/encontros/mai.webp" alt="Aluna ajustando o berço aquecido com o manequim de recém-nascido" width="800" height="640" loading="lazy" decoding="async"><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">Maio</b><span>Presencial · 2027</span></div><h3 class="v">Parto humanizado e puerpério imediato</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
+<article class="enc rv"><div class="ph"><img src="assets/encontros/jul.webp" alt="Professora ventilando o manequim com bolsa-válvula-máscara diante das alunas" width="800" height="640" loading="lazy" decoding="async"><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">Julho</b><span>Presencial · 2027</span></div><h3 class="v">Ventilação mecânica e distúrbios respiratórios</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
+<article class="enc rv"><div class="ph"><img src="assets/encontros/set.webp" alt="Professora programando a bomba de infusão no laboratório" width="800" height="640" loading="lazy" decoding="async"><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">Setembro</b><span>Presencial · 2027</span></div><h3 class="v">Equipamentos em U/E e UTI</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
+<article class="enc rv"><div class="ph"><img src="assets/alunos/n05.webp" alt="Aluna sentada com o manequim de recém-nascido no colo" width="720" height="960" loading="lazy" decoding="async" style="object-position:50% 60%"><span class="selo-vc" aria-label="Vivência clínica"><span><i>Selo</i>Vivência<br>clínica</span></span></div><div class="corpo"><div class="data"><b class="v">Novembro</b><span>Presencial · 2027</span></div><h3 class="v">Puerpério, banco de leite e aleitamento</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
     </div>
-    <div class="rot rv">Procedimentos Avançados · 6 módulos presenciais</div>
-    <div class="encs" style="margin-top:28px">
-<article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">01</span></div><div class="corpo"><div class="data"><b class="v">Módulo 1</b><span>Procedimentos Avançados</span></div><h3 class="v">Prematuridade: do parto à UTI</h3><div class="quando">Encontro <em>presencial</em></div></div></article>
-<article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">02</span></div><div class="corpo"><div class="data"><b class="v">Módulo 2</b><span>Procedimentos Avançados</span></div><h3 class="v">Reanimação e estabilização neonatal</h3><div class="quando">Encontro <em>presencial</em></div></div></article>
-<article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">03</span></div><div class="corpo"><div class="data"><b class="v">Módulo 3</b><span>Procedimentos Avançados</span></div><h3 class="v">PICC por USG e cateterismo umbilical</h3><div class="quando">Encontro <em>presencial</em></div></div></article>
-<article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">04</span></div><div class="corpo"><div class="data"><b class="v">Módulo 4</b><span>Procedimentos Avançados</span></div><h3 class="v">Método Canguru</h3><div class="quando">Encontro <em>presencial</em></div></div></article>
-<article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">05</span></div><div class="corpo"><div class="data"><b class="v">Módulo 5</b><span>Procedimentos Avançados</span></div><h3 class="v">Hemodinâmica neonatal e pediátrica</h3><div class="quando">Encontro <em>presencial</em></div></div></article>
-<article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">06</span></div><div class="corpo"><div class="data"><b class="v">Módulo 6</b><span>Procedimentos Avançados</span></div><h3 class="v">Amamentação e lactação</h3><div class="quando">Encontro <em>presencial</em></div></div></article>
+    <div class="rot rv">Pós em Procedimentos Avançados em UTI Neonatal e Pediátrica · presencial em Goiânia e Brasília</div>
+    <div class="discs mods">
+<article class="disc rv"><div class="dn v">15</div><div><div class="grp">Procedimentos Avançados · presencial</div><h3 class="v">Prematuridade: do parto à UTI</h3><p>O nascimento do prematuro, os primeiros cuidados na sala de parto e a passagem segura para a UTI neonatal.</p><div class="tags"><span class="pres">Encontro presencial</span></div></div></article>
+<article class="disc rv"><div class="dn v">16</div><div><div class="grp">Procedimentos Avançados · presencial</div><h3 class="v">Reanimação e estabilização neonatal</h3><p>Reanimação do recém-nascido, estabilização e preparo para o transporte, com as manobras treinadas no manequim neonatal.</p><div class="tags"><span class="pres">Encontro presencial</span></div></div></article>
+<article class="disc rv"><div class="dn v">17</div><div><div class="grp">Procedimentos Avançados · presencial</div><h3 class="v">PICC por USG e cateterismo umbilical</h3><p>Inserção do PICC com apoio do ultrassom no neonato e na criança, manutenção do cateter e as técnicas do cateterismo umbilical.</p><div class="tags"><span class="pres">Encontro presencial</span></div></div></article>
+<article class="disc rv"><div class="dn v">18</div><div><div class="grp">Procedimentos Avançados · presencial</div><h3 class="v">Método Canguru</h3><p>As etapas do Método Canguru, o contato pele a pele com o prematuro extremo e o papel da família no cuidado.</p><div class="tags"><span class="pres">Encontro presencial</span></div></div></article>
+<article class="disc rv"><div class="dn v">19</div><div><div class="grp">Procedimentos Avançados · presencial</div><h3 class="v">Hemodinâmica neonatal e pediátrica</h3><p>Avaliação hemodinâmica, choque e o suporte cardiovascular do recém-nascido e da criança na terapia intensiva.</p><div class="tags"><span class="pres">Encontro presencial</span></div></div></article>
+<article class="disc rv"><div class="dn v">20</div><div><div class="grp">Procedimentos Avançados · presencial</div><h3 class="v">Amamentação e lactação</h3><p>Avaliação da mamada, manejo das dificuldades da lactação, aleitamento do prematuro e como estruturar uma consultoria.</p><div class="tags"><span class="pres">Encontro presencial</span></div></div></article>
     </div>
     <div class="bls rv">
       <span class="bonus">Bônus</span>
@@ -764,6 +783,57 @@
   var rl=[].slice.call(document.querySelectorAll('[data-rola]')), tick=false;
   function rola(){ tick=false; var y=Math.min(scrollY,innerHeight*1.4); rl.forEach(function(el){ el.style.translate='0 '+(y*parseFloat(el.dataset.rola)).toFixed(1)+'px' }) }
   if(!red && rl.length){ addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(rola) } },{passive:true}); rola() }
+})();
+</script>
+<!-- monitor: bip a cada pico do ECG (ritmo do recém-nascido) -->
+<style>
+  .monitor .som{ position:absolute; left:18px; top:16px; z-index:3; display:flex; align-items:center; gap:9px; padding:8px 13px 7px; border:1px solid rgba(255,138,94,.45); background:rgba(7,7,7,.6); color:#FF8A5E; font:500 10px/1 var(--txt); letter-spacing:.28em; text-transform:uppercase; cursor:pointer }
+  .monitor .som svg{ position:static; width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round }
+  .monitor .som .on{ display:none }
+  .monitor .som[aria-pressed="true"] .on{ display:inline }
+  .monitor .som[aria-pressed="true"] .off{ display:none }
+  .monitor .som:hover{ color:#fff; border-color:var(--rd) }
+</style>
+<script>
+(function(){
+  var mon = document.querySelector('.monitor'); if(!mon) return;
+  var pulso = mon.querySelector('.pulso'); if(!pulso) return;
+  var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // som: só depois de um toque/clique (regra dos navegadores); o botão liga e desliga
+  var ctx = null, ligado = true, visivel = false;
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'som'; btn.setAttribute('aria-pressed', 'false');
+  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg><span>Ouvir o monitor</span>';
+  mon.appendChild(btn);
+  function audio(){ if(!ctx){ try{ ctx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ return null; } } if(ctx.state === 'suspended') ctx.resume(); return ctx; }
+  function atualizaBtn(){ var on = ligado && ctx && ctx.state === 'running'; btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.querySelector('span').textContent = on ? 'Som ligado' : 'Ouvir o monitor'; }
+  btn.addEventListener('click', function(e){ e.stopPropagation(); if(!ctx || ctx.state !== 'running'){ ligado = true; audio(); } else { ligado = !ligado; } setTimeout(atualizaBtn, 80); });
+  function libera(e){ if(e && e.target && e.target.closest && e.target.closest('.monitor .som')) return; if(ligado && (!ctx || ctx.state !== 'running')){ audio(); setTimeout(atualizaBtn, 80); } }
+  ['pointerdown','pointerup','click','touchend','keydown'].forEach(function(ev){ window.addEventListener(ev, libera, {passive:true, capture:true}); });
+  libera();
+  function bip(){
+    if(!ligado || !visivel || !ctx || ctx.state !== 'running') return;
+    var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+    o.type = 'sine'; o.frequency.value = 1175;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.11, t + .008); g.gain.setValueAtTime(.11, t + .06); g.gain.linearRampToValueAtTime(0, t + .085);
+    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + .1);
+  }
+  new IntersectionObserver(function(es){ visivel = es[0].isIntersecting; if(visivel) libera(); }, {threshold:.35}).observe(mon);
+  if(reduz) return;
+  // posição dos picos (R) no traçado, em fração do caminho; o bip toca quando a ponta do traço passa por eles
+  var picos = [];
+  (function(){ var L = pulso.getTotalLength(), ant = 1e9, desce = false;
+    for(var s = 0; s <= 400; s++){ var p = pulso.getPointAtLength(L * s / 400); if(p.y < 200){ if(p.y > ant && !desce){ picos.push((s - 1) / 400); desce = true; } } else desce = false; ant = p.y; }
+  })();
+  var ultHead = 0;
+  function loop(){
+    requestAnimationFrame(loop);
+    var an = pulso.getAnimations ? pulso.getAnimations()[0] : null; if(!an || an.currentTime == null) return;
+    var dur = 3200, head = ((an.currentTime % dur) / dur + 260 / 2000) % 1;
+    for(var i = 0; i < picos.length; i++){ var pk = picos[i]; var cruzou = ultHead <= head ? (ultHead < pk && head >= pk) : (ultHead < pk || head >= pk); if(cruzou) bip(); }
+    ultHead = head;
+  }
+  requestAnimationFrame(loop);
 })();
 </script>
 </body>
