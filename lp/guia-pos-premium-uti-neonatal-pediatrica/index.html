@@ -486,6 +486,15 @@
   /* capa: foto real da incubadora do laboratório ITH (sem desfoque) */
   .capa .foto.fundo.real img{ filter:saturate(.95); object-position:50% 50% }
   @media (max-width:860px){ .capa .foto.fundo.real img{ object-position:42% 50% } }
+  /* capa: "e" pequeno ligando Neonatal e Pediátrica, "· 2 pós" no subtítulo e "Híbrido" na lista da direita */
+  .palavra2 .liga{ font-size:.34em; color:#fff; -webkit-text-fill-color:#fff; vertical-align:.95em; margin-right:.12em; font-style:italic }
+  .palavra2 .liga{ opacity:0; animation:surge .6s .6s ease forwards }
+  @media (prefers-reduced-motion: reduce){ .palavra2 .liga{ opacity:1; animation:none } }
+  .sub0 .pos2{ font-style:inherit; color:var(--rd-3); white-space:nowrap }
+  .sub0 .pos2 .pt{ font-style:inherit }
+  @media (max-width:860px){ .sub0 .pos2{ display:block; margin-top:8px; font-size:.8em } .sub0 .pos2 .pt{ display:none } }
+  @media (min-width:861px){ .lado li .fmt{ display:none } }
+  @media (max-width:860px){ .lado li b{ font-size:min(30px,7.4vw) } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -504,13 +513,13 @@
     <span class="logo logo-capa" aria-hidden="true" data-rola="-0.10"></span>
     <div class="pre0" data-rola="-0.10">Pós-graduação Premium em UTI</div>
     <h1 class="palavra v" aria-label="UTI Neonatal e Pediátrica" data-rola="-0.10"><span class="ch" style="--i:0">N</span><span class="ch" style="--i:1">e</span><span class="ch" style="--i:2">o</span><span class="ch" style="--i:3">n</span><span class="ch" style="--i:4">a</span><span class="ch" style="--i:5">t</span><span class="ch" style="--i:6">a</span><span class="ch" style="--i:7">l</span></h1>
-    <div class="palavra2 v" aria-hidden="true" data-rola="-0.04"><span class="ch" style="--i:0">P</span><span class="ch" style="--i:1">e</span><span class="ch" style="--i:2">d</span><span class="ch" style="--i:3">i</span><span class="ch" style="--i:4">á</span><span class="ch" style="--i:5">t</span><span class="ch" style="--i:6">r</span><span class="ch" style="--i:7">i</span><span class="ch" style="--i:8">c</span><span class="ch" style="--i:9">a</span></div>
-    <p class="sub0 it" data-rola="-0.04"><span>+</span> Procedimentos Avançados</p>
+    <div class="palavra2 v" aria-hidden="true" data-rola="-0.04"><span class="liga">e </span><span class="ch" style="--i:0">P</span><span class="ch" style="--i:1">e</span><span class="ch" style="--i:2">d</span><span class="ch" style="--i:3">i</span><span class="ch" style="--i:4">á</span><span class="ch" style="--i:5">t</span><span class="ch" style="--i:6">r</span><span class="ch" style="--i:7">i</span><span class="ch" style="--i:8">c</span><span class="ch" style="--i:9">a</span></div>
+    <p class="sub0 it" data-rola="-0.04"><span>+</span> Procedimentos Avançados <em class="pos2"><i class="pt">· </i>2 pós</em></p>
     <div class="lado e">
       <div class="data"><b class="red">2027</b><span class="nw">Turmas em</span><br><span class="nw">Goiânia · GO</span><br><span class="nw">Brasília · DF</span></div>
     </div>
     <div class="lado d">
-      <ul><li><b>800</b> horas</li><li><b>20</b> meses</li><li><b>2</b> títulos</li></ul>
+      <ul><li><b>20</b> meses</li><li><b>Híbrido</b> <span class="fmt">formato</span></li><li><b>800</b> horas</li></ul>
     </div>
   </div>
 </section>
@@ -519,7 +528,7 @@
 <section class="mercado" id="mercado" data-n="02">
   <div class="wrap">
     <div class="duo">
-      <div class="filme rv"><video muted loop autoplay playsinline preload="metadata" poster="assets/apresentacao.webp" src="assets/apresentacao-previa.mp4" data-full="assets/apresentacao.mp4" aria-label="Vídeo de apresentação da Pós Premium em UTI Neonatal e Pediátrica + Procedimentos Avançados"></video><button type="button" class="toca" aria-label="Assistir à apresentação do curso com som" onclick="var v=this.previousElementSibling;this.remove();v.removeAttribute('autoplay');v.loop=false;v.muted=false;v.src=v.dataset.full;v.controls=true;v.play()"><i></i><span>Assistir com som</span></button></div>
+      <div class="filme rv"><video muted loop autoplay playsinline preload="metadata" poster="assets/apresentacao.webp?v=2" src="assets/apresentacao-previa.mp4?v=2" data-full="assets/apresentacao.mp4?v=2" aria-label="Vídeo de apresentação da Pós Premium em UTI Neonatal e Pediátrica + Procedimentos Avançados"></video><button type="button" class="toca" aria-label="Assistir à apresentação do curso com som" onclick="var v=this.previousElementSibling;this.remove();v.removeAttribute('autoplay');v.loop=false;v.muted=false;v.src=v.dataset.full;v.controls=true;v.play()"><i></i><span>Assistir com som</span></button></div>
       <div class="rv">
         <div class="kicker">Por que fazer esta pós</div>
         <h2 class="v">No cuidado intensivo do bebê, <span class="red">não há margem para erro</span></h2>
