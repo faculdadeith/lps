@@ -21,8 +21,7 @@
 <link rel="preload" href="assets/owners/Owners-XNarrow-XBlack.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="assets/owners/Owners-XNarrow-XBlackItalic.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="assets/owners/Owners-Medium.otf" as="font" type="font/otf" crossorigin>
-<link rel="preload" href="assets/capa-corredor.webp" as="image">
-<link rel="preload" href="assets/capa-incubadora.webp" as="image">
+<link rel="preload" href="assets/capa-incubadora-real.webp" as="image">
 <style>
   /* Owners: a mesma família dos motions da ITH. "Owners" (largura normal) no texto; "Owners XNarrow" (condensada pesada) nos títulos */
   @font-face{ font-family:"Owners"; src:url(assets/owners/Owners-Light.otf) format("opentype"); font-weight:300; font-display:swap }
@@ -474,6 +473,19 @@
   @media (max-width:860px){ .sobre .eixos{ grid-template-columns:1fr } .eixos .mais,.sobre .eixos .mais,.sobre .eixos .mais.m2{ position:relative; left:auto; top:auto; translate:none; justify-self:center; align-self:center; margin:-22px 0 } }
   /* encontros: módulos de Procedimentos Avançados em lista, no mesmo formato da grade */
   .encontros .discs.mods{ margin-top:0; border-top:0 }
+  /* vídeo de apresentação na seção 2 (prévia muda em loop; o botão troca pelo vídeo completo com som) */
+  .mercado .duo{ grid-template-columns:minmax(0,1.18fr) minmax(0,1fr) }
+  .filme{ position:relative; aspect-ratio:16/9; background:#050303; overflow:hidden; border:1px solid rgba(255,138,94,.35); box-shadow:0 30px 70px rgba(0,0,0,.5) }
+  .filme video{ display:block; width:100%; height:100%; object-fit:cover }
+  .filme .toca{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; border:0; cursor:pointer; color:#fff; background:linear-gradient(180deg,rgba(5,3,3,.12),rgba(5,3,3,.5)) }
+  .filme .toca i{ position:relative; width:clamp(68px,7vw,96px); aspect-ratio:1; border-radius:50%; display:grid; place-items:center; background:radial-gradient(120% 140% at 50% 0%,#FFC2A6 0%,#FF8A5E 50%,#FF5D30 100%); box-shadow:0 0 0 12px rgba(255,138,94,.22),0 0 60px rgba(255,138,94,.6); transition:scale .2s; animation:pulsa 2s ease-in-out infinite }
+  .filme .toca i::before{ content:""; margin-left:8%; border-left:clamp(20px,2.1vw,30px) solid #fff; border-top:clamp(12px,1.25vw,18px) solid transparent; border-bottom:clamp(12px,1.25vw,18px) solid transparent }
+  .filme .toca span{ font:500 clamp(11px,1vw,13px)/1 var(--txt); letter-spacing:.3em; text-transform:uppercase; background:rgba(5,3,3,.72); padding:12px 20px 11px; border:1px solid rgba(255,138,94,.55) }
+  .filme .toca:hover i{ scale:1.07 }
+  @media (max-width:860px){ .mercado .duo{ grid-template-columns:1fr } .filme{ margin:0 calc(var(--pad) * -1) 8px; border-left:0; border-right:0 } }
+  /* capa: foto real da incubadora do laboratório ITH (sem desfoque) */
+  .capa .foto.fundo.real img{ filter:saturate(.95); object-position:50% 50% }
+  @media (max-width:860px){ .capa .foto.fundo.real img{ object-position:42% 50% } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -481,8 +493,7 @@
 
 <!-- 1 · CAPA -->
 <section class="capa" id="capa" data-n="01">
-  <div class="foto fundo" data-rola="0.22"><img src="assets/capa-corredor.webp" alt="" fetchpriority="high"></div>
-  <div class="foto frente" data-rola="0.22"><img src="assets/capa-incubadora.webp" alt="Incubadora neonatal no corredor da UTI" fetchpriority="high"></div>
+  <div class="foto fundo real" data-rola="0.22"><img src="assets/capa-incubadora-real.webp" alt="Incubadora com o manequim de recém-nascido sob a luz azul no laboratório da ITH" fetchpriority="high"></div>
   <span class="veu" aria-hidden="true"></span>
   <header class="nav">
     <a href="#capa" class="logo" aria-label="ITH"></a>
@@ -508,11 +519,7 @@
 <section class="mercado" id="mercado" data-n="02">
   <div class="wrap">
     <div class="duo">
-      <div class="quadro rv">
-        <div class="foto"><img src="assets/mercado.webp" alt="Enfermeira segurando um recém-nascido no colo" loading="lazy" style="object-position:50% 50%"></div>
-        <div class="cartao vidro"><b class="v">2</b>títulos de especialista</div>
-        <div class="selo-gira"><svg viewBox="0 0 132 132" aria-hidden="true"><defs><path id="cm" d="M66 66 m-52 0 a52 52 0 1 1 104 0 a52 52 0 1 1 -104 0"/></defs><text><textPath href="#cm" textLength="324" lengthAdjust="spacing">&#160;Pós · Premium · Neonatal ·</textPath></text></svg><span class="logo"></span></div>
-      </div>
+      <div class="filme rv"><video muted loop autoplay playsinline preload="metadata" poster="assets/apresentacao.webp" src="assets/apresentacao-previa.mp4" data-full="assets/apresentacao.mp4" aria-label="Vídeo de apresentação da Pós Premium em UTI Neonatal e Pediátrica + Procedimentos Avançados"></video><button type="button" class="toca" aria-label="Assistir à apresentação do curso com som" onclick="var v=this.previousElementSibling;this.remove();v.removeAttribute('autoplay');v.loop=false;v.muted=false;v.src=v.dataset.full;v.controls=true;v.play()"><i></i><span>Assistir com som</span></button></div>
       <div class="rv">
         <div class="kicker">Por que fazer esta pós</div>
         <h2 class="v">No cuidado intensivo do bebê, <span class="red">não há margem para erro</span></h2>
@@ -677,7 +684,7 @@
       </div>
       <p class="lead rv">Registros das nossas aulas: alunos treinando em <strong>manequins neonatais</strong>, na <strong>incubadora</strong> e em <strong>simuladores</strong> do laboratório da ITH, com o professor ao lado.</p>
     </div>
-    <div class="mural"><figure class="rv"><img src="assets/alunos/n01.webp?v=2" alt="Professora mostrando o monitor do berço neonatal às alunas, com o manequim de recém-nascido" width="720" height="960" loading="lazy" decoding="async"><figcaption><i>Aula prática</i>Berço neonatal</figcaption></figure><figure class="rv"><img src="assets/alunos/n02.webp?v=3" alt="Alunas ventilando o simulador com bolsa-válvula-máscara" width="720" height="960" loading="lazy" decoding="async"><figcaption><i>Vivência clínica</i>Ventilação com ambu</figcaption></figure><figure class="rv"><img src="assets/alunos/n03.webp?v=2" alt="Professora ajustando a bomba de infusão ao lado da incubadora" width="720" height="960" loading="lazy" decoding="async"><figcaption><i>Vivência clínica</i>Equipamentos da UTI</figcaption></figure><figure class="rv"><img src="assets/alunos/n04.webp?v=2" alt="Professora demonstrando a máscara laríngea no manequim de via aérea para as alunas" width="720" height="960" loading="lazy" decoding="async"><figcaption><i>Vivência clínica</i>Máscara laríngea</figcaption></figure><figure class="rv"><img src="assets/alunos/n05.webp?v=2" alt="Professora explicando o ventilador mecânico para a turma" width="720" height="960" loading="lazy" decoding="async"><figcaption><i>Aula prática</i>Ventilação mecânica</figcaption></figure><figure class="rv"><img src="assets/alunos/n06.webp?v=2" alt="Turma de jaleco branco reunida no laboratório da ITH" width="720" height="960" loading="lazy" decoding="async"><figcaption><i>Turma ITH</i>Turma das vivências clínicas</figcaption></figure></div>
+    <div class="mural"><figure class="rv"><img src="assets/alunos/n01.webp?v=2" alt="Professora mostrando o monitor do berço neonatal às alunas, com o manequim de recém-nascido" width="720" height="960" loading="lazy" decoding="async"><figcaption><i>Aula prática</i>Berço neonatal</figcaption></figure><figure class="rv"><img src="assets/alunos/n02.webp?v=3" alt="Alunas ventilando o simulador com bolsa-válvula-máscara" width="720" height="960" loading="lazy" decoding="async"><figcaption><i>Vivência clínica</i>Ventilação com ambu</figcaption></figure><figure class="rv"><img src="assets/alunos/n03.webp?v=2" alt="Professora ajustando o reanimador neonatal Babypuff ao lado do berço" width="720" height="960" loading="lazy" decoding="async"><figcaption><i>Vivência clínica</i>Reanimador neonatal Babypuff</figcaption></figure><figure class="rv"><img src="assets/alunos/n04.webp?v=2" alt="Professora demonstrando a máscara laríngea no manequim de via aérea para as alunas" width="720" height="960" loading="lazy" decoding="async"><figcaption><i>Vivência clínica</i>Máscara laríngea</figcaption></figure><figure class="rv"><img src="assets/alunos/n05.webp?v=2" alt="Professora explicando o ventilador mecânico para a turma" width="720" height="960" loading="lazy" decoding="async"><figcaption><i>Aula prática</i>Ventilação mecânica</figcaption></figure><figure class="rv"><img src="assets/alunos/n06.webp?v=2" alt="Turma de jaleco branco reunida no laboratório da ITH" width="720" height="960" loading="lazy" decoding="async"><figcaption><i>Turma ITH</i>Turma das vivências clínicas</figcaption></figure></div>
   </div>
 </section>
 
