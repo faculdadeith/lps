@@ -21,8 +21,8 @@
 <link rel="preload" href="assets/owners/Owners-XNarrow-XBlack.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="assets/owners/Owners-XNarrow-XBlackItalic.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="assets/owners/Owners-Medium.otf" as="font" type="font/otf" crossorigin>
-<link rel="preload" href="assets/capa-humanizado.webp" as="image" media="(min-width:861px)">
-<link rel="preload" href="assets/capa-humanizado-m.webp" as="image" media="(max-width:860px)">
+<link rel="preload" href="assets/capa-fundo.webp" as="image" media="(min-width:861px)">
+<link rel="preload" href="assets/capa-fundo-m.webp" as="image" media="(max-width:860px)">
 <style>
   /* Owners: a mesma família dos motions da ITH. "Owners" (largura normal) no texto; "Owners XNarrow" (condensada pesada) nos títulos */
   @font-face{ font-family:"Owners"; src:url(assets/owners/Owners-Light.otf) format("opentype"); font-weight:300; font-display:swap }
@@ -490,11 +490,6 @@
   @media (min-width:861px){
     .capa5{ --fs:clamp(64px,min(15.4vw,calc((100svh - 150px) / 3.5)),232px) }
   }
-  /* capa: foto de parto humanizado em toda a largura, com véu para o título ficar legível */
-  .capa .foto.fundo.humanizado{ inset:0; -webkit-mask-image:none; mask-image:none }
-  .capa .foto.fundo.humanizado img{ object-position:30% 45%; filter:saturate(.9) }
-  .capa .foto.fundo.humanizado::after{ background:linear-gradient(180deg,rgba(7,7,7,.82) 0%,rgba(7,7,7,.45) 32%,rgba(7,7,7,.4) 62%,rgba(7,7,7,.85) 100%),radial-gradient(60% 50% at 50% 48%,rgba(20,8,40,.35),rgba(20,8,40,0)) }
-  @media (max-width:860px){ .capa .foto.fundo.humanizado{ inset:0 } .capa .foto.fundo.humanizado img{ object-position:50% 40% } .capa .foto.fundo.humanizado::after{ background:linear-gradient(180deg,rgba(7,7,7,.78) 0%,rgba(7,7,7,.45) 40%,rgba(7,7,7,.9) 100%) } }
   /* vídeo de apresentação na seção 2 (prévia muda em loop; o botão troca pelo vídeo completo com som) */
   .mercado .duo{ grid-template-columns:minmax(0,1.18fr) minmax(0,1fr) }
   .filme{ position:relative; aspect-ratio:16/9; background:#050307; overflow:hidden; border:1px solid rgba(162,103,255,.35); box-shadow:0 30px 70px rgba(0,0,0,.5) }
@@ -515,7 +510,8 @@
   .garantia li span{ display:block; margin-top:8px; font-size:13.5px; line-height:1.45 }
   .garantia p{ margin-top:16px; padding-top:14px; border-top:1px solid var(--line); font-size:15px; line-height:1.5 }
   @media (max-width:860px){ .garantia ul{ grid-template-columns:1fr; gap:14px } .garantia li{ display:flex; align-items:center; gap:16px } .garantia li span{ margin-top:0 } }
-  .fecho .cred{ margin-top:28px; font-size:10px; letter-spacing:.06em; color:rgba(255,255,255,.35) }
+  /* capa: "Obstétrica" passa na frente da foto recortada, para ficar legível */
+  .capa5 .palavra2{ position:relative; z-index:3 }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -523,7 +519,8 @@
 
 <!-- 1 · CAPA -->
 <section class="capa" id="capa" data-n="01">
-  <div class="foto fundo humanizado" data-rola="0.22"><picture><source media="(max-width:860px)" srcset="assets/capa-humanizado-m.webp"><img src="assets/capa-humanizado.webp" alt="Doula orientando a gestante em posição de quatro apoios, com a bola de parto e o filho beijando a barriga" fetchpriority="high"></picture></div>
+  <div class="foto fundo" data-rola="0.22"><picture><source media="(max-width:860px)" srcset="assets/capa-fundo-m.webp"><img src="assets/capa-fundo.webp" alt="Enfermeira obstetra de mãos dadas com uma gestante sorrindo no leito da maternidade" fetchpriority="high"></picture></div>
+  <div class="foto frente" data-rola="0.22" aria-hidden="true"><picture><source media="(max-width:860px)" srcset="assets/capa-frente-m.webp"><img src="assets/capa-frente.webp" alt=""></picture></div>
   <span class="veu" aria-hidden="true"></span>
   <header class="nav">
     <a href="#capa" class="logo" aria-label="ITH"></a>
@@ -535,7 +532,7 @@
     <div class="pre0" data-rola="-0.10">Pós-graduação Premium em</div>
     <h1 class="palavra v" aria-label="Enfermagem Obstétrica" data-rola="-0.10"><span class="ch" style="--i:0">E</span><span class="ch" style="--i:1">n</span><span class="ch" style="--i:2">f</span><span class="ch" style="--i:3">e</span><span class="ch" style="--i:4">r</span><span class="ch" style="--i:5">m</span><span class="ch" style="--i:6">a</span><span class="ch" style="--i:7">g</span><span class="ch" style="--i:8">e</span><span class="ch" style="--i:9">m</span></h1>
     <div class="palavra2 v" aria-hidden="true" data-rola="-0.04"><span class="ch" style="--i:0">O</span><span class="ch" style="--i:1">b</span><span class="ch" style="--i:2">s</span><span class="ch" style="--i:3">t</span><span class="ch" style="--i:4">é</span><span class="ch" style="--i:5">t</span><span class="ch" style="--i:6">r</span><span class="ch" style="--i:7">i</span><span class="ch" style="--i:8">c</span><span class="ch" style="--i:9">a</span></div>
-    <p class="sub0 it" data-rola="-0.04"><span>+</span> Práticas Avançadas</p>
+    <p class="sub0 it" data-rola="-0.04"><span>+</span> Parto Humanizado</p>
     <div class="lado e">
       <div class="data"><b class="red">2027</b><span class="nw">Turmas em</span><br><span class="nw">Goiânia · GO</span><br><span class="nw">Brasília · DF</span></div>
     </div>
@@ -789,7 +786,6 @@
       <span><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>/ithposgraduacao</span>
       <span><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.75 15.02V8.98L15.5 12z"/></svg>/ithposgraduacao</span>
     </div>
-    <p class="cred">Foto da capa: Jefferson Rudy/Senado Federal, CC BY 2.0, via Wikimedia Commons</p>
   </div>
 </section>
 
