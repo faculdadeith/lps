@@ -21,8 +21,8 @@
 <link rel="preload" href="assets/owners/Owners-XNarrow-XBlack.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="assets/owners/Owners-XNarrow-XBlackItalic.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="assets/owners/Owners-Medium.otf" as="font" type="font/otf" crossorigin>
-<link rel="preload" href="assets/capa-fundo.webp" as="image" media="(min-width:861px)">
-<link rel="preload" href="assets/capa-fundo-m.webp" as="image" media="(max-width:860px)">
+<link rel="preload" href="assets/capa-humanizado.webp" as="image" media="(min-width:861px)">
+<link rel="preload" href="assets/capa-humanizado-m.webp" as="image" media="(max-width:860px)">
 <style>
   /* Owners: a mesma família dos motions da ITH. "Owners" (largura normal) no texto; "Owners XNarrow" (condensada pesada) nos títulos */
   @font-face{ font-family:"Owners"; src:url(assets/owners/Owners-Light.otf) format("opentype"); font-weight:300; font-display:swap }
@@ -478,7 +478,7 @@
   @media (max-width:860px){ .mercado .duo{ grid-template-columns:1fr } .filme{ margin:0 calc(var(--pad) * -1) 8px; border-left:0; border-right:0 } }
 
   /* parceiros com os nomes escritos (no lugar da faixa de logos) */
-  .parc .nomes{ list-style:none; margin:26px 0 0; padding:0; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); background:#000; border-top:1px solid var(--line); border-left:1px solid var(--line) }
+  .parc .nomes{ list-style:none; margin:26px 0 0; padding:0; display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); background:#000; border-top:1px solid var(--line); border-left:1px solid var(--line) }
   .parc .nomes li{ display:flex; align-items:center; justify-content:center; text-align:center; min-height:86px; padding:14px 10px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); font-family:var(--tit); font-weight:400; text-transform:uppercase; font-size:clamp(17px,1.45vw,22px); line-height:1.05; letter-spacing:.02em; color:#E6E6EC }
   @media (max-width:1100px){ .parc .nomes{ grid-template-columns:repeat(4,minmax(0,1fr)) } }
   @media (max-width:860px){ .parc .nomes{ grid-template-columns:repeat(2,minmax(0,1fr)) } .parc .nomes li{ min-height:64px; font-size:18px } }
@@ -491,6 +491,21 @@
   @media (min-width:861px){
     .capa5{ --fs:clamp(64px,min(15.4vw,calc((100svh - 150px) / 3.5)),232px) }
   }
+  /* capa: foto de parto humanizado em toda a largura, com véu para o título ficar legível */
+  .capa .foto.fundo.humanizado{ inset:0; -webkit-mask-image:none; mask-image:none }
+  .capa .foto.fundo.humanizado img{ object-position:30% 45%; filter:saturate(.9) }
+  .capa .foto.fundo.humanizado::after{ background:linear-gradient(180deg,rgba(7,7,7,.82) 0%,rgba(7,7,7,.45) 32%,rgba(7,7,7,.4) 62%,rgba(7,7,7,.85) 100%),radial-gradient(60% 50% at 50% 48%,rgba(20,8,40,.35),rgba(20,8,40,0)) }
+  @media (max-width:860px){ .capa .foto.fundo.humanizado{ inset:0 } .capa .foto.fundo.humanizado img{ object-position:50% 40% } .capa .foto.fundo.humanizado::after{ background:linear-gradient(180deg,rgba(7,7,7,.78) 0%,rgba(7,7,7,.45) 40%,rgba(7,7,7,.9) 100%) } }
+  /* garantia do estágio */
+  .garantia{ margin-top:30px; padding:22px 24px 20px; border:1px solid rgba(162,103,255,.45); background:linear-gradient(160deg,rgba(122,47,224,.16),rgba(122,47,224,.04)) }
+  .garantia .g-tit{ font-family:var(--txt); font-size:10.5px; font-weight:500; letter-spacing:.42em; text-transform:uppercase; color:var(--rd-2) }
+  .garantia ul{ list-style:none; margin:16px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px }
+  .garantia li b{ display:block; font-family:var(--tit); font-weight:400; font-size:clamp(44px,4vw,62px); line-height:.9 }
+  .garantia li b{ background:var(--verm); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent; font-style:italic; padding:0 .14em 0 .08em; margin:0 -.14em 0 -.08em }
+  .garantia li span{ display:block; margin-top:8px; font-size:13.5px; line-height:1.45 }
+  .garantia p{ margin-top:16px; padding-top:14px; border-top:1px solid var(--line); font-size:15px; line-height:1.5 }
+  @media (max-width:860px){ .garantia ul{ grid-template-columns:1fr; gap:14px } .garantia li{ display:flex; align-items:center; gap:16px } .garantia li span{ margin-top:0 } }
+  .fecho .cred{ margin-top:28px; font-size:10px; letter-spacing:.06em; color:rgba(255,255,255,.35) }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -498,8 +513,7 @@
 
 <!-- 1 · CAPA -->
 <section class="capa" id="capa" data-n="01">
-  <div class="foto fundo" data-rola="0.22"><picture><source media="(max-width:860px)" srcset="assets/capa-fundo-m.webp"><img src="assets/capa-fundo.webp" alt="Enfermeira obstetra de mãos dadas com uma gestante sorrindo no leito da maternidade" fetchpriority="high"></picture></div>
-  <div class="foto frente" data-rola="0.22" aria-hidden="true"><picture><source media="(max-width:860px)" srcset="assets/capa-frente-m.webp"><img src="assets/capa-frente.webp" alt=""></picture></div>
+  <div class="foto fundo humanizado" data-rola="0.22"><picture><source media="(max-width:860px)" srcset="assets/capa-humanizado-m.webp"><img src="assets/capa-humanizado.webp" alt="Doula orientando a gestante em posição de quatro apoios, com a bola de parto e o filho beijando a barriga" fetchpriority="high"></picture></div>
   <span class="veu" aria-hidden="true"></span>
   <header class="nav">
     <a href="#capa" class="logo" aria-label="ITH"></a>
@@ -531,6 +545,15 @@
         <h2 class="v">Do pré-natal ao pós-parto, <span class="red">com segurança</span></h2>
         <p class="lead">Você ama a obstetrícia, mas teme não ter <strong>prática sólida</strong>. Quer preceptoria próxima e um estágio confiável para conduzir partos e urgências com segurança, e o reconhecimento que vem com isso.</p>
         <p class="lead">A pós da ITH traz o estágio nas <strong>melhores maternidades</strong> e unidades de saúde, com <strong>parto humanizado, atendimento ao RN e pré-natal</strong>, conforme a resolução do COFEN. Você sai pronta para atuar em hospitais, maternidades e casas de parto.</p>
+        <div class="garantia">
+          <div class="g-tit">Estágio garantido</div>
+          <ul>
+            <li><b class="v">20</b><span>partos humanizados assistidos</span></li>
+            <li><b class="v">15</b><span>atendimentos ao RN, nos hospitais e maternidades conveniadas</span></li>
+            <li><b class="v">15</b><span>pré-natais, nas unidades básicas de saúde</span></li>
+          </ul>
+          <p>Com <strong>preceptora acompanhando 100% dos estágios</strong>.</p>
+        </div>
       </div>
     </div>
     <div class="nums rv">
@@ -576,7 +599,7 @@
       </figure>
     </div>
     <div class="rot rv">O que você vai dominar</div>
-    <div class="faixas" aria-label="Parto humanizado, Pré-natal, Alto risco, Cardiotocografia, Emergências obstétricas, Suturas perineais, Vitalidade fetal, Triagem obstétrica, Puerpério, Aleitamento materno, Banco de leite, Recém-nascido, Saúde da família, Políticas de saúde, Plano de parto, Consultório"><div class="faixa"><div><span>Parto humanizado</span><span>Pré-natal</span><span>Alto risco</span><span>Cardiotocografia</span><span>Emergências obstétricas</span><span>Suturas perineais</span><span>Vitalidade fetal</span><span>Triagem obstétrica</span><span>Parto humanizado</span><span>Pré-natal</span><span>Alto risco</span><span>Cardiotocografia</span><span>Emergências obstétricas</span><span>Suturas perineais</span><span>Vitalidade fetal</span><span>Triagem obstétrica</span></div></div><div class="faixa r"><div><span>Puerpério</span><span>Aleitamento materno</span><span>Banco de leite</span><span>Recém-nascido</span><span>Saúde da família</span><span>Políticas de saúde</span><span>Plano de parto</span><span>Consultório</span><span>Puerpério</span><span>Aleitamento materno</span><span>Banco de leite</span><span>Recém-nascido</span><span>Saúde da família</span><span>Políticas de saúde</span><span>Plano de parto</span><span>Consultório</span></div></div></div>
+    <div class="faixas" aria-label="Parto humanizado, Pré-natal, Alto risco, Cardiotocografia, Emergências obstétricas, Suturas perineais, Vitalidade fetal, Triagem obstétrica, Puerpério, Aleitamento materno, Banco de leite, Recém-nascido, Ultrassonografia à beira leito, Políticas de saúde, Plano de parto, Consultoria em amamentação"><div class="faixa"><div><span>Parto humanizado</span><span>Pré-natal</span><span>Alto risco</span><span>Cardiotocografia</span><span>Emergências obstétricas</span><span>Suturas perineais</span><span>Vitalidade fetal</span><span>Triagem obstétrica</span><span>Parto humanizado</span><span>Pré-natal</span><span>Alto risco</span><span>Cardiotocografia</span><span>Emergências obstétricas</span><span>Suturas perineais</span><span>Vitalidade fetal</span><span>Triagem obstétrica</span></div></div><div class="faixa r"><div><span>Puerpério</span><span>Aleitamento materno</span><span>Banco de leite</span><span>Recém-nascido</span><span>Ultrassonografia à beira leito</span><span>Políticas de saúde</span><span>Plano de parto</span><span>Consultoria em amamentação</span><span>Puerpério</span><span>Aleitamento materno</span><span>Banco de leite</span><span>Recém-nascido</span><span>Ultrassonografia à beira leito</span><span>Políticas de saúde</span><span>Plano de parto</span><span>Consultoria em amamentação</span></div></div></div>
     <div class="rot rv">Além da técnica</div>
     <div class="cartoes">
       <article class="vidro rv"><h3 class="v">Prática</h3><p>Em todos os módulos você treina protocolos no <strong>laboratório de simulação realística</strong> da ITH, e o <strong>estágio incluso</strong> leva essa prática para dentro das maternidades, com preceptoria.</p></article>
@@ -603,7 +626,7 @@
     </div>
     <div class="parc rv">
       <div class="rot">Nossos parceiros</div>
-      <ul class="nomes" aria-label="Parceiros da ITH"><li><img src="assets/parceiros/coren-go.webp" alt="Coren-GO" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/coren-df.webp" alt="Coren-DF" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/coren-mt.webp" alt="Coren-MT" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/ses-go.webp" alt="Secretaria de Estado da Saúde de Goiás" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/sms-goiania.webp" alt="Prefeitura de Goiânia · Secretaria Municipal de Saúde" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/sms-aparecida.webp" alt="Prefeitura de Aparecida de Goiânia · Secretaria Municipal de Saúde" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/hospcom.webp" alt="Hospcom" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/crd-ensino.webp" alt="CRD Ensino" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/dona-iris.webp" alt="Hospital e Maternidade Dona Íris" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/laboratorio-saude.webp" alt="Laboratório Saúde" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/unimed-goiania.webp" alt="Unimed Goiânia" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/sao-marcelo.webp" alt="Clínica São Marcelo" loading="lazy" decoding="async"></li><li class="txt">Maternidade Nascer Cidadão</li><li><img src="assets/parceiros/sus.webp" alt="SUS" loading="lazy" decoding="async"></li></ul>
+      <ul class="nomes" aria-label="Parceiros da ITH"><li><img src="assets/parceiros/coren-go.webp" alt="Coren-GO" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/coren-df.webp" alt="Coren-DF" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/coren-mt.webp" alt="Coren-MT" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/ses-go.webp" alt="Secretaria de Estado da Saúde de Goiás" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/sms-goiania.webp" alt="Prefeitura de Goiânia · Secretaria Municipal de Saúde" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/sms-aparecida.webp" alt="Prefeitura de Aparecida de Goiânia · Secretaria Municipal de Saúde" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/hospcom.webp" alt="Hospcom" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/crd-ensino.webp" alt="CRD Ensino" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/dona-iris.webp" alt="Hospital e Maternidade Dona Íris" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/laboratorio-saude.webp" alt="Laboratório Saúde" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/unimed-goiania.webp" alt="Unimed Goiânia" loading="lazy" decoding="async"></li><li><img src="assets/parceiros/sao-marcelo.webp" alt="Clínica São Marcelo" loading="lazy" decoding="async"></li><li class="txt">Maternidade Nascer Cidadão</li><li class="txt">Maternidade de Luziânia</li><li class="txt">Maternidade de Águas Claras</li><li><img src="assets/parceiros/sus.webp" alt="SUS" loading="lazy" decoding="async"></li></ul>
     </div>
   </div>
 </section>
@@ -617,7 +640,7 @@
         <div class="kicker">Público</div>
         <h2 class="v">Para quem é o curso?</h2>
         <p class="lead" style="margin-top:28px"><strong>Enfermeiros</strong> que querem se especializar em obstetrícia, vindos de outra área ou de uma maternidade que exige a pós, para atuar em:</p>
-        <ul class="chips5"><li>Maternidade</li><li>Centro de parto</li><li>Casa de parto</li><li>Pré-natal</li><li>Alojamento conjunto</li><li>Saúde da família</li></ul>
+        <ul class="chips5"><li>Maternidades</li><li>Casa de parto</li><li>Pré-natal</li><li>Consultório de enfermagem</li><li>Banco de leite</li><li>Alojamento conjunto</li><li>Saúde da família</li></ul>
         <div class="prog">
           <div><b class="v red">600</b>horas</div>
           <div><b class="v red">18</b>meses</div>
@@ -652,7 +675,7 @@
 <article class="disc rv"><div class="dn v">06</div><div><div class="grp">Junho · EAD</div><h3 class="v">Fisiologia da reprodução e pré-natal de risco habitual</h3><p>Ciclo menstrual e fertilização, e o acompanhamento da gestante de risco habitual no pré-natal.</p></div></article>
 <article class="disc rv"><div class="dn v">07</div><div><div class="grp">Julho · ao vivo + presencial</div><h3 class="v">Avaliação da vitalidade fetal e cardiotocografia</h3><p>Métodos de avaliação do bem-estar fetal e a leitura e interpretação da cardiotocografia.</p><div class="tags"><span class="pres">Encontro presencial</span></div></div></article>
 <article class="disc rv"><div class="dn v">08</div><div><div class="grp">Agosto · EAD</div><h3 class="v">Cuidado especializado no pré-natal de alto risco</h3><p>Como identificar a gestação de alto risco, suas patologias e o monitoramento da saúde materna e fetal.</p></div></article>
-<article class="disc rv"><div class="dn v">09</div><div><div class="grp">Setembro · ao vivo + presencial</div><h3 class="v">Traumas e suturas perineais</h3><p>Tipos de trauma perineal, avaliação das lacerações, técnica de sutura e cuidados no pós-parto.</p><div class="tags"><span class="pres">Encontro presencial</span><span class="pres vc">Presença obrigatória</span></div></div></article>
+<article class="disc rv"><div class="dn v">09</div><div><div class="grp">Setembro · presencial</div><h3 class="v">Traumas e suturas perineais</h3><p>Tipos de trauma perineal, avaliação das lacerações, técnica de sutura e cuidados no pós-parto.</p><div class="tags"><span class="pres">Encontro presencial</span><span class="pres vc">Presença obrigatória</span></div></div></article>
 <article class="disc rv"><div class="dn v">10</div><div><div class="grp">Outubro · EAD</div><h3 class="v">Assistência ao RN, afecções respiratórias, UTI e segurança</h3><p>Assistência neonatal, afecções respiratórias do recém-nascido e protocolos de segurança e qualidade.</p></div></article>
 <article class="disc rv"><div class="dn v">11</div><div><div class="grp">Novembro · ao vivo + presencial</div><h3 class="v">Puerpério, banco de leite e aleitamento materno</h3><p>Puerpério normal e patológico, banco de leite humano, aleitamento materno, dietoterapia e colostroterapia.</p><div class="tags"><span class="pres">Encontro presencial</span></div></div></article>
 <article class="disc rv"><div class="dn v">—</div><div><div class="grp">Dezembro</div><h3 class="v">Recesso</h3><p>Pausa de fim de ano. Em janeiro de 2028 o ciclo recomeça com urgências e emergências obstétricas.</p></div></article>
@@ -707,7 +730,7 @@
 <article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">02</span></div><div class="corpo"><div class="data"><b class="v">Março</b><span>Presencial · 2027</span></div><h3 class="v">Parto humanizado: trabalho de parto</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
 <article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">03</span></div><div class="corpo"><div class="data"><b class="v">Maio</b><span>Presencial · 2027</span></div><h3 class="v">Parto, nascimento e puerpério imediato</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
 <article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">04</span></div><div class="corpo"><div class="data"><b class="v">Julho</b><span>Presencial · 2027</span></div><h3 class="v">Vitalidade fetal e cardiotocografia</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
-<article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">05</span><span class="selo-vc" aria-label="Presença obrigatória"><span><i>Atenção</i>Presença<br>obrigatória</span></span></div><div class="corpo"><div class="data"><b class="v">Setembro</b><span>Presencial · 2027</span></div><h3 class="v">Traumas e suturas perineais</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
+<article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">05</span><span class="selo-vc" aria-label="Presença obrigatória"><span><i>Atenção</i>Presença<br>obrigatória</span></span></div><div class="corpo"><div class="data"><b class="v">Setembro</b><span>Presencial · 2027</span></div><h3 class="v">Traumas e suturas perineais</h3><div class="quando">Somente <em>presencial</em></div></div></article>
 <article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">06</span></div><div class="corpo"><div class="data"><b class="v">Novembro</b><span>Presencial · 2027</span></div><h3 class="v">Puerpério e aleitamento materno</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
     </div>
     <div class="bls rv">
@@ -736,6 +759,7 @@
       <span><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>/ithposgraduacao</span>
       <span><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.75 15.02V8.98L15.5 12z"/></svg>/ithposgraduacao</span>
     </div>
+    <p class="cred">Foto da capa: Jefferson Rudy/Senado Federal, CC BY 2.0, via Wikimedia Commons</p>
   </div>
 </section>
 
@@ -784,6 +808,45 @@
   var rl=[].slice.call(document.querySelectorAll('[data-rola]')), tick=false;
   function rola(){ tick=false; var y=Math.min(scrollY,innerHeight*1.4); rl.forEach(function(el){ el.style.translate='0 '+(y*parseFloat(el.dataset.rola)).toFixed(1)+'px' }) }
   if(!red && rl.length){ addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(rola) } },{passive:true}); rola() }
+})();
+</script>
+<!-- cardiotocografia: bip do batimento cardíaco fetal (140 bpm), com o coração do mostrador piscando junto -->
+<style>
+  .monitor .som{ position:absolute; left:14px; top:12px; z-index:3; display:flex; align-items:center; gap:9px; padding:8px 13px 7px; border:1px solid rgba(122,47,224,.5); background:rgba(20,10,38,.88); color:#CBA6FF; font:500 10px/1 var(--txt); letter-spacing:.28em; text-transform:uppercase; cursor:pointer }
+  .monitor .som svg{ position:static; width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round }
+  .monitor .som .on{ display:none }
+  .monitor .som[aria-pressed="true"] .on{ display:inline }
+  .monitor .som[aria-pressed="true"] .off{ display:none }
+  .monitor .som:hover{ color:#fff; border-color:#A267FF }
+  .monitor.ctg.sinc .leitura:not(.toco-l) b::before{ animation:none; opacity:.35; transition:opacity .08s }
+  .monitor.ctg.sinc.bate .leitura:not(.toco-l) b::before{ opacity:1 }
+</style>
+<script>
+(function(){
+  var mon = document.querySelector('.monitor.ctg'); if(!mon) return;
+  var ctx = null, ligado = true, visivel = false, PER = 60000 / 140;
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'som'; btn.setAttribute('aria-pressed', 'false');
+  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg><span>Ouvir o BCF</span>';
+  mon.appendChild(btn);
+  function audio(){ if(!ctx){ try{ ctx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ return null; } } if(ctx.state === 'suspended') ctx.resume(); return ctx; }
+  function atualizaBtn(){ var on = ligado && ctx && ctx.state === 'running'; btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.querySelector('span').textContent = on ? 'Som ligado' : 'Ouvir o BCF'; }
+  btn.addEventListener('click', function(e){ e.stopPropagation(); if(!ctx || ctx.state !== 'running'){ ligado = true; audio(); } else { ligado = !ligado; } setTimeout(atualizaBtn, 80); });
+  function libera(e){ if(e && e.target && e.target.closest && e.target.closest('.monitor .som')) return; if(ligado && (!ctx || ctx.state !== 'running')){ audio(); setTimeout(atualizaBtn, 80); } }
+  // o som liga sozinho no primeiro toque ou clique em qualquer lugar da página (regra dos navegadores)
+  ['pointerdown','pointerup','click','touchend','keydown'].forEach(function(ev){ window.addEventListener(ev, libera, {passive:true, capture:true}); });
+  libera();
+  function bip(){
+    if(!ligado || !visivel || !ctx || ctx.state !== 'running') return;
+    var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+    o.type = 'sine'; o.frequency.value = 1046;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.1, t + .008); g.gain.setValueAtTime(.1, t + .055); g.gain.linearRampToValueAtTime(0, t + .08);
+    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + .1);
+  }
+  new IntersectionObserver(function(es){ visivel = es[0].isIntersecting; if(visivel) libera(); }, {threshold:.35}).observe(mon);
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  mon.classList.add('sinc');
+  setInterval(function(){ if(!visivel) return; mon.classList.add('bate'); bip(); setTimeout(function(){ mon.classList.remove('bate'); }, 120); }, PER);
 })();
 </script>
 </body>
