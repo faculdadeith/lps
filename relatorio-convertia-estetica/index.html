@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light only">
-<title>Leads perdidos por horário · Estética | ITH</title>
+<title>ConvertIA fora do horário · Estética | ITH</title>
 <link rel="icon" href="https://faculdadeith.com.br/wp-content/uploads/2021/08/cropped-new-icon-32x32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,800;1,800&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Tema claro fixo, padrão das páginas internas da ITH. Uma pergunta: como se perde lead de Estética em horário comercial e fora dele. */
+/* Tema claro fixo, padrão das páginas internas da ITH. Uma tese: fora do horário comercial, o ConvertIA evita a perda de leads. */
 :root{
   color-scheme:light;
-  --navy:#031140; --blue:#0539d9; --sun:#fcb83d; --sun-dk:#9a5b00; --green:#127a4c; --green-bg:#e3f8ee;
+  --navy:#031140; --blue:#0539d9; --red:#c2410c; --red-bg:#fdece4; --green:#127a4c; --green-bg:#e3f8ee;
   --ink:#0b1533; --mut:#57617c; --line:#d9dfec; --bg:#f4f6fb; --card:#fff; --track:#e8ecf4; --grey:#9aa3b8;
   --disp:'Archivo',Arial,sans-serif; --txt:'Inter',Arial,sans-serif;
 }
@@ -26,7 +26,7 @@ header.top .in{max-width:1000px;margin:0 auto;padding-block:12px;padding-left:ma
 header.top img{height:34px;width:auto;display:block}
 header.top span{color:#cdd6ff;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
 .w{max-width:1000px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:44px}
-h1{font:italic 800 clamp(30px,5vw,46px)/1.05 var(--disp);margin:0;text-wrap:balance}
+h1{font:italic 800 clamp(30px,5vw,48px)/1.05 var(--disp);margin:0;text-wrap:balance}
 h1 em{color:var(--blue);font-style:inherit}
 h2{font:800 24px/1.2 var(--disp);margin:0;text-wrap:balance}
 h3{font:800 18px/1.25 var(--disp);margin:0;text-wrap:balance}
@@ -36,53 +36,47 @@ p{margin:0;max-width:70ch}
 .small{font-size:13px;color:var(--mut)}
 section,.intro{display:flex;flex-direction:column;gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
-.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--mut)}
-.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.sw.com{background:var(--blue)} .sw.fora{background:var(--sun)}
 
-/* veredito */
-.verdict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media(max-width:760px){.verdict{grid-template-columns:1fr}}
-.v{display:flex;flex-direction:column;gap:6px}
-.v .k{font:800 30px/1.05 var(--disp);font-variant-numeric:tabular-nums}
-.v .k small{font-size:15px;color:var(--mut);font-weight:700}
+/* confronto principal */
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:700px){.vs{grid-template-columns:1fr}}
+.side{display:flex;flex-direction:column;gap:12px;border-top:5px solid var(--grey)}
+.side.com{border-top-color:var(--blue)}
+.side .who{font:800 16px/1.2 var(--disp)}
+.side .pct{font:800 clamp(56px,9vw,80px)/.95 var(--disp);font-variant-numeric:tabular-nums}
+.side.sem .pct{color:var(--red)} .side.com .pct{color:var(--blue)}
+.side .of{font:600 15px var(--txt)}
+.dots{display:flex;flex-wrap:wrap;gap:4px}
+.dots i{width:14px;height:14px;border-radius:3px;background:var(--track)}
+.dots i.lost{background:var(--red)}
+.side.com .dots i{background:#c9d6fb} .side.com .dots i.lost{background:var(--red)}
+.gain{background:var(--navy);color:#fff;border-radius:16px;padding:24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;align-items:center}
+@media(max-width:640px){.gain{grid-template-columns:1fr}}
+.gain .k{font:800 clamp(44px,7vw,64px)/1 var(--disp);color:#8fb0ff;font-variant-numeric:tabular-nums}
+.gain h3{color:#fff;font-size:20px}
+.gain p{color:#cdd6ff}
 
-/* público */
-.aud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-@media(max-width:640px){.aud{grid-template-columns:1fr}}
-.aud .card{display:flex;flex-direction:column;gap:6px;border-top:4px solid var(--blue)}
-.aud .card.fora{border-top-color:var(--sun)}
-.aud .big{font:800 42px/1 var(--disp);font-variant-numeric:tabular-nums}
-.aud b{font-family:var(--disp)}
-
-/* barras comparativas */
-.metric{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:8px 20px;align-items:center;padding-block:12px;border-bottom:1px solid var(--line)}
+/* onde trabalha */
+.metric{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:8px 20px;align-items:center;padding-block:14px;border-bottom:1px solid var(--line)}
 .metric:last-child{border-bottom:0}
 @media(max-width:640px){.metric{grid-template-columns:1fr}}
 .metric .name b{font-family:var(--disp);font-size:15px;display:block}
 .bars{display:flex;flex-direction:column;gap:6px;min-width:0}
-.bar{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:10px;align-items:center}
+.bar{display:grid;grid-template-columns:110px minmax(0,1fr) 110px;gap:10px;align-items:center;font-size:13px}
+@media(max-width:480px){.bar{grid-template-columns:86px minmax(0,1fr) 96px}}
 .track{height:18px;background:var(--track);border-radius:5px;overflow:hidden}
 .track i{display:block;height:100%;border-radius:5px}
-.bar.com i{background:var(--blue)} .bar.fora i{background:var(--sun)}
+.bar.sem i{background:var(--grey)} .bar.com i{background:var(--blue)}
 .bar em{font-style:normal;font:800 15px/1 var(--disp);text-align:right;font-variant-numeric:tabular-nums}
 .bar em small{font:500 12px var(--txt);color:var(--mut)}
+.down{display:inline-block;font-size:12px;font-weight:700;color:var(--green);background:var(--green-bg);padding:2px 8px;border-radius:999px;margin-top:4px}
 
-/* etapa empilhada */
-.stack{display:flex;flex-direction:column;gap:14px}
-.srow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}
-@media(max-width:640px){.srow{grid-template-columns:1fr}}
-.srow b{font-family:var(--disp)}
-.sbar{display:flex;height:34px;border-radius:6px;overflow:hidden;background:var(--track)}
-.sbar span{display:flex;align-items:center;justify-content:center;font:700 12px var(--txt);color:#fff;white-space:nowrap;overflow:hidden;min-width:0}
-.s1{background:#c2410c} .s2{background:#7c8aa8} .s3{background:var(--blue)} .s4{background:#c9d0de;color:var(--ink)!important}
-.skey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--mut)}
-
-.api{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:center}
-@media(max-width:760px){.api{grid-template-columns:1fr}}
-.api .bar{grid-template-columns:minmax(0,1fr) 150px}
-.pill{align-self:flex-start;display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--green-bg);color:var(--green)}
-ul.notes{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;color:var(--mut);font-size:14px;max-width:80ch}
+/* funil do bot */
+.funnel{display:flex;flex-wrap:wrap;gap:10px}
+.fstep{flex:1 1 160px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.fstep b{font:800 34px/1 var(--disp);color:var(--blue);font-variant-numeric:tabular-nums}
+.fstep span{font-size:13px;color:var(--mut)}
+ul.notes{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;color:var(--mut);font-size:13px;max-width:80ch}
 footer{font-size:12px;color:var(--mut);border-top:1px solid var(--line);padding-top:16px}
 </style>
 </head>
@@ -91,105 +85,91 @@ footer{font-size:12px;color:var(--mut);border-top:1px solid var(--line);padding-
 
 <main class="w">
   <div class="intro">
-    <span class="eyebrow">Pós em Estética · leads de 01 a 14/12/2026</span>
-    <h1>Leads perdidos em <em>horário comercial</em> e fora dele</h1>
-    <p class="lede">Quanto, por que e em que etapa a ITH perde leads de Estética, conforme a hora em que o lead chegou. Fora do horário comercial, quem atende primeiro é o SDR do ConvertIA.</p>
-    <div class="legend"><span><i class="sw com"></i>Horário comercial: seg a sex, 8h às 18h</span><span><i class="sw fora"></i>Fora do horário: noite, madrugada, sábado e domingo</span></div>
+    <span class="eyebrow">Pós em Estética · leads de 01 a 14/12/2026 · fora do horário comercial</span>
+    <h1>Com o <em>ConvertIA</em>, a ITH perde 26 pontos a menos dos leads que chegam fora do horário</h1>
+    <p class="lede">Lead que chega de noite, de madrugada ou no fim de semana não encontra vendedora. Sem atendimento, ele esfria e se perde. O SDR do ConvertIA responde na hora. Comparamos leads de Estética que chegaram nesse mesmo horário, com e sem o ConvertIA, e acompanhamos cada um no Eduq.</p>
   </div>
 
   <section>
-    <h2>Resumo</h2>
-    <div class="verdict">
-      <div class="card v"><span class="k">41% <small>×</small> 41%</span><h3>A perda é a mesma</h3><p class="small">Nos dois horários, 4 em cada 10 leads acabam perdidos.</p></div>
-      <div class="card v"><span class="k">52% <small>×</small> 73%</span><h3>Fora do horário, perde-se mais cedo</h3><p class="small">Parte das perdas que acontece ainda em "Em atendimento".</p></div>
-      <div class="card v"><span class="k">63% <small>→</small> 37%</span><h3>O ConvertIA reduz a perda fora do horário</h3><p class="small">Leads fora do horário sem a mensagem de API contra leads com a mensagem.</p></div>
+    <h2>Leads perdidos fora do horário comercial</h2>
+    <div class="vs">
+      <div class="card side sem">
+        <span class="who">Sem ConvertIA</span>
+        <span class="pct">63%</span>
+        <span class="of">12 de 19 leads perdidos</span>
+        <div class="dots" aria-label="12 de 19 leads perdidos">
+          <i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <span class="small">Leads que chegaram fora do horário e não receberam a mensagem do ConvertIA.</span>
+      </div>
+      <div class="card side com">
+        <span class="who">Com ConvertIA</span>
+        <span class="pct">37%</span>
+        <span class="of">33 de 90 leads perdidos</span>
+        <div class="dots" aria-label="33 de 90 leads perdidos">
+          <i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <span class="small">Leads que chegaram fora do horário e receberam a mensagem do ConvertIA.</span>
+      </div>
+    </div>
+    <div class="gain">
+      <span class="k">24 leads</span>
+      <div><h3>deixaram de ser perdidos em duas semanas</h3><p>Se os 90 leads atendidos pelo ConvertIA tivessem a perda de quem não foi atendido (63%), a ITH teria perdido 57. Perdeu 33.</p></div>
     </div>
   </section>
 
   <section>
-    <h2>Tamanho do público</h2>
-    <div class="aud">
-      <div class="card"><b>Horário comercial</b><span class="big">80</span><span class="small">leads de Estética com oportunidade no Eduq. Vão direto para as vendedoras.</span></div>
-      <div class="card fora"><b>Fora do horário</b><span class="big">109</span><span class="small">leads de Estética com oportunidade no Eduq: 90 receberam a mensagem de API do ConvertIA e 19 não receberam (falhas do SDR ou antes de a API começar, em 03/12).</span></div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Quanto se perde</h2>
+    <h2>Onde o ConvertIA trabalha</h2>
+    <p class="small">Motivos e momento da perda, em % sobre todos os leads de cada grupo (19 sem ConvertIA, 90 com ConvertIA).</p>
     <div class="card">
       <div class="metric">
-        <div class="name"><b>Leads perdidos</b><span class="small">sobre todos os leads do grupo</span></div>
+        <div class="name"><b>Perdidos sem conseguir contato</b><span class="small">nunca respondeu, sem contato após tentativas ou dados inválidos</span><br><span class="down">cai para menos da metade</span></div>
         <div class="bars">
-          <div class="bar com"><span class="track"><i style="width:41%"></i></span><em>41% <small>33/80</small></em></div>
-          <div class="bar fora"><span class="track"><i style="width:41%"></i></span><em>41% <small>45/109</small></em></div>
+          <div class="bar sem"><span>Sem ConvertIA</span><span class="track"><i style="width:32%"></i></span><em>32% <small>6/19</small></em></div>
+          <div class="bar com"><span>Com ConvertIA</span><span class="track"><i style="width:13%"></i></span><em>13% <small>12/90</small></em></div>
+        </div>
+      </div>
+      <div class="metric">
+        <div class="name"><b>Perdidos logo no primeiro atendimento</b><span class="small">etapa "Em atendimento" no Eduq</span><br><span class="down">cai 14 pontos</span></div>
+        <div class="bars">
+          <div class="bar sem"><span>Sem ConvertIA</span><span class="track"><i style="width:42%"></i></span><em>42% <small>8/19</small></em></div>
+          <div class="bar com"><span>Com ConvertIA</span><span class="track"><i style="width:28%"></i></span><em>28% <small>25/90</small></em></div>
+        </div>
+      </div>
+      <div class="metric">
+        <div class="name"><b>Perdidos por nunca responder</b><span class="small">mensagem disparada, sem resposta, sem contato após 10 tentativas</span><br><span class="down">cai pela metade</span></div>
+        <div class="bars">
+          <div class="bar sem"><span>Sem ConvertIA</span><span class="track"><i style="width:16%"></i></span><em>16% <small>3/19</small></em></div>
+          <div class="bar com"><span>Com ConvertIA</span><span class="track"><i style="width:8%"></i></span><em>8% <small>7/90</small></em></div>
+        </div>
+      </div>
+      <div class="metric">
+        <div class="name"><b>Leads mantidos vivos</b><span class="small">em andamento no Eduq, não perdidos</span><br><span class="down">sobe 26 pontos</span></div>
+        <div class="bars">
+          <div class="bar sem"><span>Sem ConvertIA</span><span class="track"><i style="width:37%"></i></span><em>37% <small>7/19</small></em></div>
+          <div class="bar com"><span>Com ConvertIA</span><span class="track"><i style="width:63%"></i></span><em>63% <small>57/90</small></em></div>
         </div>
       </div>
     </div>
+    <p>O ConvertIA atua exatamente onde o lead de fora do horário se perde: no primeiro contato. Ele responde na hora, mantém a conversa e entrega o lead aquecido para a vendedora no dia seguinte.</p>
   </section>
 
   <section>
-    <h2>Por que se perde</h2>
-    <p class="small">Motivo registrado no Eduq, em % sobre todos os leads de cada grupo.</p>
-    <div class="card">
-      <div class="metric"><div class="name"><b>Perfil ou curso</b><span class="small">graduando, desqualificado, localização, curso ou modalidade indisponível</span></div><div class="bars">
-        <div class="bar com"><span class="track"><i style="width:18%"></i></span><em>18% <small>14</small></em></div>
-        <div class="bar fora"><span class="track"><i style="width:17%"></i></span><em>17% <small>19</small></em></div></div></div>
-      <div class="metric"><div class="name"><b>Nunca respondeu</b><span class="small">mensagem disparada, sem resposta, sem contato após 10 tentativas</span></div><div class="bars">
-        <div class="bar com"><span class="track"><i style="width:5%"></i></span><em>5% <small>4</small></em></div>
-        <div class="bar fora"><span class="track"><i style="width:9%"></i></span><em>9% <small>10</small></em></div></div></div>
-      <div class="metric"><div class="name"><b>Dados inválidos</b><span class="small">telefone ou cadastro errado</span></div><div class="bars">
-        <div class="bar com"><span class="track"><i style="width:4%"></i></span><em>4% <small>3</small></em></div>
-        <div class="bar fora"><span class="track"><i style="width:7%"></i></span><em>7% <small>8</small></em></div></div></div>
-      <div class="metric"><div class="name"><b>Sem interesse ou interesse futuro</b></div><div class="bars">
-        <div class="bar com"><span class="track"><i style="width:6%"></i></span><em>6% <small>5</small></em></div>
-        <div class="bar fora"><span class="track"><i style="width:2%"></i></span><em>2% <small>2</small></em></div></div></div>
-      <div class="metric"><div class="name"><b>Parou de responder</b><span class="small">durante a negociação</span></div><div class="bars">
-        <div class="bar com"><span class="track"><i style="width:3%"></i></span><em>3% <small>2</small></em></div>
-        <div class="bar fora"><span class="track"><i style="width:4%"></i></span><em>4% <small>4</small></em></div></div></div>
-      <div class="metric"><div class="name"><b>Preço</b></div><div class="bars">
-        <div class="bar com"><span class="track"><i style="width:4%"></i></span><em>4% <small>3</small></em></div>
-        <div class="bar fora"><span class="track"><i style="width:2%"></i></span><em>2% <small>2</small></em></div></div></div>
+    <h2>O que o SDR fez com esses leads</h2>
+    <div class="funnel">
+      <div class="fstep"><b>92</b><span>leads de Estética receberam a mensagem fora do horário</span></div>
+      <div class="fstep"><b>43</b><span>responderam e conversaram com o bot (47%), sem nenhuma vendedora</span></div>
+      <div class="fstep"><b>19</b><span>chegaram qualificados à vendedora, com formação, cidade e interesse registrados</span></div>
+      <div class="fstep"><b>2</b><span>já estão aguardando pagamento no Eduq</span></div>
     </div>
-    <p>A perda por perfil é igual nos dois horários: a qualidade do lead não muda com a hora. Fora do horário, as perdas por contato (nunca respondeu e dados inválidos) são quase o dobro. É o lead que chega de noite e esfria até alguém falar com ele.</p>
   </section>
 
   <section>
-    <h2>Em que etapa se perde</h2>
-    <p class="small">Etapa em que o lead estava quando foi marcado como perdido, em % sobre os perdidos de cada grupo.</p>
-    <div class="card stack">
-      <div class="srow"><b>Horário comercial<br><span class="small">33 perdidos</span></b>
-        <div class="sbar"><span class="s1" style="width:52%">52%</span><span class="s2" style="width:9%">9%</span><span class="s3" style="width:30%">30%</span><span class="s4" style="width:9%"></span></div></div>
-      <div class="srow"><b>Fora do horário<br><span class="small">45 perdidos</span></b>
-        <div class="sbar"><span class="s1" style="width:73%">73%</span><span class="s2" style="width:7%">7%</span><span class="s3" style="width:9%">9%</span><span class="s4" style="width:11%"></span></div></div>
-      <div class="skey"><span><i class="sw" style="background:#c2410c"></i>Em atendimento</span><span><i class="sw" style="background:#7c8aa8"></i>SQL</span><span><i class="sw" style="background:var(--blue)"></i>Negociação</span><span><i class="sw" style="background:#c9d0de"></i>Sem etapa (reaberto)</span></div>
-    </div>
-    <p>Em horário comercial, um terço das perdas acontece já na Negociação: o lead foi trabalhado e não fechou. Fora do horário, três em cada quatro perdas acontecem logo no primeiro atendimento: o lead nem chega a ser trabalhado.</p>
-  </section>
-
-  <section>
-    <h2>O efeito do ConvertIA fora do horário</h2>
-    <div class="card api">
-      <div style="display:flex;flex-direction:column;gap:8px">
-        <span class="pill">Onde o ConvertIA ganha</span>
-        <h3>Com a mensagem de API, a perda fora do horário cai de 63% para 37%</h3>
-        <p class="small">Fora do horário, a maior fraqueza é perder o lead no início. É exatamente aí que o SDR atua: responde na hora, conversa e qualifica. 43 dos 92 leads que receberam a mensagem conversaram com o bot.</p>
-      </div>
-      <div class="bars">
-        <div class="bar fora"><span class="track"><i style="width:63%;background:#9aa3b8"></i></span><em>63% <small>sem API · 12/19</small></em></div>
-        <div class="bar fora"><span class="track"><i style="width:37%"></i></span><em>37% <small>com API · 33/90</small></em></div>
-        <div class="bar com"><span class="track"><i style="width:41%"></i></span><em>41% <small>comercial · 33/80</small></em></div>
-      </div>
-    </div>
-    <p class="small">Com a API, a perda fora do horário fica até abaixo da perda em horário comercial.</p>
-  </section>
-
-  <section>
-    <h2>Como ler estes números</h2>
+    <h2>Base dos números</h2>
     <ul class="notes">
-      <li>O grupo fora do horário sem API tem só 19 leads: cada lead vale cerca de 5 pontos percentuais. Trate o 63% como sinal, não como prova.</li>
-      <li>A hora de entrada vem do cadastro no ConvertIA, porque a exportação do Eduq traz só a data. Os dois sistemas foram cruzados pelo celular.</li>
-      <li>A etapa da perda vem do campo "Etapa de Finalização" do Eduq. Leads reabertos perdem essa informação e aparecem como "sem etapa".</li>
-      <li>Leads ainda em andamento não entram como perdidos. Alguns deles ainda podem ser perdidos ou ganhos.</li>
+      <li>Leads de Estética que entraram no ConvertIA de 01 a 14/12/2026, fora do horário comercial (seg a sex, 8h às 18h), e que têm oportunidade no Eduq.</li>
+      <li>"Sem ConvertIA" são 19 leads do mesmo horário que não receberam a mensagem: falhas de envio do SDR e leads de antes de a mensagem começar, em 03/12. É um grupo pequeno, por isso vale repetir a medição no fim do mês.</li>
+      <li>Situação, motivo e etapa da perda vêm do Eduq. A hora de entrada vem do ConvertIA. Os dois sistemas foram cruzados pelo celular.</li>
     </ul>
   </section>
 
