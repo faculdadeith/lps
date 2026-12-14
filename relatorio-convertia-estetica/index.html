@@ -76,6 +76,16 @@ section,.intro{display:flex;flex-direction:column;gap:16px}
 .fstep{flex:1 1 160px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:4px}
 .fstep b{font:800 34px/1 var(--disp);color:var(--blue);font-variant-numeric:tabular-nums}
 .fstep span{font-size:13px;color:var(--mut)}
+/* projeção */
+.proj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.proj{grid-template-columns:1fr}}
+.pcard{display:flex;flex-direction:column;gap:6px}
+.pcard .k{font:800 40px/1 var(--disp);font-variant-numeric:tabular-nums}
+.pcard.hl{background:var(--navy);border-color:var(--navy);color:#fff}
+.pcard.hl .k{color:#8fb0ff} .pcard.hl .small{color:#cdd6ff}
+.calc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:14px}
+.calc b{font:800 18px var(--disp);font-variant-numeric:tabular-nums}
+.calc .op{color:var(--mut);font-weight:700}
 ul.notes{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;color:var(--mut);font-size:13px;max-width:80ch}
 footer{font-size:12px;color:var(--mut);border-top:1px solid var(--line);padding-top:16px}
 </style>
@@ -165,10 +175,26 @@ footer{font-size:12px;color:var(--mut);border-top:1px solid var(--line);padding-
   </section>
 
   <section>
+    <h2>Projeção: quanto o ConvertIA evita de perda por mês</h2>
+    <p class="small">Todos os cursos, só oportunidades novas no Eduq (sem reaberturas).</p>
+    <div class="card calc">
+      <span><b>~1.530</b> leads novos por mês no Eduq</span><span class="op">×</span>
+      <span><b>60%</b> chegam fora do horário comercial</span><span class="op">=</span>
+      <span><b>~920</b> leads por mês fora do horário</span>
+    </div>
+    <div class="proj">
+      <div class="card pcard hl"><span class="small">Cenário base · 26 pontos a menos de perda</span><span class="k">~240</span><h3 style="color:#fff">leads preservados por mês</h3><span class="small">Perda de 63% sem ConvertIA contra 37% com ConvertIA, aplicada aos ~920 leads.</span></div>
+      <div class="card pcard"><span class="small">Cenário conservador · 19 pontos a menos</span><span class="k">~175</span><h3>leads preservados por mês</h3><span class="small">Conta só a queda das perdas sem contato (32% para 13%).</span></div>
+      <div class="card pcard"><span class="small">Potencial em matrícula · cenário base</span><span class="k">~7</span><h3>matrículas a mais por mês</h3><span class="small">Os ~240 leads preservados com a conversão atual das oportunidades novas no Eduq (3%).</span></div>
+    </div>
+  </section>
+
+  <section>
     <h2>Base dos números</h2>
     <ul class="notes">
       <li>Leads de Estética que entraram no ConvertIA de 01 a 14/12/2026, fora do horário comercial (seg a sex, 8h às 18h), e que têm oportunidade no Eduq.</li>
       <li>"Sem ConvertIA" são 19 leads do mesmo horário que não receberam a mensagem: falhas de envio do SDR e leads de antes de a mensagem começar, em 03/12. É um grupo pequeno, por isso vale repetir a medição no fim do mês.</li>
+      <li>Projeção: 663 oportunidades novas no Eduq de 01 a 13/12, levadas para 30 dias. Os 60% fora do horário vêm da hora de cadastro dos 416 leads de dezembro no ConvertIA, porque o Eduq não registra a hora. A redução de perda foi medida em Estética e aplicada a todos os cursos. Leads preservados é a estimativa principal; matrícula é potencial.</li>
       <li>Situação, motivo e etapa da perda vêm do Eduq. A hora de entrada vem do ConvertIA. Os dois sistemas foram cruzados pelo celular.</li>
     </ul>
   </section>
