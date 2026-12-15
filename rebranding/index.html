@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://mkt.faculdadeith.com.br/rebranding/">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://mkt.faculdadeith.com.br/rebranding/">
-<meta property="og:title" content="Manual de marca ITH"><meta property="og:description" content="Comece pelo filme. Depois, o manual da marca abre inteiro.">
+<meta property="og:title" content="Manual de marca ITH"><meta property="og:description" content="O filme, a construção da logo, cores, fonte e aplicações da marca ITH.">
 <meta property="og:image" content="https://mkt.faculdadeith.com.br/rebranding/img/capa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="icon" type="image/svg+xml" href="img/icone.svg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -63,10 +63,10 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 #ctl{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;font-size:15px}#ctl button{min-height:44px;padding:0 4px;font-weight:600}#ctl button[aria-pressed=true]{color:var(--gr)}#falta{margin-left:auto;font-variant-numeric:tabular-nums}
 #bar #cap2{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;font-weight:500}#cap2 li{opacity:.42;transition:.6s}#cap2 li.on{opacity:1;color:var(--gr)}
 #cort{position:fixed;inset:0;z-index:60;width:100%;height:100%;pointer-events:none;visibility:hidden}
-body.lock{overflow:hidden}
+body.lock{overflow:hidden}#gate[hidden]{display:none}
 @media(max-width:640px){#bar #cap2{display:none}#vai{width:128px}#abre .mid{align-content:center}}
 </style>
-<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
+<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gt">
  <canvas class="ln" data-k="abre" style="z-index:1" aria-hidden="true"></canvas>
  <div id="abre">
   <div data-logo="h" data-c="dark" style="width:clamp(150px,15vw,220px)"></div>
@@ -85,7 +85,7 @@ body.lock{overflow:hidden}
 </div>
 <svg id="cort" preserveAspectRatio="none" aria-hidden="true"></svg>
 
-<main id="man" hidden>
+<main id="man">
 <style>
 #nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);display:flex;align-items:center;gap:28px;padding:0 var(--g);height:64px;border-bottom:1px solid #E3E9F8}
 #nav>div:first-child{width:108px;flex:none}#nav nav{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none;font-size:15px;font-weight:500;flex:1}#nav a{flex:none;color:var(--mu);text-decoration:none;padding:20px 0;position:relative}
@@ -98,11 +98,14 @@ body.lock{overflow:hidden}
 #ini .lead{font-size:clamp(18px,1.8vw,24px);color:#fff}#ini .bt{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
 @media(max-width:640px){#nav>button,#nav>div:first-child{display:none}}
 </style>
-<header id="nav"><div data-logo="h" data-c="light"></div><nav aria-label="Seções do manual"></nav><button data-rever>Rever o filme</button><i id="fio"></i></header>
+<header id="nav"><div data-logo="h" data-c="light"></div><nav aria-label="Seções do manual"></nav><button data-rever>Ver o filme</button><i id="fio"></i></header>
 
 <section class="sec" id="ini"><canvas class="ln" data-k="cam" aria-hidden="true"></canvas>
  <div class="in" style="width:100%"><h2>Nada<br>raso.</h2><p class="lead">A ITH é uma pós-graduação para médicos e enfermeiros. Começou em 2014, como Instituto Health, para responder à falta de preparo teórico e prático na saúde.</p>
- <div class="bt"><a class="pill" href="#construcao">Ver como a logo foi construída</a><button class="pill o" data-rever>Rever o filme</button></div></div></section>
+ <div class="bt"><a class="pill" href="#construcao">Ver como a logo foi construída</a><button class="pill o" data-rever>Assistir ao filme</button></div></div></section>
+
+<style>#fv{margin-top:clamp(28px,4vw,48px);border-radius:18px;overflow:hidden;background:#03060F;aspect-ratio:16/9;width:100%;max-width:calc((100svh - 150px)*16/9);box-shadow:0 30px 80px rgba(5,10,28,.35)}#fv video{width:100%;height:100%;object-fit:contain}</style>
+<section class="sec az" id="filme"><div class="in"><h2>O filme da marca</h2><p class="lead">Dois minutos, com som. De onde a ITH veio e o porquê de cada parte da nova marca.</p><div id="fv"><video id="fvv" controls playsinline preload="none" poster="img/filme-capa.jpg" aria-label="Filme da marca ITH"></video></div></div></section>
 
 <style>
 #tl{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:clamp(40px,6vw,80px);position:relative}
@@ -231,7 +234,7 @@ body.lock{overflow:hidden}
 @media(max-width:600px){#arq table{font-size:15px}}
 </style>
 <section class="sec fog" id="arquivos"><div class="in" id="arq"><h2>Qual arquivo usar</h2><p class="lead">As pastas são as do kit de marca, o arquivo .zip enviado com este manual.</p><table><thead><tr><th scope="col">Para</th><th scope="col">Formato</th><th scope="col">Onde</th></tr></thead><tbody id="atb"></tbody></table></div></section>
-<section class="sec az" id="fim"><canvas class="ln" data-k="abre" aria-hidden="true"></canvas><div><div data-logo="s" data-c="dark"></div><h2>Teoria e prática,<br>lado a lado.</h2><button class="pill" data-rever style="margin-top:36px">Rever o filme</button></div></section>
+<section class="sec az" id="fim"><canvas class="ln" data-k="abre" aria-hidden="true"></canvas><div><div data-logo="s" data-c="dark"></div><h2>Teoria e prática,<br>lado a lado.</h2><button class="pill" data-rever style="margin-top:36px">Ver o filme de novo</button></div></section>
 </main>
 <div id="to" role="status"></div>
 
@@ -257,7 +260,7 @@ function logo(t,c){const k=Array.isArray(c)?c:COR[c],x='xmlns="http://www.w3.org
  return `<svg ${x} viewBox="0 0 ${G.LC} 120">${sim(k[0],k[1],'transform="scale(24)"')}${nome(k[2],k[3],`translate(156 ${60-G.HT/2})`)}</svg>`}
 $$('[data-logo]').forEach(e=>e.innerHTML=logo(e.dataset.logo,e.dataset.c));
 // ── conteúdo
-const SEC=[['historia','História'],['conceito','Conceito'],['construcao','Construção'],['logo','Logo'],['cor','Cores'],['fonte','Fonte'],['camadas','Camadas'],['movimento','Movimento'],['medica','Pós-médica'],['aplicacoes','Aplicações'],['arquivos','Arquivos']];
+const SEC=[['filme','Filme'],['historia','História'],['conceito','Conceito'],['construcao','Construção'],['logo','Logo'],['cor','Cores'],['fonte','Fonte'],['camadas','Camadas'],['movimento','Movimento'],['medica','Pós-médica'],['aplicacoes','Aplicações'],['arquivos','Arquivos']];
 $('#nav nav').innerHTML=SEC.map(([i,n])=>`<a href="#${i}">${n}</a>`).join('');
 $('#cap').innerHTML=$('#cap2').innerHTML=SEC.map(s=>`<li>${s[1]}</li>`).join('');
 const velha=(k,c)=>{const o=G.OLD[k],b=o.b,m=3;return `<svg viewBox="${b[0]-m} ${b[1]-m} ${b[2]-b[0]+2*m} ${b[3]-b[1]+2*m}" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="${o.d}" fill="${c}"/></svg>`};
@@ -348,34 +351,13 @@ function anima(){$$('.sec h2,.sec .lead,.sec h3,#ted,#prt,#mos>div,#nao>div,#ctr
 let tT;const aviso=s=>{const t=$('#to');t.textContent=s;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2200)};
 $('#fx').onclick=async e=>{const b=e.target.closest('button');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.hex);aviso(b.dataset.hex+' copiado')}catch{aviso('Código: '+b.dataset.hex)}};
 Promise.resolve({save:async({filename:n,data:b})=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4e3)}}).then(d=>{if(!d)return;$$('.dl').forEach(e=>e.hidden=false);$('#ver').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const[n,,t]=VER[+b.dataset.v],s=t=='i'?icone(C.bl):logo(t,'light'),f='ITH '+n.toLowerCase().normalize('NFD').replace(/[^a-z ]/g,'');try{if(b.dataset.f=='svg')await d.save({filename:f+'.svg',data:new Blob([s],{type:'image/svg+xml'})});else{const[, ,w,h]=s.match(/viewBox="([^"]+)"/)[1].split(' ').map(Number),c=document.createElement('canvas');c.width=2400;c.height=Math.round(2400*h/w);const im=new Image;im.src='data:image/svg+xml,'+encodeURIComponent(s.replace('<svg ',`<svg width="${c.width}" height="${c.height}" `));await im.decode();c.getContext('2d').drawImage(im,0,0,c.width,c.height);await d.save({filename:f+'.png',data:await new Promise(r=>c.toBlob(r,'image/png'))})}aviso('Arquivo pronto')}catch{aviso('O arquivo não foi salvo')}})}).catch(()=>{});
-// ── filme: obrigatório no primeiro acesso
+// ── filme: seção da página
 const LEG=[[0.12,2.41,"Tem coisa que a gente atravessa pelo raso."],[2.96,5.4,"Cuidar de alguém não é uma delas."],[7.03,9.9,"Do outro lado de tudo o que se aprende na saúde,"],[9.97,11.7,"existe uma pessoa esperando."],[11.97,14.6,"Foi pensando nela que a ITH nasceu,"],[14.85,18.0,"em 2014, ainda como Instituto Health."],[19.13,21.4,"O nome mudou. A logo mudou."],[21.55,24.8,"A cruz chegou em 2019, e ficou."],[25.89,29.8,"Mas uma cruz, sozinha, ainda não contava a nossa história."],[30.29,32.3,"Então olhamos para dentro dela."],[32.54,34.8,"E encontramos duas metades."],[35.56,38.9,"Uma é a teoria: o porquê de cada gesto."],[39.32,41.2,"A outra é a prática: o gesto,"],[41.26,44.2,"na hora em que ele precisa acontecer."],[45.03,47.5,"Separadas, são só duas formas."],[47.75,49.9,"Juntas, elas cuidam."],[50.87,54.6,"Para chegar até aqui, medimos cada parte da logo anterior."],[54.79,56.4,"Alinhamos os degraus."],[56.47,58.9,"Ligamos as peças que estavam soltas."],[59.19,62.0,"E, onde havia canto, fizemos curva."],[62.76,65.1,"O azul continua sendo a nossa casa."],[65.27,68.8,"O verde é a prática, o lado vivo do símbolo."],[69.18,72.9,"E, para a pós-graduação médica, um azul quase preto,"],[73.09,75.3,"como o mar onde ele é mais fundo."],[76.06,78.6,"A mesma curva se repete em camadas."],[78.77,83.4,"Porque aprender é isso: ir um pouco mais fundo, a cada passo."],[84.18,86.5,"E foi assim que desenhamos esta marca:"],[86.62,88.9,"com espaço para o que ainda vem."],[89.47,91.6,"Ela está pronta para um site novo."],[91.66,95.3,"Para um aplicativo, na mão de quem estuda depois do plantão."],[95.47,99.6,"Para outros estados, outras salas, outros sotaques."],[100.05,103.7,"Está pronta até para os desafios que ainda não têm nome."],[104.28,106.9,"A gente não sabe tudo o que o futuro vai trazer."],[107.08,109.8,"Mas já sabe com que cara vai recebê-lo."],[110.43,113.1,"Teoria e prática, lado a lado."],[113.39,114.7,"Nada raso."],[115.35,117.6,"ITH Educação."]];
-const K='ith-manual-filme',ler=()=>{try{return localStorage.getItem(K)}catch{return null}},gravar=v=>{try{localStorage.setItem(K,v)}catch{}};
-const v=$('#v'),gate=$('#gate'),cine=$('#cine'),man=$('#man');let maxT=0,visto=false,rever=false,esp;
-const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
-v.src=Math.min(innerWidth,innerHeight)*Math.min(devicePixelRatio||1,2)<800?'filme-720.mp4':'filme.mp4';
-function tocar(){cine.classList.add('on');cine.inert=false;$('#abre').style.opacity=0;$('#abre').inert=true;$('#carr').hidden=v.readyState>2;v.play().catch(()=>{v.muted=true;estado();v.play().catch(()=>falha())});$('#pp').focus({preventScroll:true});vigia()}
-function vigia(){clearTimeout(esp);const t0=v.currentTime;esp=setTimeout(()=>{if(!v.paused&&v.currentTime==t0&&!visto)falha();else if(!v.ended&&cine.classList.contains('on'))vigia()},25000)}
-function falha(){if(rever){$('#carr').hidden=false;$('#carr').textContent='O filme não carregou. Tente de novo mais tarde.';return}const c=$('#carr');if(c.dataset.f)return;c.dataset.f=1;c.hidden=false;c.style.display='grid';c.style.gap='12px';c.style.padding='22px';c.innerHTML='O filme não carregou nesta conexão.<button class="pill">Abrir o manual mesmo assim</button>';$('button',c).onclick=()=>abrir(true)}
-function estado(){$('#pp').textContent=v.paused?'Continuar':'Pausar';$('#mu').setAttribute('aria-pressed',v.muted);$('#mu').textContent=v.muted?'Ligar o som':'Sem som'}
-$('#vai').onclick=tocar;$('#pp').onclick=()=>v.paused?v.play():v.pause();$('#tela').onclick=e=>{if(!e.target.closest('button'))v.paused?v.play():v.pause()};$('#vz').onclick=()=>v.currentTime=Math.max(0,v.currentTime-10);$('#mu').onclick=()=>{v.muted=!v.muted;estado()};
-if(document.fullscreenEnabled){const b=$('#tc');b.hidden=false;b.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else{await cine.requestFullscreen();await screen.orientation?.lock?.('landscape')}}catch{}};document.addEventListener('fullscreenchange',()=>b.textContent=document.fullscreenElement?'Sair da tela cheia':'Tela cheia')}
-let cc=false;$('#cc').onclick=()=>{cc=!cc;$('#cc').setAttribute('aria-pressed',cc);legenda()};
-function legenda(){const t=v.currentTime-.9,l=(cc||v.muted)&&LEG.find(r=>t>=r[0]&&t<r[1]),s=l?l[2]:'',e=$('#leg');if(e.dataset.s!=s){e.dataset.s=s;e.replaceChildren();if(s){const q=document.createElement('span');q.textContent=s;e.append(q)}}}
-v.onplay=v.onpause=estado;v.onplaying=()=>{if(!$('#carr').dataset.f)$('#carr').hidden=true};v.onwaiting=()=>{if(!$('#carr').dataset.f)$('#carr').hidden=false};v.onerror=falha;
-v.onseeking=()=>{if(!rever&&v.currentTime>maxT+.6)v.currentTime=maxT};v.onratechange=()=>{if(!rever&&v.playbackRate!=1)v.playbackRate=1};
-v.ontimeupdate=()=>{const d=v.duration||122.3,t=v.currentTime;if(!v.seeking&&t>maxT&&t<maxT+2)maxT=t;const p=t/d;$('#trl i').style.width=p*100+'%';$('#trl').setAttribute('aria-valuenow',Math.round(p*100));$('#falta').textContent=rever?`${fmt(t)} de ${fmt(d)}`:`O manual abre em ${fmt(Math.max(0,d-t))}`;const n=Math.floor(p*(SEC.length+.35));for(const u of['#cap li','#cap2 li'])$$(u).forEach((e,i)=>e.classList.toggle('on',i<n));legenda();if(!rever&&!visto&&Math.floor(t)%5==0)gravar('t'+maxT.toFixed(1))};
-v.onended=()=>rever?fechar():abrir();document.addEventListener('visibilitychange',()=>{if(document.hidden&&cine.classList.contains('on'))v.pause()});
-function degrau(x,y,u){return `M${x+9000} ${y}H${x+2*u}A${u} ${u} 0 0 0 ${x+u} ${y+u}A${u} ${u} 0 0 1 ${x} ${y+2*u}A${u} ${u} 0 0 0 ${x-u} ${y+3*u}V${y+9000}H${x+9000}Z`}
-function cortina(meio){const s=$('#cort'),w=innerWidth,h=innerHeight,u=Math.max(w,h)*.24;if(calmo){meio();return}s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.style.visibility='visible';s.innerHTML=[C.gr,C.lt,C.bl].map(c=>`<path fill="${c}"/>`).join('');const P=[...s.children],t0=performance.now();let ok=0;
- const q=n=>{const t=(n-t0)/1e3;P.forEach((p,i)=>{const a=ss(t,i*.14,.95+i*.14),b=ss(t,1.25+(2-i)*.12,2.15+(2-i)*.12);if(b<=0)p.setAttribute('d',degrau(mix(w+u*1.3,-u*2.4,a),mix(h*.6,-u*.6,a),u));else{const X=mix(w+u*1.3,-u*2.4,b),Y=mix(h*.6,-u*.6,b);p.setAttribute('d',`M-10 -10H${w+10}V${h+10}H-10Z`+degrau(X,Y,u));p.setAttribute('fill-rule','evenodd')}});if(t>1.24&&!ok){ok=1;meio()}if(t<2.5)requestAnimationFrame(q);else{s.style.visibility='hidden';s.innerHTML=''}};requestAnimationFrame(q)}
-function mostra(){livre=true;man.hidden=false;gate.hidden=true;cine.classList.remove('on');cine.inert=true;document.body.classList.remove('lock');anima()}
-function abrir(sem){if(visto)return;visto=true;clearTimeout(esp);gravar('ok');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});cortina(()=>{mostra();v.pause();scrollTo(0,0);$('#ini h2').tabIndex=-1;$('#ini h2').focus({preventScroll:true})})}
-let volta=0;function fechar(){v.pause();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});cortina(()=>{gate.hidden=true;cine.classList.remove('on');cine.inert=true;document.body.classList.remove('lock');man.inert=false;scrollTo({top:volta,behavior:'instant'})})}
-$$('[data-rever]').forEach(b=>b.onclick=()=>{rever=true;volta=scrollY;$('#fe').hidden=false;v.currentTime=0;gate.hidden=false;man.inert=true;document.body.classList.add('lock');tocar()});
-$('#fe').onclick=fechar;addEventListener('keydown',e=>{if(e.key=='Escape'&&rever&&!gate.hidden)fechar()});
-const g0=ler();if(g0=='ok'){visto=true;mostra();if(location.hash){const a=document.getElementById(location.hash.slice(1));if(a&&man.contains(a))requestAnimationFrame(()=>a.scrollIntoView())}}
-else{document.body.classList.add('lock');const t=parseFloat((g0||'').slice(1));if(t>8){maxT=t;v.addEventListener('loadedmetadata',()=>{v.currentTime=Math.max(0,t-2)},{once:true});$('#gp').textContent=`Você parou em ${fmt(t)}. Termine o filme, e o manual da marca abre inteiro.`;$('#gt').textContent='Continue o filme.'}}
+const fv=$('#fvv');fv.src=Math.min(innerWidth,innerHeight)*Math.min(devicePixelRatio||1,2)<800?'filme-720.mp4':'filme.mp4';
+{const ts=s=>new Date(s*1000).toISOString().slice(11,23),vtt='WEBVTT\n\n'+LEG.map(([a,b,s])=>`${ts(a+.9)} --> ${ts(b+.9)}\n${s}`).join('\n\n'),tr=document.createElement('track');tr.kind='captions';tr.srclang='pt';tr.label='Português';tr.src=URL.createObjectURL(new Blob([vtt],{type:'text/vtt'}));fv.append(tr)}
+$$('[data-rever]').forEach(b=>b.onclick=()=>{$('#filme').scrollIntoView({behavior:calmo?'auto':'smooth'});fv.play().catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)fv.pause()});
+livre=true;anima();if(location.hash){const a=document.getElementById(location.hash.slice(1));if(a)requestAnimationFrame(()=>a.scrollIntoView())}
 }
 </script>
 </body>
