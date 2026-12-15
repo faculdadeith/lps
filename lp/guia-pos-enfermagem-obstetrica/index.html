@@ -502,6 +502,12 @@
   @media (max-width:860px){ .garantia ul{ grid-template-columns:1fr; gap:14px } .garantia li{ display:flex; align-items:center; gap:16px } .garantia li span{ margin-top:0 } }
   /* capa: "Obstétrica" passa na frente da foto recortada, para ficar legível */
   .capa5 .palavra2{ position:relative; z-index:3 }
+  /* bônus com foto: a foto do furo de orelha à esquerda, com o selo "Bônus" por cima */
+  .bls.com-foto{ grid-template-columns:clamp(170px,17vw,250px) minmax(0,1fr) auto }
+  .bls .foto-bonus{ position:relative; margin:0; aspect-ratio:3/4; overflow:hidden; border:1px solid rgba(255,255,255,.35); box-shadow:0 20px 40px rgba(0,0,0,.35) }
+  .bls .foto-bonus img{ display:block; width:100%; height:100%; object-fit:cover; object-position:40% 40% }
+  .bls .foto-bonus .bonus{ position:absolute; left:10px; top:12px; background:rgba(42,12,92,.75); font-size:clamp(16px,1.4vw,20px); padding:8px 14px 6px }
+  @media (max-width:860px){ .bls.com-foto{ grid-template-columns:1fr } .bls .foto-bonus{ aspect-ratio:4/3; margin:calc(clamp(28px,3.6vw,52px) * -1) calc(clamp(28px,3.6vw,52px) * -1) 0 } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -730,8 +736,8 @@
 <article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">05</span><span class="selo-vc" aria-label="Presença obrigatória"><span><i>Atenção</i>Presença<br>obrigatória</span></span></div><div class="corpo"><div class="data"><b class="v">Setembro</b><span>Presencial · 2027</span></div><h3 class="v">Traumas e suturas perineais</h3><div class="quando">Somente <em>presencial</em></div></div></article>
 <article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">06</span></div><div class="corpo"><div class="data"><b class="v">Novembro</b><span>Presencial · 2027</span></div><h3 class="v">Puerpério e aleitamento materno</h3><div class="quando">Aulas ao vivo <em>no mesmo mês</em></div></div></article>
     </div>
-    <div class="bls rv">
-      <span class="bonus">Bônus</span>
+    <div class="bls rv com-foto">
+      <figure class="foto-bonus"><img src="assets/furo-orelha.webp" alt="Mãos de luvas colocando o brinco na orelha do recém-nascido com o aplicador" width="720" height="959" loading="lazy" decoding="async"><span class="bonus">Bônus</span></figure>
       <div>
         <h3 class="v">Furo humanizado de orelha em RN</h3>
         <p>Curso completo, em formato <strong>híbrido</strong>, com <strong>certificado de 4 horas</strong>: uma técnica a mais para oferecer às famílias.</p>
