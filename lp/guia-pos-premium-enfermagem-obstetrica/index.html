@@ -514,11 +514,20 @@
   /* capa: "Obstétrica" passa na frente da foto recortada, para ficar legível */
   .capa5 .palavra2{ position:relative; z-index:3 }
   /* bônus com foto: a foto do furo de orelha à esquerda, com o selo "Bônus" por cima */
-  .bls.com-foto{ grid-template-columns:clamp(170px,17vw,250px) minmax(0,1fr) auto }
-  .bls .foto-bonus{ position:relative; margin:0; aspect-ratio:3/4; overflow:hidden; border:1px solid rgba(255,255,255,.35); box-shadow:0 20px 40px rgba(0,0,0,.35) }
-  .bls .foto-bonus img{ display:block; width:100%; height:100%; object-fit:cover; object-position:40% 40% }
-  .bls .foto-bonus .bonus{ position:absolute; left:10px; top:12px; background:rgba(42,12,92,.75); font-size:clamp(16px,1.4vw,20px); padding:8px 14px 6px }
-  @media (max-width:860px){ .bls.com-foto{ grid-template-columns:1fr } .bls .foto-bonus{ aspect-ratio:4/3; margin:calc(clamp(28px,3.6vw,52px) * -1) calc(clamp(28px,3.6vw,52px) * -1) 0 } }
+  .bls.com-foto{ grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); padding:0; gap:0; align-items:stretch; min-height:clamp(380px,34vw,500px); background:radial-gradient(90% 120% at 100% 0%,#8A45F0 0%,rgba(138,69,240,0) 55%),linear-gradient(120deg,#2A0C5C 0%,#4B149A 60%,#6A24D0 100%) }
+  .bls.com-foto::before{ content:none }
+  .bls .foto-bonus{ position:relative; margin:0; overflow:hidden; -webkit-mask-image:linear-gradient(90deg,#000 62%,transparent); mask-image:linear-gradient(90deg,#000 62%,transparent) }
+  .bls .foto-bonus img{ position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; object-position:42% 35%; transition:transform 1.4s cubic-bezier(.2,.7,.2,1) }
+  .bls.com-foto:hover .foto-bonus img{ transform:scale(1.04) }
+  .bls .txt-bonus{ align-self:center; padding:clamp(36px,4.4vw,72px) clamp(28px,4.4vw,72px) clamp(36px,4.4vw,72px) clamp(8px,1.6vw,24px) }
+  .bls .kick{ display:inline-block; font-size:11px; font-weight:600; letter-spacing:.34em; text-transform:uppercase; color:#fff; padding:9px 16px 8px; border:1px solid rgba(255,255,255,.45); border-radius:99px; background:rgba(255,255,255,.08) }
+  .bls.com-foto h3{ margin-top:22px; font-size:clamp(42px,4.6vw,78px); line-height:.92 }
+  .bls.com-foto h3 em{ font-style:italic; color:#D4B8FF; white-space:nowrap }
+  .bls.com-foto p{ margin-top:18px; font-size:16px; max-width:46ch }
+  .bls .chips-b{ list-style:none; margin:26px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:10px }
+  .bls .chips-b li{ font-size:13px; font-weight:500; color:#fff; padding:10px 16px; border-radius:99px; background:rgba(8,6,12,.28); border:1px solid rgba(255,255,255,.18) }
+  .bls .chips-b b{ font-family:var(--tit); font-weight:400; font-size:18px; letter-spacing:.02em }
+  @media (max-width:860px){ .bls.com-foto{ grid-template-columns:1fr; min-height:0 } .bls .foto-bonus{ aspect-ratio:4/3; -webkit-mask-image:linear-gradient(180deg,#000 65%,transparent); mask-image:linear-gradient(180deg,#000 65%,transparent) } .bls .txt-bonus{ padding:4px 24px 32px } .bls .kick{ letter-spacing:.22em } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -553,7 +562,7 @@
 <section class="mercado" id="mercado" data-n="02">
   <div class="wrap">
     <div class="duo">
-      <div class="filme rv"><video muted loop autoplay playsinline preload="metadata" poster="assets/apresentacao.webp" src="assets/apresentacao-previa.mp4" data-full="assets/apresentacao.mp4" aria-label="Vídeo de apresentação da Pós em Enfermagem Obstétrica"></video><button type="button" class="toca" aria-label="Assistir à apresentação do curso com som" onclick="var v=this.previousElementSibling;this.remove();v.removeAttribute('autoplay');v.loop=false;v.muted=false;v.src=v.dataset.full;v.controls=true;v.play()"><i></i><span>Assistir com som</span></button></div>
+      <div class="filme rv"><video muted loop autoplay playsinline preload="metadata" poster="assets/apresentacao.webp?v=2" src="assets/apresentacao-previa.mp4?v=2" data-full="assets/apresentacao.mp4?v=2" aria-label="Vídeo de apresentação da Pós Premium em Enfermagem Obstétrica + Parto Humanizado"></video><button type="button" class="toca" aria-label="Assistir à apresentação do curso com som" onclick="var v=this.previousElementSibling;this.remove();v.removeAttribute('autoplay');v.loop=false;v.muted=false;v.src=v.dataset.full;v.controls=true;v.play()"><i></i><span>Assistir com som</span></button></div>
       <div class="rv">
         <div class="kicker">Por que fazer esta pós</div>
         <h2 class="v">Do pré-natal ao pós-parto, <span class="red">com segurança</span></h2>
@@ -768,13 +777,13 @@
 <article class="enc rv"><div class="ph"><img src="assets/praticas/m6.webp?v=2" alt="Aluna de jaleco segurando o recém-nascido junto ao peito, em aula prática" width="800" height="640" loading="lazy" decoding="async"></div><div class="corpo"><div class="data"><b class="v">Módulo 6</b><span>Práticas Avançadas</span></div><h3 class="v">Amamentação e lactação</h3><div class="quando">Encontro <em>presencial</em></div></div></article>
     </div>
     <div class="bls rv com-foto">
-      <figure class="foto-bonus"><img src="assets/furo-orelha.webp" alt="Mãos de luvas colocando o brinco na orelha do recém-nascido com o aplicador" width="720" height="959" loading="lazy" decoding="async"><span class="bonus">Bônus</span></figure>
-      <div>
-        <h3 class="v">Furo humanizado de orelha em RN</h3>
+      <figure class="foto-bonus"><img src="assets/furo-orelha.webp" alt="Mãos de luvas colocando o brinco na orelha do recém-nascido com o aplicador" width="720" height="959" loading="lazy" decoding="async"></figure>
+      <div class="txt-bonus">
+        <span class="kick">Bônus · incluso na pós</span>
+        <h3 class="v">Furo humanizado de orelha em <em>recém-nascido</em></h3>
         <p>Curso completo, em formato <strong>híbrido</strong>, com <strong>certificado de 4 horas</strong>: uma técnica a mais para oferecer às famílias.</p>
-        <small>Realizado depois da finalização dos estágios.</small>
+        <ul class="chips-b"><li><b>4h</b> de certificado</li><li>Formato híbrido</li><li>Depois dos estágios</li></ul>
       </div>
-      <div class="quando"><b>4<small style="font-size:.5em;text-transform:none">h</small></b>certificado</div>
     </div>
   </div>
 </section>
