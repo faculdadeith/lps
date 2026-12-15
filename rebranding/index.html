@@ -54,7 +54,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 #cap li.on{opacity:1;color:var(--gr)}#cap li.on::before{background:var(--gr)}
 #cine{position:relative;z-index:3;background:#03060F;display:grid;grid-template-rows:1fr auto;opacity:0;pointer-events:none;transition:opacity .7s}
 #cine.on{opacity:1;pointer-events:auto}
-#tela{position:relative;min-height:0;display:grid;place-items:center;overflow:hidden}#tela video{width:100%;height:100%;object-fit:contain}
+#tela{position:relative;min-height:0;display:grid;place-items:center;overflow:hidden}#tela video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain}
 #leg{position:absolute;left:0;right:0;bottom:3%;text-align:center;padding:0 16px;font-weight:500;font-size:clamp(15px,1.7vw,24px);pointer-events:none}#leg span{background:rgba(3,6,15,.78);padding:5px 14px;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.7}
 #carr{position:absolute;font-size:15px;background:rgba(3,6,15,.7);padding:8px 16px;border-radius:20px}
 #gira{position:absolute;top:calc(50% + 34vw);font-size:15px;color:#B9CBF7;display:none}@media(max-width:640px) and (orientation:portrait){#gira{display:block}}
