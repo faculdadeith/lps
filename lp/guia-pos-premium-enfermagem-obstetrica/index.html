@@ -512,6 +512,10 @@
   @media (max-width:860px){ .garantia ul{ grid-template-columns:1fr; gap:14px } .garantia li{ display:flex; align-items:center; gap:16px } .garantia li span{ margin-top:0 } }
   /* capa: "Obstétrica" passa na frente da foto recortada, para ficar legível */
   .capa5 .palavra2{ position:relative; z-index:3 }
+  /* módulo com foto: mesma altura do cabeçalho dos outros cartões, número por cima da foto */
+  .enc .ph.foto-mod{ aspect-ratio:16/8 }
+  .enc .ph.foto-mod img{ position:absolute; inset:0; object-position:50% 40% }
+  .enc .ph.foto-mod .num{ z-index:2 }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -757,7 +761,7 @@
 <article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">02</span></div><div class="corpo"><div class="data"><b class="v">Módulo 2</b><span>Práticas Avançadas</span></div><h3 class="v">Reanimação e estabilização neonatal</h3><div class="quando">Encontro <em>presencial</em></div></div></article>
 <article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">03</span></div><div class="corpo"><div class="data"><b class="v">Módulo 3</b><span>Práticas Avançadas</span></div><h3 class="v">Consultório e parto domiciliar</h3><div class="quando">Encontro <em>presencial</em></div></div></article>
 <article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">04</span></div><div class="corpo"><div class="data"><b class="v">Módulo 4</b><span>Práticas Avançadas</span></div><h3 class="v">Carimbo de placenta</h3><div class="quando">Encontro <em>presencial</em></div></div></article>
-<article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">05</span></div><div class="corpo"><div class="data"><b class="v">Módulo 5</b><span>Práticas Avançadas</span></div><h3 class="v">Ultrassom à beira do leito</h3><div class="quando">Encontro <em>presencial</em></div></div></article>
+<article class="enc rv"><div class="ph foto-mod"><img src="assets/modulos/usg.webp" alt="Enfermeira fazendo ultrassom na barriga da gestante, com o aparelho ao lado do leito" width="960" height="525" loading="lazy" decoding="async"><span class="num" aria-hidden="true">05</span></div><div class="corpo"><div class="data"><b class="v">Módulo 5</b><span>Práticas Avançadas</span></div><h3 class="v">Ultrassom à beira do leito</h3><div class="quando">Encontro <em>presencial</em></div></div></article>
 <article class="enc rv"><div class="ph"><span class="num" aria-hidden="true">06</span></div><div class="corpo"><div class="data"><b class="v">Módulo 6</b><span>Práticas Avançadas</span></div><h3 class="v">Amamentação e lactação</h3><div class="quando">Encontro <em>presencial</em></div></div></article>
     </div>
     <div class="bls rv">
