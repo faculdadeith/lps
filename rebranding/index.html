@@ -354,7 +354,7 @@ const LEG=[[0.12,2.41,"Tem coisa que a gente atravessa pelo raso."],[2.96,5.4,"C
 const K='ith-manual-filme',ler=()=>{try{return localStorage.getItem(K)}catch{return null}},gravar=v=>{try{localStorage.setItem(K,v)}catch{}};
 const v=$('#v'),gate=$('#gate'),cine=$('#cine'),man=$('#man');let maxT=0,visto=false,rever=false,esp;
 const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
-v.src=Math.min(innerWidth,innerHeight)*Math.min(devicePixelRatio||1,2)<800?'filme-720.mp4':'filme.mp4';
+v.src=Math.min(innerWidth,innerHeight)*Math.min(devicePixelRatio||1,2)<800?'filme-720.mp4?v=2':'filme.mp4?v=2';
 function tocar(){cine.classList.add('on');cine.inert=false;$('#abre').style.opacity=0;$('#abre').inert=true;$('#carr').hidden=v.readyState>2;v.play().catch(()=>{v.muted=true;estado();v.play().catch(()=>falha())});$('#pp').focus({preventScroll:true});vigia()}
 function vigia(){clearTimeout(esp);const t0=v.currentTime;esp=setTimeout(()=>{if(!v.paused&&v.currentTime==t0&&!visto)falha();else if(!v.ended&&cine.classList.contains('on'))vigia()},25000)}
 function falha(){if(rever){$('#carr').hidden=false;$('#carr').textContent='O filme não carregou. Tente de novo mais tarde.';return}const c=$('#carr');if(c.dataset.f)return;c.dataset.f=1;c.hidden=false;c.style.display='grid';c.style.gap='12px';c.style.padding='22px';c.innerHTML='O filme não carregou nesta conexão.<button class="pill">Abrir o manual mesmo assim</button>';$('button',c).onclick=()=>abrir(true)}
