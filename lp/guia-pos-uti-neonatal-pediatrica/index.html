@@ -12,16 +12,16 @@
 <meta property="og:site_name" content="ITH">
 <meta property="og:title" content="Guia do curso · Pós em UTI Neonatal e Pediátrica · ITH">
 <meta property="og:description" content="Grade 2027, 6 encontros presenciais com vivência clínica, certificação por módulo e bônus BLS com carteirinha internacional.">
-<meta property="og:image" content="https://mkt.faculdadeith.com.br/lp/guia-pos-uti-neonatal-pediatrica/assets/og.jpg">
+<meta property="og:image" content="https://mkt.faculdadeith.com.br/lp/guia-pos-uti-neonatal-pediatrica/assets/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Enfermeira com um recém-nascido no colo: guia da pós em UTI Neonatal e Pediátrica da ITH">
+<meta property="og:image:alt" content="Incubadora do laboratório da ITH com o manequim de recém-nascido: guia da pós em UTI Neonatal e Pediátrica da ITH">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://mkt.faculdadeith.com.br/lp/guia-pos-uti-neonatal-pediatrica/assets/og.jpg">
+<meta name="twitter:image" content="https://mkt.faculdadeith.com.br/lp/guia-pos-uti-neonatal-pediatrica/assets/og.jpg?v=2">
 <link rel="preload" href="assets/owners/Owners-XNarrow-XBlack.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="assets/owners/Owners-XNarrow-XBlackItalic.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="assets/owners/Owners-Medium.otf" as="font" type="font/otf" crossorigin>
-<link rel="preload" href="assets/capa-corredor.webp" as="image">
+<link rel="preload" href="assets/capa-incubadora-real.webp" as="image">
 <link rel="preload" href="assets/capa-incubadora.webp" as="image">
 <style>
   /* Owners: a mesma família dos motions da ITH. "Owners" (largura normal) no texto; "Owners XNarrow" (condensada pesada) nos títulos */
@@ -458,6 +458,14 @@
   @media (min-width:861px){
     .capa5{ --fs:clamp(64px,min(15.4vw,calc((100svh - 150px) / 3.5)),232px) }
   }
+
+  /* capa: foto real da incubadora do laboratório ITH (sem desfoque) */
+  .capa .foto.fundo.real img{ filter:saturate(.95); object-position:50% 50% }
+  @media (max-width:860px){ .capa .foto.fundo.real img{ object-position:42% 50% } }
+  /* capa: "e" pequeno ligando Neonatal e Pediátrica, "· 2 pós" no subtítulo e "Híbrido" na lista da direita */
+  .palavra2 .liga{ font-size:.34em; color:#fff; -webkit-text-fill-color:#fff; vertical-align:.95em; margin-right:.12em; font-style:italic }
+  .palavra2 .liga{ opacity:0; animation:surge .6s .6s ease forwards }
+  @media (prefers-reduced-motion: reduce){ .palavra2 .liga{ opacity:1; animation:none } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -465,8 +473,7 @@
 
 <!-- 1 · CAPA -->
 <section class="capa" id="capa" data-n="01">
-  <div class="foto fundo" data-rola="0.22"><img src="assets/capa-corredor.webp" alt="" fetchpriority="high"></div>
-  <div class="foto frente" data-rola="0.22"><img src="assets/capa-incubadora.webp" alt="Incubadora neonatal no corredor da UTI" fetchpriority="high"></div>
+  <div class="foto fundo real" data-rola="0.22"><img src="assets/capa-incubadora-real.webp" alt="Incubadora com o manequim de recém-nascido sob a luz azul no laboratório da ITH" fetchpriority="high"></div>
   <span class="veu" aria-hidden="true"></span>
   <header class="nav">
     <a href="#capa" class="logo" aria-label="ITH"></a>
@@ -477,7 +484,7 @@
     <span class="logo logo-capa" aria-hidden="true" data-rola="-0.10"></span>
     <div class="pre0" data-rola="-0.10">Pós-graduação em UTI</div>
     <h1 class="palavra v" aria-label="UTI Neonatal e Pediátrica" data-rola="-0.10"><span class="ch" style="--i:0">N</span><span class="ch" style="--i:1">e</span><span class="ch" style="--i:2">o</span><span class="ch" style="--i:3">n</span><span class="ch" style="--i:4">a</span><span class="ch" style="--i:5">t</span><span class="ch" style="--i:6">a</span><span class="ch" style="--i:7">l</span></h1>
-    <div class="palavra2 v" aria-hidden="true" data-rola="-0.04"><span class="ch" style="--i:0">P</span><span class="ch" style="--i:1">e</span><span class="ch" style="--i:2">d</span><span class="ch" style="--i:3">i</span><span class="ch" style="--i:4">á</span><span class="ch" style="--i:5">t</span><span class="ch" style="--i:6">r</span><span class="ch" style="--i:7">i</span><span class="ch" style="--i:8">c</span><span class="ch" style="--i:9">a</span></div>
+    <div class="palavra2 v" aria-hidden="true" data-rola="-0.04"><span class="liga">e </span><span class="ch" style="--i:0">P</span><span class="ch" style="--i:1">e</span><span class="ch" style="--i:2">d</span><span class="ch" style="--i:3">i</span><span class="ch" style="--i:4">á</span><span class="ch" style="--i:5">t</span><span class="ch" style="--i:6">r</span><span class="ch" style="--i:7">i</span><span class="ch" style="--i:8">c</span><span class="ch" style="--i:9">a</span></div>
     <p class="sub0 it" data-rola="-0.04">Não há <span>margem para erros</span></p>
     <div class="lado e">
       <div class="data"><b class="red">2027</b><span class="nw">Turmas em</span><br><span class="nw">Goiânia · GO</span><br><span class="nw">Brasília · DF</span></div>
@@ -741,6 +748,57 @@
   var rl=[].slice.call(document.querySelectorAll('[data-rola]')), tick=false;
   function rola(){ tick=false; var y=Math.min(scrollY,innerHeight*1.4); rl.forEach(function(el){ el.style.translate='0 '+(y*parseFloat(el.dataset.rola)).toFixed(1)+'px' }) }
   if(!red && rl.length){ addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(rola) } },{passive:true}); rola() }
+})();
+</script>
+<!-- monitor: bip a cada pico do ECG (ritmo do recém-nascido) -->
+<style>
+  .monitor .som{ position:absolute; left:18px; top:16px; z-index:3; display:flex; align-items:center; gap:9px; padding:8px 13px 7px; border:1px solid rgba(255,138,94,.45); background:rgba(7,7,7,.6); color:#FF8A5E; font:500 10px/1 var(--txt); letter-spacing:.28em; text-transform:uppercase; cursor:pointer }
+  .monitor .som svg{ position:static; width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round }
+  .monitor .som .on{ display:none }
+  .monitor .som[aria-pressed="true"] .on{ display:inline }
+  .monitor .som[aria-pressed="true"] .off{ display:none }
+  .monitor .som:hover{ color:#fff; border-color:var(--rd) }
+</style>
+<script>
+(function(){
+  var mon = document.querySelector('.monitor'); if(!mon) return;
+  var pulso = mon.querySelector('.pulso'); if(!pulso) return;
+  var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // som: só depois de um toque/clique (regra dos navegadores); o botão liga e desliga
+  var ctx = null, ligado = true, visivel = false;
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'som'; btn.setAttribute('aria-pressed', 'false');
+  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg><span>Ouvir o monitor</span>';
+  mon.appendChild(btn);
+  function audio(){ if(!ctx){ try{ ctx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ return null; } } if(ctx.state === 'suspended') ctx.resume(); return ctx; }
+  function atualizaBtn(){ var on = ligado && ctx && ctx.state === 'running'; btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.querySelector('span').textContent = on ? 'Som ligado' : 'Ouvir o monitor'; }
+  btn.addEventListener('click', function(e){ e.stopPropagation(); if(!ctx || ctx.state !== 'running'){ ligado = true; audio(); } else { ligado = !ligado; } setTimeout(atualizaBtn, 80); });
+  function libera(e){ if(e && e.target && e.target.closest && e.target.closest('.monitor .som')) return; if(ligado && (!ctx || ctx.state !== 'running')){ audio(); setTimeout(atualizaBtn, 80); } }
+  ['pointerdown','pointerup','click','touchend','keydown'].forEach(function(ev){ window.addEventListener(ev, libera, {passive:true, capture:true}); });
+  libera();
+  function bip(){
+    if(!ligado || !visivel || !ctx || ctx.state !== 'running') return;
+    var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+    o.type = 'sine'; o.frequency.value = 1175;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.11, t + .008); g.gain.setValueAtTime(.11, t + .06); g.gain.linearRampToValueAtTime(0, t + .085);
+    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + .1);
+  }
+  new IntersectionObserver(function(es){ visivel = es[0].isIntersecting; if(visivel) libera(); }, {threshold:.35}).observe(mon);
+  if(reduz) return;
+  // posição dos picos (R) no traçado, em fração do caminho; o bip toca quando a ponta do traço passa por eles
+  var picos = [];
+  (function(){ var L = pulso.getTotalLength(), ant = 1e9, desce = false;
+    for(var s = 0; s <= 400; s++){ var p = pulso.getPointAtLength(L * s / 400); if(p.y < 200){ if(p.y > ant && !desce){ picos.push((s - 1) / 400); desce = true; } } else desce = false; ant = p.y; }
+  })();
+  var ultHead = 0;
+  function loop(){
+    requestAnimationFrame(loop);
+    var an = pulso.getAnimations ? pulso.getAnimations()[0] : null; if(!an || an.currentTime == null) return;
+    var dur = 3200, head = ((an.currentTime % dur) / dur + 260 / 2000) % 1;
+    for(var i = 0; i < picos.length; i++){ var pk = picos[i]; var cruzou = ultHead <= head ? (ultHead < pk && head >= pk) : (ultHead < pk || head >= pk); if(cruzou) bip(); }
+    ultHead = head;
+  }
+  requestAnimationFrame(loop);
 })();
 </script>
 </body>
