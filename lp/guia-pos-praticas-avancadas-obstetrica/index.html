@@ -473,6 +473,17 @@
   .enc h3{ margin-bottom:18px } .enc .data b{ font-size:clamp(44px,3.9vw,60px) }
   .selo-vc span{ font-size:14px } .selo-vc.esq{ right:auto; left:14px }
   @media (max-width:860px){ .nums.n5{ grid-template-columns:1fr 1fr } .nums.n5 div:nth-child(5){ grid-column:1/-1; border-left:0 } .lado ul{ flex-wrap:wrap; row-gap:12px } .lado.d li:nth-child(4){ border-left:0 } }
+  /* vídeo de apresentação */
+  .mercado .duo{ grid-template-columns:minmax(0,1.18fr) minmax(0,1fr) }
+  .filme{ position:relative; aspect-ratio:16/9; background:#050307; overflow:hidden; border:1px solid rgba(162,103,255,.35); box-shadow:0 30px 70px rgba(0,0,0,.5) }
+  .filme video{ display:block; width:100%; height:100%; object-fit:cover }
+  .filme .toca{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; border:0; cursor:pointer; color:#fff; background:linear-gradient(180deg,rgba(5,3,7,.12),rgba(5,3,7,.5)) }
+  .filme .toca i{ position:relative; width:clamp(68px,7vw,96px); aspect-ratio:1; border-radius:50%; display:grid; place-items:center; background:radial-gradient(120% 140% at 50% 0%,#CBA6FF 0%,#A267FF 50%,#7A2FE0 100%); box-shadow:0 0 0 12px rgba(162,103,255,.22),0 0 60px rgba(162,103,255,.6); transition:scale .2s; animation:pulsa2 2s ease-in-out infinite }
+  @keyframes pulsa2{ 50%{ box-shadow:0 0 0 20px rgba(162,103,255,.08),0 0 80px rgba(162,103,255,.8) } }
+  .filme .toca i::before{ content:""; margin-left:8%; border-left:clamp(20px,2.1vw,30px) solid #fff; border-top:clamp(12px,1.25vw,18px) solid transparent; border-bottom:clamp(12px,1.25vw,18px) solid transparent }
+  .filme .toca span{ font:500 clamp(11px,1vw,13px)/1 var(--txt); letter-spacing:.3em; text-transform:uppercase; background:rgba(5,3,7,.72); padding:12px 20px 11px; border:1px solid rgba(162,103,255,.55) }
+  .filme .toca:hover i{ scale:1.07 }
+  @media (max-width:860px){ .mercado .duo{ grid-template-columns:1fr } .filme{ margin:0 calc(var(--pad) * -1) 8px; border-left:0; border-right:0 } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -510,11 +521,7 @@
 <section class="mercado" id="mercado" data-n="02">
   <div class="wrap">
     <div class="duo">
-      <div class="quadro rv">
-        <div class="foto"><img src="assets/enfermeira-bebe.webp" alt="Enfermeira sorrindo para o recém-nascido que segura no colo, no corredor da maternidade" loading="lazy"></div>
-        <div class="cartao vidro"><b class="v">6</b>práticas presenciais</div>
-        <div class="selo-gira"><svg viewBox="0 0 132 132" aria-hidden="true"><defs><path id="cm" d="M66 66 m-52 0 a52 52 0 1 1 104 0 a52 52 0 1 1 -104 0"/></defs><text><textPath href="#cm" textLength="324" lengthAdjust="spacing">&#160;Práticas · Avançadas · Obstetrícia ·</textPath></text></svg><span class="logo"></span></div>
-      </div>
+      <div class="filme rv"><video muted loop autoplay playsinline preload="metadata" poster="assets/apresentacao.webp" src="assets/apresentacao-previa.mp4" data-full="assets/apresentacao.mp4" aria-label="Vídeo de apresentação da Pós em Práticas Avançadas em Enfermagem Obstétrica"></video><button type="button" class="toca" aria-label="Assistir à apresentação do curso com som" onclick="var v=this.previousElementSibling;this.remove();v.removeAttribute('autoplay');v.loop=false;v.muted=false;v.src=v.dataset.full;v.controls=true;v.play()"><i></i><span>Assistir com som</span></button></div>
       <div class="rv">
         <div class="kicker">Por que fazer esta pós</div>
         <h2 class="v">A obstetrícia vai <span class="red">além do parto</span></h2>
