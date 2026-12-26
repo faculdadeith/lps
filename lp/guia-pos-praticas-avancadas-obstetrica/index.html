@@ -7,17 +7,17 @@
 <meta name="theme-color" content="#08060C">
 <meta name="robots" content="noindex">
 <title>Guia do curso · Pós em Práticas Avançadas em Enfermagem Obstétrica · ITH</title>
-<meta name="description" content="Guia do curso da pós-graduação em Práticas Avançadas em Enfermagem Obstétrica da ITH: 360 horas, seis módulos presenciais em Goiânia ou Brasília e, somada à pós em Enfermagem Obstétrica, 960 horas e duas certificações.">
+<meta name="description" content="Guia do curso da pós-graduação em Práticas Avançadas em Enfermagem Obstétrica da ITH: formação híbrida de 360 horas, com 6 disciplinas VIP e 6 práticas presenciais em Goiânia ou Brasília.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ITH">
 <meta property="og:title" content="Guia do curso · Pós em Práticas Avançadas em Enfermagem Obstétrica · ITH">
 <meta property="og:description" content="Turmas 2027 em Goiânia e Brasília: prematuridade, reanimação neonatal, consultório e parto domiciliar, placenta printing, ultrassom à beira do leito e amamentação.">
-<meta property="og:image" content="https://mkt.faculdadeith.com.br/lp/guia-pos-praticas-avancadas-obstetrica/assets/og.jpg">
+<meta property="og:image" content="https://mkt.faculdadeith.com.br/lp/guia-pos-praticas-avancadas-obstetrica/assets/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Enfermeira obstetra acolhendo um recém-nascido: guia da pós em Práticas Avançadas em Enfermagem Obstétrica da ITH">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://mkt.faculdadeith.com.br/lp/guia-pos-praticas-avancadas-obstetrica/assets/og.jpg">
+<meta name="twitter:image" content="https://mkt.faculdadeith.com.br/lp/guia-pos-praticas-avancadas-obstetrica/assets/og.jpg?v=2">
 <link rel="preload" href="assets/owners/Owners-XNarrow-XBlack.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="assets/owners/Owners-XNarrow-XBlackItalic.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="assets/owners/Owners-Medium.otf" as="font" type="font/otf" crossorigin>
@@ -293,7 +293,7 @@
   .enc.fim b{ font-size:clamp(70px,7vw,110px); line-height:.9 }
   .enc.fim span{ font-size:10.5px; font-weight:500; letter-spacing:.3em; text-transform:uppercase; color:#fff; line-height:1.7 }
   .bls{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:clamp(20px,4vw,60px); align-items:center; margin-top:clamp(40px,5vw,70px); padding:clamp(28px,3.6vw,52px); background:linear-gradient(120deg,#2A0C5C 0%,#5A17A8 55%,#7A2FE0 100%); color:#EFE3FF; position:relative; overflow:hidden }
-  .bls::before{ content:"960"; position:absolute; right:-.06em; bottom:-.2em; font-family:var(--tit); font-weight:400; font-size:clamp(160px,20vw,300px); line-height:1; color:rgba(0,0,0,.14) }
+  .bls::before{ content:"360"; position:absolute; right:-.06em; bottom:-.2em; font-family:var(--tit); font-weight:400; font-size:clamp(160px,20vw,300px); line-height:1; color:rgba(0,0,0,.14) }
   .bls .bonus{ font-family:var(--tit); font-weight:400; text-transform:uppercase; font-size:clamp(20px,1.8vw,26px); letter-spacing:.06em; color:#fff; border:1px solid rgba(255,255,255,.7); padding:10px 18px 8px; transform:rotate(-6deg) }
   .bls h3{ font-size:clamp(34px,3.6vw,56px); color:#fff; line-height:.95 }
   .bls p{ margin-top:10px; font-size:15px; line-height:1.6; max-width:58ch; position:relative }
@@ -452,6 +452,27 @@
 
   /* no celular o + fica entre as duas caixas, no meio do espaço, qualquer que seja a altura delas */
   @media (max-width:860px){ .eixos .mais,.sobre .eixos .mais,.sobre .eixos .mais.m2{ position:relative; left:auto; top:auto; translate:none; justify-self:center; align-self:center; margin:-22px 0 } }
+
+  /* sobre: três quadros (440h + 360h + EAD/VC) em largura total, abaixo do texto e do monitor, com o + entre eles */
+  .eixos{ position:relative }
+  .eixos .mais{ position:absolute; z-index:2; left:50%; top:50%; translate:-50% -50%; width:44px; height:44px; border-radius:50%; background:var(--rd); box-shadow:0 0 0 6px var(--bk),0 0 22px rgba(0,0,0,.5) }
+  .eixos .mais::before,.eixos .mais::after{ content:""; position:absolute; left:50%; top:50%; width:16px; height:3px; border-radius:2px; background:#fff; translate:-50% -50% }
+  .eixos .mais::after{ width:3px; height:16px }
+  .sobre .eixos{ grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .sobre > .wrap > .eixos{ margin-top:clamp(30px,4vw,56px) }
+  .sobre .eixos b{ font-size:clamp(36px,3.2vw,52px) }
+  .sobre .eixos span{ letter-spacing:.22em; line-height:1.6 }
+  .sobre .eixos p{ font-size:13.5px }
+  .sobre .eixos .ead span + p + span{ margin-top:18px }
+  .sobre .eixos .mais{ left:33.4% } .sobre .eixos .mais.m2{ left:66.6% }
+  @media (min-width:861px){ .sobre .eixos article{ padding:clamp(24px,2.6vw,36px) } .sobre .eixos b{ font-size:clamp(44px,4vw,64px) } .sobre .eixos p{ font-size:15px; max-width:34ch } .sobre .eixos span{ letter-spacing:.3em } }
+  @media (max-width:860px){ .sobre .eixos{ grid-template-columns:1fr } .eixos .mais,.sobre .eixos .mais,.sobre .eixos .mais.m2{ position:relative; left:auto; top:auto; translate:none; justify-self:center; align-self:center; margin:-22px 0 } }
+  .nums.n5{ grid-template-columns:repeat(5,1fr) }
+  .faixa div{ animation-duration:150s } .faixa.r div{ animation-duration:165s }
+  .lado li b{ font:inherit }
+  .enc h3{ margin-bottom:18px } .enc .data b{ font-size:clamp(44px,3.9vw,60px) }
+  .selo-vc span{ font-size:14px } .selo-vc.esq{ right:auto; left:14px }
+  @media (max-width:860px){ .nums.n5{ grid-template-columns:1fr 1fr } .nums.n5 div:nth-child(5){ grid-column:1/-1; border-left:0 } .lado ul{ flex-wrap:wrap; row-gap:12px } .lado.d li:nth-child(4){ border-left:0 } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -480,7 +501,7 @@
       <div class="data"><b class="red">2027</b><span class="nw">Turmas em</span><br><span class="nw">Goiânia · GO</span><br><span class="nw">Brasília · DF</span></div>
     </div>
     <div class="lado d">
-      <ul><li>360 horas</li><li>Presencial</li><li>6 módulos</li></ul>
+      <ul><li>Híbrido</li><li><b>360</b> horas</li><li><b>6</b> disciplinas VIP</li><li><b>6</b> práticas presenciais</li></ul>
     </div>
   </div>
 </section>
@@ -491,21 +512,18 @@
     <div class="duo">
       <div class="quadro rv">
         <div class="foto"><img src="assets/enfermeira-bebe.webp" alt="Enfermeira sorrindo para o recém-nascido que segura no colo, no corredor da maternidade" loading="lazy"></div>
-        <div class="cartao vidro"><b class="v">6</b>módulos práticos</div>
+        <div class="cartao vidro"><b class="v">6</b>práticas presenciais</div>
         <div class="selo-gira"><svg viewBox="0 0 132 132" aria-hidden="true"><defs><path id="cm" d="M66 66 m-52 0 a52 52 0 1 1 104 0 a52 52 0 1 1 -104 0"/></defs><text><textPath href="#cm" textLength="324" lengthAdjust="spacing">&#160;Práticas · Avançadas · Obstetrícia ·</textPath></text></svg><span class="logo"></span></div>
       </div>
       <div class="rv">
         <div class="kicker">Por que fazer esta pós</div>
         <h2 class="v">A obstetrícia vai <span class="red">além do parto</span></h2>
         <p class="lead">Você já conduz o parto. Agora o mercado pede quem também segura o <strong>prematuro na UTI</strong>, reanima o recém-nascido, faz o <strong>ultrassom à beira do leito</strong> e atende a família no consultório e em casa.</p>
-        <p class="lead">A pós em Práticas Avançadas é a continuação da sua formação em Enfermagem Obstétrica: são <strong>seis módulos presenciais</strong>, cada um com uma competência nova, e no fim você tem um <strong>segundo título de especialista</strong>.</p>
+        <p class="lead">A pós em Práticas Avançadas é a continuação da sua formação em Enfermagem Obstétrica: uma formação híbrida com <strong>6 disciplinas VIP</strong> e <strong>6 práticas presenciais</strong>, cada uma com uma competência nova, e no fim você tem um <strong>segundo título de especialista</strong>.</p>
       </div>
     </div>
-    <div class="nums rv">
-      <div><b class="v"><data data-cnt="360">360</data><small>h</small></b><span>de carga horária</span></div>
-      <div><b class="v"><data data-cnt="6">6</data></b><span>módulos presenciais, um por mês</span></div>
-      <div><b class="v"><data data-cnt="2">2</data></b><span>dias de imersão em cada encontro</span></div>
-      <div><b class="v"><data data-cnt="960">960</data><small>h</small></b><span>somando à pós em Enfermagem Obstétrica</span></div>
+    <div class="nums n5 rv">
+      <div><b class="v"><data data-cnt="360">360</data></b><span>horas, com certificado autorizado pelo MEC</span></div><div><b class="v"><data data-cnt="6">6</data></b><span>aulas práticas presenciais</span></div><div><b class="v"><data data-cnt="1">1</data></b><span>certificação Master em seu currículo</span></div><div><b class="v"><data data-cnt="84">84</data></b><span>horas de imersão prática em Goiânia ou Brasília</span></div><div><b class="v"><data data-cnt="2">2</data></b><span>turmas por ano, no 1º e no 2º semestres</span></div>
     </div>
   </div>
 </section>
@@ -520,10 +538,6 @@
         <div class="kicker">Sobre a pós-graduação</div>
         <h2 class="v">A segunda etapa da <span class="red">sua obstetrícia</span></h2>
         <p class="lead" style="margin-top:28px">Esta pós é para quem <strong>já concluiu a Pós em Enfermagem Obstétrica</strong> ou está terminando. As duas juntas formam a sua formação completa, com duas certificações.</p>
-        <div class="eixos">
-          <article class="vidro"><b class="v red">600<small>h</small></b><span>Enfermagem Obstétrica</span><p>A base: pré-natal, parto humanizado, emergências obstétricas e estágios.</p></article><span class="mais" aria-hidden="true"></span>
-          <article class="vidro"><b class="v red">360<small>h</small></b><span>Práticas Avançadas</span><p>Prematuridade, neonatal, consultório, ultrassom, placenta e amamentação.</p></article>
-        </div>
       </div>
       <figure class="monitor ctg rv" aria-label="Cardiotocograma: batimento cardíaco fetal em torno de 140 bpm, com acelerações, e as contrações uterinas logo abaixo">
         <svg viewBox="0 0 800 500" preserveAspectRatio="none" aria-hidden="true">
@@ -543,8 +557,13 @@
         <figcaption>Cardiotocografia</figcaption>
       </figure>
     </div>
+    <div class="eixos rv">
+      <article class="vidro"><b class="v red">600<small>h</small></b><span>Enfermagem Obstétrica</span><p>A base: pré-natal, parto humanizado, emergências obstétricas e estágios.</p></article><span class="mais" aria-hidden="true"></span>
+      <article class="vidro"><b class="v red">360<small>h</small></b><span>Práticas Avançadas</span><p>Prematuridade, neonatal, carimbo de placenta, ultrassom à beira leito, reanimação e estabilização avançada, consultório obstétrico e amamentação.</p></article><span class="mais m2" aria-hidden="true"></span>
+      <article class="vidro ead"><b class="v red">6 <small>+</small> 6</b><span>Disciplinas VIP</span><p>Formação híbrida, com certificado a cada módulo concluído.</p><span>Práticas presenciais</span><p>84 horas de imersão em Goiânia ou Brasília, com a mão na massa.</p></article>
+    </div>
     <div class="rot rv">O que você vai dominar</div>
-    <div class="faixas" aria-label="Prematuridade, UTI neonatal, Reanimação neonatal, Estabilização, Consultório obstétrico, Parto domiciliar, Placenta Printing, Ultrassom à beira do leito, Amamentação, Lactação, Plano de parto, Consultoria"><div class="faixa"><div><span>Prematuridade</span><span>UTI neonatal</span><span>Reanimação neonatal</span><span>Estabilização</span><span>Consultório obstétrico</span><span>Parto domiciliar</span><span>Prematuridade</span><span>UTI neonatal</span><span>Reanimação neonatal</span><span>Estabilização</span><span>Consultório obstétrico</span><span>Parto domiciliar</span></div></div><div class="faixa r"><div><span>Placenta Printing</span><span>Ultrassom à beira do leito</span><span>Amamentação</span><span>Lactação</span><span>Plano de parto</span><span>Consultoria</span><span>Placenta Printing</span><span>Ultrassom à beira do leito</span><span>Amamentação</span><span>Lactação</span><span>Plano de parto</span><span>Consultoria</span></div></div></div>
+    <div class="faixas" aria-label="Prematuridade, UTI neonatal, Reanimação neonatal, Estabilização, Consultório obstétrico, Parto domiciliar, Placenta Printing, Ultrassom à beira do leito, Amamentação, Lactação, Plano de parto, Consultoria"><div class="faixa"><div><span>Prematuridade</span><span>UTI neonatal</span><span>Reanimação neonatal</span><span>Estabilização</span><span>Consultório obstétrico</span><span>Parto domiciliar</span><span>Prematuridade</span><span>UTI neonatal</span><span>Reanimação neonatal</span><span>Estabilização</span><span>Consultório obstétrico</span><span>Parto domiciliar</span><span>Prematuridade</span><span>UTI neonatal</span><span>Reanimação neonatal</span><span>Estabilização</span><span>Consultório obstétrico</span><span>Parto domiciliar</span><span>Prematuridade</span><span>UTI neonatal</span><span>Reanimação neonatal</span><span>Estabilização</span><span>Consultório obstétrico</span><span>Parto domiciliar</span><span>Prematuridade</span><span>UTI neonatal</span><span>Reanimação neonatal</span><span>Estabilização</span><span>Consultório obstétrico</span><span>Parto domiciliar</span><span>Prematuridade</span><span>UTI neonatal</span><span>Reanimação neonatal</span><span>Estabilização</span><span>Consultório obstétrico</span><span>Parto domiciliar</span></div></div><div class="faixa r"><div><span>Placenta Printing</span><span>Ultrassom à beira do leito</span><span>Amamentação</span><span>Lactação</span><span>Plano de parto</span><span>Consultoria</span><span>Placenta Printing</span><span>Ultrassom à beira do leito</span><span>Amamentação</span><span>Lactação</span><span>Plano de parto</span><span>Consultoria</span><span>Placenta Printing</span><span>Ultrassom à beira do leito</span><span>Amamentação</span><span>Lactação</span><span>Plano de parto</span><span>Consultoria</span><span>Placenta Printing</span><span>Ultrassom à beira do leito</span><span>Amamentação</span><span>Lactação</span><span>Plano de parto</span><span>Consultoria</span><span>Placenta Printing</span><span>Ultrassom à beira do leito</span><span>Amamentação</span><span>Lactação</span><span>Plano de parto</span><span>Consultoria</span><span>Placenta Printing</span><span>Ultrassom à beira do leito</span><span>Amamentação</span><span>Lactação</span><span>Plano de parto</span><span>Consultoria</span></div></div></div>
     <div class="rot rv">Além da técnica</div>
     <div class="cartoes">
       <article class="vidro rv"><h3 class="v">Prática</h3><p>Cada módulo é um <strong>encontro presencial de dois dias</strong> em Goiânia ou Brasília, com a mão na massa: reanimação neonatal, ultrassom à beira do leito, carimbo de placenta e manejo da amamentação, com professores que vivem a obstetrícia.</p></article>
@@ -563,7 +582,7 @@
       <div class="kicker">Diferenciais</div>
       <h2 class="v">O que vem com a sua formação</h2>
     </div>
-    <div class="dgrid"><article class="vidro rv"><b class="v">01</b><h3 class="v">Segunda certificação · 960h</h3><p>Somada à Pós em Enfermagem Obstétrica (600h), a formação chega a 960 horas e duas certificações, com diploma digital e QR Code de autenticidade.</p></article><article class="vidro rv"><b class="v">02</b><h3 class="v">Certificação por módulo</h3><p>Cada módulo que você conclui gera o seu certificado. Você não espera o fim da pós para comprovar o que já aprendeu: terminou o módulo, está certificado nele.</p></article><article class="vidro rv"><b class="v">03</b><h3 class="v">Imersões presenciais</h3><p>Dois dias seguidos por módulo, em Goiânia ou Brasília, com prática em simuladores e casos reais. Uma competência nova a cada encontro.</p></article><article class="vidro rv"><b class="v">04</b><h3 class="v">Novas frentes de atuação</h3><p>Do prematuro na UTI neonatal ao consultório e ao parto em casa: mais espaços para a enfermeira obstetra trabalhar e empreender.</p></article><article class="vidro rv"><b class="v">05</b><h3 class="v">Professores da obstetrícia</h3><p>Professores que atuam em maternidades, UTI neonatal e consultório e levam para a aula o que acontece de verdade no atendimento.</p></article></div>
+    <div class="dgrid"><article class="vidro rv"><b class="v">01</b><h3 class="v">Pós VIP avançada</h3><p>Título de especialista com 360 horas, com as técnicas e os protocolos mais avançados, diploma digital e QR Code de autenticidade.</p></article><article class="vidro rv"><b class="v">02</b><h3 class="v">Certificação por módulo</h3><p>Cada módulo que você conclui gera o seu certificado. Você não espera o fim da pós para comprovar o que já aprendeu: terminou o módulo, está certificado nele.</p></article><article class="vidro rv"><b class="v">03</b><h3 class="v">Imersões presenciais</h3><p>Dois dias seguidos por módulo, em Goiânia ou Brasília, com prática em simuladores e casos reais. Uma competência nova a cada encontro.</p></article><article class="vidro rv"><b class="v">04</b><h3 class="v">Novas frentes de atuação</h3><p>Do prematuro na UTI neonatal ao consultório e ao parto em casa: mais espaços para a enfermeira obstetra trabalhar e empreender.</p></article><article class="vidro rv"><b class="v">05</b><h3 class="v">Professores da obstetrícia</h3><p>Professores que atuam em maternidades, UTI neonatal e consultório e levam para a aula o que acontece de verdade no atendimento.</p></article></div>
     <div class="casa vidro rv">
       <div><b class="v">+15 mil</b><span>alunos formados</span></div>
       <div><b class="v">5</b><span>nota máxima no MEC</span></div>
@@ -589,7 +608,7 @@
         <div class="prog">
           <div><b class="v red">360</b>horas</div>
           <div><b class="v red">6</b>módulos</div>
-          <div><b class="v red">2 dias</b>por encontro presencial</div>
+          <div><b class="v red">84 horas</b>de imersão prática</div>
           <div><b class="v red">Presencial</b>Goiânia · GO e Brasília · DF</div>
         </div>
         <p class="nota">Pré-requisito: Pós em Enfermagem Obstétrica concluída ou em fase final</p>
@@ -630,6 +649,20 @@
   </div>
 </section>
 
+<!-- alunas na prática -->
+<section class="alunos" id="alunos">
+  <div class="wrap">
+    <div class="cab">
+      <div class="rv">
+        <div class="kicker">Por dentro das aulas</div>
+        <h2 class="v">Nossas alunas <span class="red">na prática</span></h2>
+      </div>
+      <p class="lead rv">Registros das nossas aulas de obstetrícia: alunas treinando em <strong>simuladores de parto</strong>, <strong>manequins neonatais</strong> e com <strong>gestantes</strong>, com o professor ao lado.</p>
+    </div>
+    <div class="mural"><figure class="rv"><img src="assets/alunos/o08.webp" alt="Equipe de alunos no estágio do Hospital e Maternidade Dona Íris, segurando o carimbo de placenta feito no plantão" width="720" height="960" loading="lazy" decoding="async"><figcaption><i>Estágio</i>Maternidade Dona Íris</figcaption></figure><figure class="rv"><img src="assets/alunos/babypuff.webp" alt="Professora ajustando o reanimador neonatal Babypuff ao lado do berço" width="720" height="960" loading="lazy" decoding="async"><figcaption><i>Aula prática</i>Reanimador neonatal Babypuff</figcaption></figure><figure class="rv"><img src="assets/alunos/o07.webp" alt="Alunas fazendo o carimbo de placenta com pincel na aula prática" width="720" height="960" loading="lazy" decoding="async"><figcaption><i>Aula prática</i>Carimbo de placenta</figcaption></figure><figure class="rv"><img src="assets/alunos/o04.webp" alt="Aluna de jaleco conduzindo o nascimento no simulador de parto" width="720" height="960" loading="lazy" decoding="async"><figcaption><i>Simulação</i>Simulador de parto</figcaption></figure><figure class="rv"><img src="assets/alunos/o09.webp" alt="Ultrassom na barriga da gestante, com o aparelho ao lado do leito" width="720" height="960" loading="lazy" decoding="async"><figcaption><i>Aula prática</i>Ultrassom à beira do leito</figcaption></figure><figure class="rv"><img src="assets/alunos/berco.webp" alt="Aluna ajustando o painel do berço aquecido, com o manequim de recém-nascido" width="720" height="960" loading="lazy" decoding="async"><figcaption><i>Aula prática</i>Berço aquecido</figcaption></figure></div>
+  </div>
+</section>
+
 <!-- 7 · ENCONTROS -->
 <section class="encontros" id="encontros" data-n="07">
   <div class="wrap">
@@ -641,21 +674,21 @@
       <p class="lead rv">Uma vez por mês você vem a <strong>Goiânia ou Brasília</strong> para dois dias de imersão em um módulo. Escolha a turma que cabe na sua agenda: os módulos são os mesmos. O calendário é entregue ao se matricular.</p>
     </div>
     <div class="encs">
-<article class="enc rv"><div class="ph"><img src="assets/encontros/prem2.webp" alt="Professora demonstrando o mecanismo do parto no simulador de pelve para a turma" width="800" height="640" loading="lazy" decoding="async"></div><div class="corpo"><div class="data"><b class="v">Abril</b><span>Turma 1 · 2027</span></div><h3 class="v">Prematuridade: do parto à UTI</h3><div class="quando">Turma 2 <em>outubro · 2027</em></div></div></article>
-<article class="enc rv"><div class="ph"><img src="assets/encontros/reanimacao.webp" alt="Mãos das alunas sobre o manequim neonatal durante a aula prática" width="800" height="640" loading="lazy" decoding="async"></div><div class="corpo"><div class="data"><b class="v">Maio</b><span>Turma 1 · 2027</span></div><h3 class="v">Reanimação e estabilização neonatal</h3><div class="quando">Turma 2 <em>novembro · 2027</em></div></div></article>
-<article class="enc rv"><div class="ph"><img src="assets/encontros/consultorio.webp" alt="Professor e aluna avaliando o abdome da gestante na maca" width="800" height="640" loading="lazy" decoding="async"></div><div class="corpo"><div class="data"><b class="v">Junho</b><span>Turma 1 · 2027</span></div><h3 class="v">Consultório e parto domiciliar</h3><div class="quando">Turma 2 <em>dezembro · 2027</em></div></div></article>
-<article class="enc rv"><div class="ph"><img src="assets/encontros/placenta.webp" alt="Aluna de touca e máscara manuseando a placenta na bandeja" width="800" height="640" loading="lazy" decoding="async"></div><div class="corpo"><div class="data"><b class="v">Julho</b><span>Turma 1 · 2027</span></div><h3 class="v">Carimbo de placenta</h3><div class="quando">Turma 2 <em>janeiro · 2028</em></div></div></article>
-<article class="enc rv"><div class="ph"><img src="assets/encontros/ultrassom.webp" alt="Professora apontando para a tela do aparelho de ultrassom durante a aula prática no laboratório" width="800" height="640" loading="lazy" decoding="async"></div><div class="corpo"><div class="data"><b class="v">Agosto</b><span>Turma 1 · 2027</span></div><h3 class="v">Ultrassom à beira do leito</h3><div class="quando">Turma 2 <em>fevereiro · 2028</em></div></div></article>
-<article class="enc rv"><div class="ph"><img src="assets/encontros/amamentacao.webp" alt="Aluna de jaleco segurando o recém-nascido junto ao peito, em aula prática" width="800" height="640" loading="lazy" decoding="async"></div><div class="corpo"><div class="data"><b class="v">Setembro</b><span>Turma 1 · 2027</span></div><h3 class="v">Amamentação e lactação</h3><div class="quando">Turma 2 <em>março · 2028</em></div></div></article>
+<article class="enc rv"><div class="ph"><img src="assets/encontros/prem2.webp" alt="Professora demonstrando o mecanismo do parto no simulador de pelve para a turma" width="800" height="640" loading="lazy" decoding="async"><span class="selo-vc" aria-label="Prática presencial"><span><i>Selo</i>Prática<br>presencial</span></span></div><div class="corpo"><div class="data"><b class="v">Abril</b><span>Turma 1 · 2027</span></div><h3 class="v">Prematuridade: do parto à UTI</h3><div class="quando">Turma 2 <em>outubro · 2027</em></div></div></article>
+<article class="enc rv"><div class="ph"><img src="assets/encontros/reanimacao-cpap.webp" alt="Manequim de recém-nascido com CPAP no berço da UTI neonatal" width="800" height="640" loading="lazy" decoding="async"><span class="selo-vc" aria-label="Prática presencial"><span><i>Selo</i>Prática<br>presencial</span></span></div><div class="corpo"><div class="data"><b class="v">Maio</b><span>Turma 1 · 2027</span></div><h3 class="v">Reanimação e estabilização neonatal</h3><div class="quando">Turma 2 <em>novembro · 2027</em></div></div></article>
+<article class="enc rv"><div class="ph"><img src="assets/encontros/consultorio.webp" alt="Professor e aluna avaliando o abdome da gestante na maca" width="800" height="640" loading="lazy" decoding="async"><span class="selo-vc" aria-label="Prática presencial"><span><i>Selo</i>Prática<br>presencial</span></span></div><div class="corpo"><div class="data"><b class="v">Junho</b><span>Turma 1 · 2027</span></div><h3 class="v">Consultório e parto domiciliar</h3><div class="quando">Turma 2 <em>dezembro · 2027</em></div></div></article>
+<article class="enc rv"><div class="ph"><img src="assets/encontros/placenta.webp" alt="Aluna de touca e máscara manuseando a placenta na bandeja" width="800" height="640" loading="lazy" decoding="async"><span class="selo-vc" aria-label="Prática presencial"><span><i>Selo</i>Prática<br>presencial</span></span></div><div class="corpo"><div class="data"><b class="v">Julho</b><span>Turma 1 · 2027</span></div><h3 class="v">Carimbo de placenta</h3><div class="quando">Turma 2 <em>janeiro · 2028</em></div></div></article>
+<article class="enc rv"><div class="ph"><img src="assets/encontros/ultrassom-leito.webp" alt="Alunos paramentados acompanhando o ultrassom no recém-nascido, com o professor" width="800" height="640" loading="lazy" decoding="async"><span class="selo-vc" aria-label="Prática presencial"><span><i>Selo</i>Prática<br>presencial</span></span></div><div class="corpo"><div class="data"><b class="v">Agosto</b><span>Turma 1 · 2027</span></div><h3 class="v">Ultrassom à beira do leito</h3><div class="quando">Turma 2 <em>fevereiro · 2028</em></div></div></article>
+<article class="enc rv"><div class="ph"><img src="assets/encontros/aula-amamentacao.webp" alt="Turma em aula de amamentação, com o professor, o manequim de bebê e modelos de mama" width="800" height="640" loading="lazy" decoding="async"><span class="selo-vc esq" aria-label="Prática presencial"><span><i>Selo</i>Prática<br>presencial</span></span></div><div class="corpo"><div class="data"><b class="v">Setembro</b><span>Turma 1 · 2027</span></div><h3 class="v">Amamentação e lactação</h3><div class="quando">Turma 2 <em>março · 2028</em></div></div></article>
     </div>
     <div class="bls rv">
-      <span class="bonus">Combo</span>
+      <span class="bonus">Híbrido</span>
       <div>
-        <h3 class="v">Obstétrica + Práticas Avançadas</h3>
-        <p>Quem faz as duas pós sai com <strong>960 horas</strong> e <strong>duas certificações</strong>: Enfermagem Obstétrica (600h) e Práticas Avançadas em Enfermagem Obstétrica (360h).</p>
+        <h3 class="v">Pós em Práticas Avançadas em Enfermagem Obstétrica</h3>
+        <p><strong>Formação avançada com foco na assistência à gestante, ao parto e ao recém-nascido.</strong> Vivências práticas VIP em reanimação neonatal, amamentação, prematuridade e manejo da placenta. Desenvolva competências para uma atuação segura, humanizada e especializada.</p>
         <small>Ainda não fez a Pós em Enfermagem Obstétrica? Fale com um consultor ITH sobre a formação completa.</small>
       </div>
-      <div class="quando"><b>960<small style="font-size:.5em;text-transform:none">h</small></b>2 certificações</div>
+      <div class="quando"><b>360<small style="font-size:.5em;text-transform:none">h</small></b>de formação</div>
     </div>
   </div>
 </section>
@@ -722,6 +755,45 @@
   var rl=[].slice.call(document.querySelectorAll('[data-rola]')), tick=false;
   function rola(){ tick=false; var y=Math.min(scrollY,innerHeight*1.4); rl.forEach(function(el){ el.style.translate='0 '+(y*parseFloat(el.dataset.rola)).toFixed(1)+'px' }) }
   if(!red && rl.length){ addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(rola) } },{passive:true}); rola() }
+})();
+</script>
+<!-- cardiotocografia: bip do batimento cardíaco fetal (140 bpm), com o coração do mostrador piscando junto -->
+<style>
+  .monitor .som{ position:absolute; left:14px; top:12px; z-index:3; display:flex; align-items:center; gap:9px; padding:8px 13px 7px; border:1px solid rgba(122,47,224,.5); background:rgba(20,10,38,.88); color:#CBA6FF; font:500 10px/1 var(--txt); letter-spacing:.28em; text-transform:uppercase; cursor:pointer }
+  .monitor .som svg{ position:static; width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round }
+  .monitor .som .on{ display:none }
+  .monitor .som[aria-pressed="true"] .on{ display:inline }
+  .monitor .som[aria-pressed="true"] .off{ display:none }
+  .monitor .som:hover{ color:#fff; border-color:#A267FF }
+  .monitor.ctg.sinc .leitura:not(.toco-l) b::before{ animation:none; opacity:.35; transition:opacity .08s }
+  .monitor.ctg.sinc.bate .leitura:not(.toco-l) b::before{ opacity:1 }
+</style>
+<script>
+(function(){
+  var mon = document.querySelector('.monitor.ctg'); if(!mon) return;
+  var ctx = null, ligado = true, visivel = false, PER = 60000 / 140;
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'som'; btn.setAttribute('aria-pressed', 'false');
+  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg><span>Ouvir o BCF</span>';
+  mon.appendChild(btn);
+  function audio(){ if(!ctx){ try{ ctx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ return null; } } if(ctx.state === 'suspended') ctx.resume(); return ctx; }
+  function atualizaBtn(){ var on = ligado && ctx && ctx.state === 'running'; btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.querySelector('span').textContent = on ? 'Som ligado' : 'Ouvir o BCF'; }
+  btn.addEventListener('click', function(e){ e.stopPropagation(); if(!ctx || ctx.state !== 'running'){ ligado = true; audio(); } else { ligado = !ligado; } setTimeout(atualizaBtn, 80); });
+  function libera(e){ if(e && e.target && e.target.closest && e.target.closest('.monitor .som')) return; if(ligado && (!ctx || ctx.state !== 'running')){ audio(); setTimeout(atualizaBtn, 80); } }
+  // o som liga sozinho no primeiro toque ou clique em qualquer lugar da página (regra dos navegadores)
+  ['pointerdown','pointerup','click','touchend','keydown'].forEach(function(ev){ window.addEventListener(ev, libera, {passive:true, capture:true}); });
+  libera();
+  function bip(){
+    if(!ligado || !visivel || !ctx || ctx.state !== 'running') return;
+    var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+    o.type = 'sine'; o.frequency.value = 1046;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.1, t + .008); g.gain.setValueAtTime(.1, t + .055); g.gain.linearRampToValueAtTime(0, t + .08);
+    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + .1);
+  }
+  new IntersectionObserver(function(es){ visivel = es[0].isIntersecting; if(visivel) libera(); }, {threshold:.35}).observe(mon);
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  mon.classList.add('sinc');
+  setInterval(function(){ if(!visivel) return; mon.classList.add('bate'); bip(); setTimeout(function(){ mon.classList.remove('bate'); }, 120); }, PER);
 })();
 </script>
 </body>
