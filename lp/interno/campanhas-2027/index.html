@@ -60,11 +60,6 @@ nav a:hover{color:#fff}nav a[aria-current]{color:#fff;font-weight:600;border-col
 .l h3{font-size:24px;margin:2px 0 8px;letter-spacing:-.02em}
 .l .sl{font-size:18px;font-weight:500;line-height:1.35;color:var(--az);max-width:52ch;white-space:pre-line}
 .l p{max-width:66ch;white-space:pre-line}.l p+p{margin-top:8px}
-.no{color:var(--er);font-weight:500}
-.dec{border-top:1px solid var(--li);padding-top:16px;margin-top:30px}
-.dec h3{font-size:17px;letter-spacing:-.01em;margin-bottom:6px}
-.dec li{padding-left:20px;position:relative;max-width:68ch;margin-top:6px}
-.dec li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border:2px solid var(--er);border-radius:50%}
 footer{background:var(--ma);color:#DCE5FF;padding-block:28px;font-size:15px}
 @media(max-width:760px){
 .row{grid-template-columns:minmax(0,1fr);padding-top:8px}.row>span{padding:0}.row small{display:inline;margin-left:8px}
@@ -78,18 +73,18 @@ footer{background:var(--ma);color:#DCE5FF;padding-block:28px;font-size:15px}
 <nav aria-label="Meses"><div class="w" id="nav"></div></nav>
 <div id="ms"></div>
 </main>
-<footer><div class="w">Feito a partir da planilha “Calendário de Campanhas ITH 2027”. Algumas datas de início e fim foram estimadas na planilha: revise antes de divulgar.</div></footer>
+<footer><div class="w">Feito a partir da planilha “Calendário de Campanhas ITH 2027”.</div></footer>
 <script>{
 const M='Janeiro Fevereiro Março Abril Maio Junho Julho Agosto Setembro Outubro Novembro Dezembro'.split(' ');
 const slug=m=>M[m].toLowerCase().replace('ç','c');
 const D=(m,d)=>Date.UTC(2027,m-1,d)/864e5, Y0=D(1,1), dt=n=>new Date(n*864e5);
 const f=n=>{const x=dt(n);return String(x.getUTCDate()).padStart(2,'0')+'/'+String(x.getUTCMonth()+1).padStart(2,'0')};
 const per=c=>c.i===c.f?f(c.i):f(c.i)+' a '+f(c.f);
-const K={d:'Campanha com desconto',a:'Black só para alunos',s:'Lançamento ou semana temática',b:'Brinde ou benefício',x:'A definir'};
+const K={d:'Campanha com desconto',a:'Black só para alunos',s:'Lançamento ou semana temática',b:'Brinde ou benefício',x:'Em planejamento'};
 const C=[
 {n:'Virada ITH',k:'d',i:D(1,4),f:D(1,31),s:'2027 no calendário. 2026 no preço.',o:'Campanha com desconto: manter a tabela de 2026.'},
 {n:'Jaleco não é fantasia',k:'b',i:D(2,1),f:D(2,28),s:'Fantasia você escolhe. Competência você constrói.',o:'Ganhe um jaleco ITH.'},
-{n:'ITH Educação',k:'s',i:D(3,1),f:D(3,31),s:'SAÚDE não é só uma área.\nÉ A NOSSA.',o:'Semana do consumidor ITH, de 15 a 21/03: 22% off em todas as pós híbridas.',p:'Pós-graduação para profissionais da saúde.'},
+{n:'ITH Educação',k:'s',i:D(3,1),f:D(3,31),s:'SAÚDE não é só uma área.\nÉ A NOSSA.',o:'Semana do consumidor ITH, de 15 a 21/03, nas pós híbridas.',p:'Pós-graduação para profissionais da saúde.'},
 {n:'Health Medical',k:'s',i:D(3,1),f:D(3,31),s:'Para médicos que questionam o óbvio. Evidência científica. Raciocínio clínico. Prática médica avançada.',o:'Membership Card (na caixa): cartão personalizado com o nome do médico e a identificação da turma inaugural. Carta de boas-vindas assinada pela direção.',p:'Pós-graduação e educação médica. @institutohealth.medical'},
 {n:'PÓS + 1',k:'b',i:D(4,1),f:D(4,30),s:'Depois do Diploma, vem a PÓS.\nSua formação não terminou. Sua PÓS continua na ITH.',o:'Teste A/B da oferta:\n“Matricule-se na Pós. O próximo curso é por nossa conta.”\n“Mais formação. Sem pagar a mais.”'},
 {n:'Mês da Enfermagem',k:'d',i:D(5,1),f:D(5,31)},
@@ -102,21 +97,13 @@ const C=[
 {n:'Últimos dias – preço 2027',k:'d',i:D(12,1),f:D(12,31)}];
 const A=[
 {n:'Imersão ITH',h:'Online',m:1},
-{n:'Semana do consumidor ITH',h:'Ação de campanha',m:2,i:D(3,15),f:D(3,21),o:'Nossa especialidade é a sua. 22% off em todas as pós híbridas.'},
+{n:'Semana do consumidor ITH',h:'Ação de campanha',m:2,i:D(3,15),f:D(3,21),o:'Nossa especialidade é a sua. Para as pós híbridas.'},
 {n:'1º de abril',h:'Ação de campanha',m:3,i:D(4,1),f:D(4,1),o:'“Depois de formado, não preciso mais estudar.😉”'},
 {n:'Imersão ITH',h:'Online',m:5},
 {n:'Imersão ITH',h:'Online',m:7,o:'Em conjunto com a campanha de início do 2º semestre.'},
 {n:'Jornada ITH',h:'Presencial',m:7,o:'Em conjunto com a campanha e a Imersão ITH.'},
 {n:'Imersão ITH',h:'Online',m:8}];
-const im='A imersão foi anotada como “sem campanha de vendas no mês”, mas há campanha o mês inteiro. Manter as duas?';
-const P={1:[im],2:['Escolher o perfil do Instagram: @ith_oficial ou @ith.educação.','A nota da Health Medical fala em 25 dias; as datas somam 31. Confirmar início e fim.'],
-3:['“PÓS + 1” é um nome provisório, tirado do benefício.','O texto original ia até 31/04, data que não existe. Confirmar o fim em 30/04.'],
-4:['A nota da campanha fala em 20 dias; as datas somam 31. Confirmar início e fim.'],5:[im],
-7:['31/08 ficou sem campanha. Confirmar se o fim é mesmo dia 30.'],
-8:[im,'O fim estava como 31/09, data que não existe. Aqui está 30/09. Confirmar.'],
-9:['Não há campanha de 01 a 17/10. A pausa é intencional?'],
-10:['Black dos Alunos e Super Black ficam juntas no ar o mês inteiro. Como separar a oferta de aluno da oferta de público novo?']};
-const on=n=>C.filter(c=>c.i<=n&&c.f>=n), nm=c=>c.n||'Campanha sem nome';
+const on=n=>C.filter(c=>c.i<=n&&c.f>=n), nm=c=>c.n||'Campanha de '+M[dt(c.i).getUTCMonth()].toLowerCase();
 const $=i=>document.getElementById(i), pc=n=>(n/365*100).toFixed(3)+'%';
 const days=[...Array(365)].map((_,i)=>on(Y0+i).length), com=days.filter(x=>x).length;
 const now=new Date(), T=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5;
@@ -136,8 +123,6 @@ $('g').innerHTML=`<div class="row hd"><span></span><div class="t">${M.map((x,m)=
 $('k').innerHTML=[...Object.entries(K),['e','Ação com data'],['q','Mês previsto, sem dia'],['g','Sem campanha']].map(([k,t])=>`<li><i class="${k}"></i>${t}</li>`).join('');
 // meses
 $('nav').innerHTML=M.map((x,m)=>`<a href="#${slug(m)}" aria-label="${x}">${x.slice(0,3)}</a>`).join('');
-const falta=c=>[!c.n&&'nome',!c.s&&'slogan',!c.o&&'oferta'].filter(Boolean);
-const lista=a=>a.length>1?a.slice(0,-1).join(', ')+' e '+a.at(-1):a[0];
 $('ms').innerHTML=M.map((x,m)=>{
  const [a,z]=dm(m), cs=C.filter(c=>c.i<=z&&c.f>=a), as=A.filter(e=>e.m===m), n=z-a+1;
  const k=days.slice(a-Y0,z-Y0+1), liv=k.filter(v=>!v).length, dup=k.filter(v=>v>1).length;
@@ -146,10 +131,10 @@ $('ms').innerHTML=M.map((x,m)=>{
   const st=two?' style="background:linear-gradient(135deg,var(--ve) 50%,var(--az) 50%);color:var(--ma)"':'';
   return `<i class="${o.length?o[0].k:'g'}${ev}"${st}>${two?`<b style="background:#fff;border-radius:5px;padding:0 3px;line-height:1.25">${j+1}</b>`:j+1}</i>`}).join('');
  const li=[...cs.map(c=>({o:c.i<a?a-1:c.i,h:`<i class="${c.k}"></i><p class="dt">${per(c)} · ${K[c.k]}${c.i<a?' · continua de '+M[mo(c.i)].toLowerCase():''}</p><h3>${nm(c)}</h3>`
-  +(c.i<a?'':(c.p?`<p>${c.p}</p>`:'')+(c.s?`<p class="sl">${c.s}</p>`:'')+(c.o?`<p>${c.o}</p>`:'')+(falta(c).length?`<p class="no">Falta definir: ${lista(falta(c))}.</p>`:''))})),
+  +(c.i<a?'':(c.p?`<p>${c.p}</p>`:'')+(c.s?`<p class="sl">${c.s}</p>`:'')+(c.o?`<p>${c.o}</p>`:''))})),
   ...as.map(e=>({o:e.i?e.i+.5:1e9,h:`<i class="${e.i?'e':'q'}"></i><p class="dt">${e.i?per(e):'Dia a definir'} · ${e.h}</p><h3>${e.n}</h3>${e.o?`<p>${e.o}</p>`:''}`}))].sort((p,q)=>p.o-q.o);
  const nota=[n-liv+' dias com campanha',liv&&liv+(liv>1?' livres':' livre'),dup&&'duas ao mesmo tempo'].filter(Boolean).join(', ');
- return `<section class="m" id="${slug(m)}"><div class="w"><div><h2>${x}</h2><p class="n">${nota}</p><div class="c">${cal}</div></div><div><ol class="l">${li.map(e=>`<li>${e.h}</li>`).join('')}</ol>${P[m]?`<div class="dec"><h3>A decidir</h3><ul>${P[m].map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}</div></div></section>`}).join('');
+ return `<section class="m" id="${slug(m)}"><div class="w"><div><h2>${x}</h2><p class="n">${nota}</p><div class="c">${cal}</div></div><div><ol class="l">${li.map(e=>`<li>${e.h}</li>`).join('')}</ol></div></div></section>`}).join('');
 // mes atual no menu
 const ln=[...$('nav').children], io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
  ln.forEach(l=>l.removeAttribute('aria-current'));const l=ln.find(l=>l.hash==='#'+e.target.id);l.setAttribute('aria-current','true');
