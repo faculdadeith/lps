@@ -29,7 +29,7 @@ a.row:hover{background:var(--ne)}
 .row small{display:block;font-size:13px;color:var(--tx);font-weight:500;line-height:1.3}
 .row>span{padding:5px 12px 5px 0;font-weight:600;line-height:1.25}
 .t{position:relative;align-self:stretch;min-height:44px;background:var(--gr)}
-.t i{position:absolute;top:9px;bottom:9px;border-radius:7px;min-width:7px}
+.t i{position:absolute;top:calc(50% - 14px);height:28px;border-radius:7px;min-width:7px}
 .hd{border:0;min-height:36px;position:sticky;top:0;background:#fff;z-index:2}
 .hd .t{display:grid;grid-template-columns:31fr 28fr 31fr 30fr 31fr 30fr 31fr 31fr 30fr 31fr 30fr 31fr;background:none;min-height:36px}
 .hd a{font-weight:600;color:var(--az);display:grid;place-items:center;font-size:15px}
@@ -62,8 +62,8 @@ nav a:hover{color:#fff}nav a[aria-current]{color:#fff;font-weight:600;border-col
 .l p{max-width:66ch;white-space:pre-line}.l p+p{margin-top:8px}
 footer{background:var(--ma);color:#DCE5FF;padding-block:28px;font-size:15px}
 @media(max-width:760px){
-.row{grid-template-columns:minmax(0,1fr);padding-top:8px}.row>span{padding:0}.row small{display:inline;margin-left:8px}
-.t{min-height:30px}.t i{top:5px;bottom:7px}.hd{padding:0}.hd>span{display:none}.hd a{font-size:13px}
+.row{grid-template-columns:minmax(0,1fr);padding-top:8px}.row>span{padding:0}.row small{display:inline-block;margin-left:8px;white-space:nowrap}
+.t{min-height:30px}.t i{top:5px;height:18px}.hd{padding:0}.hd>span{display:none}.hd a{font-size:13px}
 .m>div{grid-template-columns:minmax(0,1fr)}.c{max-width:340px}.l{padding-left:22px;margin-left:8px}.l>li>i{left:-33px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
@@ -82,24 +82,26 @@ const f=n=>{const x=dt(n);return String(x.getUTCDate()).padStart(2,'0')+'/'+Stri
 const per=c=>c.i===c.f?f(c.i):f(c.i)+' a '+f(c.f);
 const K={d:'Campanha com desconto',a:'Black só para alunos',s:'Lançamento ou semana temática',b:'Brinde ou benefício',x:'Em planejamento'};
 const C=[
-{n:'Virada ITH',k:'d',i:D(1,4),f:D(1,31),s:'2027 no calendário. 2026 no preço.',o:'Campanha com desconto: manter a tabela de 2026.'},
+{n:'Virada ITH',k:'d',i:D(1,4),f:D(1,31),s:'2027 no calendário. 2026 no preço.',o:'Manter a tabela de 2026.'},
 {n:'Jaleco não é fantasia',k:'b',i:D(2,1),f:D(2,28),s:'Fantasia você escolhe. Competência você constrói.',o:'Ganhe um jaleco ITH.'},
-{n:'ITH Educação',k:'s',i:D(3,1),f:D(3,31),s:'SAÚDE não é só uma área.\nÉ A NOSSA.',o:'Semana do consumidor ITH, de 15 a 21/03, nas pós híbridas.',p:'Pós-graduação para profissionais da saúde.'},
+{n:'SAÚDE não é só uma área. É A NOSSA.',k:'s',i:D(3,1),f:D(3,31),s:'Pós em saúde. Nada raso.',o:'Semana do consumidor ITH, de 15 a 21/03, nas pós híbridas.',p:'ITH Educação. Pós-graduação para profissionais da saúde.'},
 {n:'Health Medical',k:'s',i:D(3,1),f:D(3,31),s:'Para médicos que questionam o óbvio. Evidência científica. Raciocínio clínico. Prática médica avançada.',o:'Membership Card (na caixa): cartão personalizado com o nome do médico e a identificação da turma inaugural. Carta de boas-vindas assinada pela direção.',p:'Pós-graduação e educação médica. @institutohealth.medical'},
-{n:'PÓS + 1',k:'b',i:D(4,1),f:D(4,30),s:'Depois do Diploma, vem a PÓS.\nSua formação não terminou. Sua PÓS continua na ITH.',o:'Teste A/B da oferta:\n“Matricule-se na Pós. O próximo curso é por nossa conta.”\n“Mais formação. Sem pagar a mais.”'},
-{n:'Mês da Enfermagem',k:'d',i:D(5,1),f:D(5,31)},
-{n:'',k:'x',i:D(6,1),f:D(6,30)},
-{n:'Aniversário ITH',k:'d',i:D(7,1),f:D(7,31)},
-{n:'Início do 2º semestre',k:'d',i:D(8,1),f:D(8,30)},
+{n:'PÓS + 1',k:'b',i:D(4,1),f:D(4,30),s:'Mais formação. Sem pagar a mais.\nPós em saúde. Nada raso.',o:'De 02 a 30/04: um curso completo de aperfeiçoamento, com certificado de 120 horas, junto com a pós.'},
+{n:'Você faz a saúde. A ITH valoriza você.',k:'d',i:D(5,1),f:D(5,31),s:'Pós em saúde. Nada raso.',o:'Condição especial na matrícula de todas as pós, mais uma caneca de café. Durante todo o mês de maio.'},
+{n:'Metade do ano. E a sua meta?',k:'b',i:D(6,1),f:D(6,30),s:'Tire sua pós do papel.',o:'Matricule-se e concorra a um iPhone 17. Condições de acordo com o regulamento da campanha.'},
+{n:'Aniversário ITH: 12 anos',k:'b',i:D(7,1),f:D(7,31),s:'A ITH faz 12. Você faz 2.\nFaça uma pós. Escolha outra por nossa conta.',o:'Matricule-se e ganhe uma pós ou MBA 100% EAD de presente. Ver condições da campanha.\nMensagem institucional: “A ITH faz 12 anos. Mas essa história também é sua.”\nPós em saúde. Nada raso.'},
+{n:'',k:'x',i:D(8,1),f:D(8,30)},
 {n:'',k:'x',i:D(9,1),f:D(9,30)},
-{n:'Black dos Alunos',k:'a',i:D(10,18),f:D(11,30)},
+{n:'Black dos Alunos',k:'a',i:D(10,18),f:D(11,30),o:'Condição para a 2ª formação, só para alunos.'},
 {n:'Super Black',k:'d',i:D(11,1),f:D(11,30)},
 {n:'Últimos dias – preço 2027',k:'d',i:D(12,1),f:D(12,31)}];
 const A=[
 {n:'Imersão ITH',h:'Online',m:1},
 {n:'Semana do consumidor ITH',h:'Ação de campanha',m:2,i:D(3,15),f:D(3,21),o:'Nossa especialidade é a sua. Para as pós híbridas.'},
-{n:'1º de abril',h:'Ação de campanha',m:3,i:D(4,1),f:D(4,1),o:'“Depois de formado, não preciso mais estudar.😉”'},
+{n:'1º de abril',h:'Ação de campanha',m:3,i:D(4,1),f:D(4,1),o:'“Depois de formado, não preciso mais estudar.” 😉\nMentira, né? Depois do Diploma, vem a PÓS.'},
+{n:'Semana da Enfermagem',h:'Ação de campanha',m:4,i:D(5,10),f:D(5,16),o:'Condição especial na matrícula, mais um kit presente exclusivo para enfermeiros: carimbo de bolso e caneca de café.'},
 {n:'Imersão ITH',h:'Online',m:5},
+{n:'ITH Experience, edição 12 anos',h:'Evento presencial e ao vivo',m:6,i:D(7,31),f:D(7,31),o:'Para quem escolheu não ser raso.\nSem custo para quem se matricular no período.'},
 {n:'Imersão ITH',h:'Online',m:7,o:'Em conjunto com a campanha de início do 2º semestre.'},
 {n:'Jornada ITH',h:'Presencial',m:7,o:'Em conjunto com a campanha e a Imersão ITH.'},
 {n:'Imersão ITH',h:'Online',m:8}];
