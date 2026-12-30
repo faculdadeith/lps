@@ -1086,7 +1086,9 @@
 
 
   // ===== Captura de lead (sem checkout: o comercial entra em contato) =====
-  var LEAD_WEBHOOK = 'https://hook.us1.make.com/tdy8fmpm4y828imcd65q7ghh9sr6e56u'; // Make: grava o lead na planilha (Nome, Contato, E-mail, Data, UTM, Curso, Formação)
+  var LEAD_WEBHOOK = 'https://leads.ith.edu.br/api/entrada/ulzagwjfqxzzk1lluhqlzogwgzjb6np2vy8m53tq'; // Make: grava o lead na planilha (Nome, Contato, E-mail, Data, UTM, Curso, Formação)
+  var ITH_RESERVA = {"https://leads.ith.edu.br/api/entrada/ulzagwjfqxzzk1lluhqlzogwgzjb6np2vy8m53tq":"https://hook.us1.make.com/tdy8fmpm4y828imcd65q7ghh9sr6e56u"};
+  var ithEnvia = function(u,d){ var o={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),keepalive:true}, r=ITH_RESERVA[u]; if(!r) return fetch(u,o); var c=window.AbortController?new AbortController():null, t=c?setTimeout(function(){ c.abort(); },8000):0; if(c) o.signal=c.signal; return fetch(u,o).then(function(x){ clearTimeout(t); if(!x.ok) throw 0; return x; }).catch(function(){ clearTimeout(t); delete o.signal; return fetch(r,o); }); };
   (function(){
     var modal=document.getElementById('leadModal'), form=document.getElementById('leadForm'), err=document.getElementById('leadErr'), btn=document.getElementById('leadSubmit');
     if(!modal||!form) return;
@@ -1161,7 +1163,7 @@
       setTimeout(finish, 2500); // não deixa o lead esperando se o webhook demorar
       try{
         if(LEAD_WEBHOOK.indexOf('http')===0){
-          fetch(LEAD_WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true}).then(finish,finish);
+          ithEnvia(LEAD_WEBHOOK,data).then(finish,finish);
         } else { finish(); }
       }catch(e){ finish(); }
     });

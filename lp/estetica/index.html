@@ -1031,7 +1031,9 @@
 
   // ===== Lead capture modal =====
   // Cole a URL do seu webhook (Make/Kommo/CRM) para receber os leads automaticamente:
-  const LEAD_ENDPOINT = 'https://hook.us1.make.com/vn3crfr2pfn93xermhld42w6ikqll33z';
+  const LEAD_ENDPOINT = 'https://leads.ith.edu.br/api/entrada/omjk0m4lnw0wxryedy5vzkffaax7mn6ve9inqyey';
+  var ITH_RESERVA = {"https://leads.ith.edu.br/api/entrada/omjk0m4lnw0wxryedy5vzkffaax7mn6ve9inqyey":"https://hook.us1.make.com/vn3crfr2pfn93xermhld42w6ikqll33z"};
+  var ithEnvia = function(u,d){ var o={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),keepalive:true}, r=ITH_RESERVA[u]; if(!r) return fetch(u,o); var c=window.AbortController?new AbortController():null, t=c?setTimeout(function(){ c.abort(); },8000):0; if(c) o.signal=c.signal; return fetch(u,o).then(function(x){ clearTimeout(t); if(!x.ok) throw 0; return x; }).catch(function(){ clearTimeout(t); delete o.signal; return fetch(r,o); }); };
   const leadModal = document.querySelector('#leadModal');
   const leadForm  = document.querySelector('#leadForm');
   if(leadModal && leadForm){
@@ -1098,7 +1100,7 @@
       data.event_id=eid; data.fbp=fbp; data.fbc=fbc;
       try{ fetch('https://hook.us1.make.com/yabxmw8lthi8t4a8atupji6ex8mnc0f4',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({event_id:eid,email:data.email,celular:data.celular,fbp:fbp,fbc:fbc,user_agent:navigator.userAgent,url:location.href.split('?')[0],curso:'Pós-Graduação em Estética Avançada'})}).catch(function(){}); }catch(err){}
       const btn = leadForm.querySelector('.lead-submit'); btn.disabled = true; btn.textContent = 'Enviando...';
-      try{ if(LEAD_ENDPOINT){ await fetch(LEAD_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)}); } }catch(err){}
+      try{ if(LEAD_ENDPOINT){ await ithEnvia(LEAD_ENDPOINT, data); } }catch(err){}
       try{ const arr = JSON.parse(localStorage.getItem('ith_leads')||'[]'); arr.push({...data, ts:Date.now()}); localStorage.setItem('ith_leads', JSON.stringify(arr)); }catch(err){}
       if(window.dataLayer) window.dataLayer.push({event:'lead_submit'});
       if(window.fbq) (fbq('track', 'Lead', { content_name:'Pós-Graduação em Estética Avançada', content_category:data.formacao }, { eventID: eid }), fbq('track', 'CompleteRegistration', { content_name:'Pós-Graduação em Estética Avançada', content_category:data.formacao }, { eventID: eid }));

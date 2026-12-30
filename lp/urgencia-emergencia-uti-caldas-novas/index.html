@@ -1134,7 +1134,9 @@
   var item = {currency:'BRL', value:13499.70, items:[{item_id:'52224', item_name:'Pós-Graduação em Urgência e Emergência + UTI', price:13499.70, quantity:1}]};
 
   // ===== Captura de lead (sem checkout) =====
-  var LEAD_WEBHOOK = 'https://hook.us1.make.com/x9fckmioiupn2b17iwde65hgy7nafqn7'; // URL do webhook (Make) que manda o lead ao Eduq; vazio = não envia
+  var LEAD_WEBHOOK = 'https://leads.ith.edu.br/api/entrada/b89jambyj6w1jlep3krejanhj0bdvasghoidl3v4'; // URL do webhook (Make) que manda o lead ao Eduq; vazio = não envia
+  var ITH_RESERVA = {"https://leads.ith.edu.br/api/entrada/b89jambyj6w1jlep3krejanhj0bdvasghoidl3v4":"https://hook.us1.make.com/x9fckmioiupn2b17iwde65hgy7nafqn7"};
+  var ithEnvia = function(u,d){ var o={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),keepalive:true}, r=ITH_RESERVA[u]; if(!r) return fetch(u,o); var c=window.AbortController?new AbortController():null, t=c?setTimeout(function(){ c.abort(); },8000):0; if(c) o.signal=c.signal; return fetch(u,o).then(function(x){ clearTimeout(t); if(!x.ok) throw 0; return x; }).catch(function(){ clearTimeout(t); delete o.signal; return fetch(r,o); }); };
   (function(){
     var params=new URLSearchParams(window.location.search);
     function utm(k){ return params.get(k)||''; }
@@ -1186,7 +1188,7 @@
         try{ if(window.fbq) (fbq('track','Lead',{content_name:data.curso},{eventID:eid}), fbq('track','CompleteRegistration',{content_name:data.curso},{eventID:eid})); }catch(e){}
         var done=function(){ form.hidden=true; ok.hidden=false; ok.scrollIntoView({behavior:'smooth',block:'center'}); };
         try{
-          if(LEAD_WEBHOOK.indexOf('http')===0){ fetch(LEAD_WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true}).then(done,done); }
+          if(LEAD_WEBHOOK.indexOf('http')===0){ ithEnvia(LEAD_WEBHOOK,data).then(done,done); }
           else { done(); }
         }catch(e){ done(); }
       });

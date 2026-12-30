@@ -365,7 +365,9 @@
     lucide.createIcons();
 
     // Webhook Make.com — recebe os dados de captura do lead.
-    const WEBHOOK_URL = 'https://hook.us1.make.com/tyjbwhizkjoi88shm7cy16oc1j36v9aw';
+    const WEBHOOK_URL = 'https://leads.ith.edu.br/api/entrada/zgff31grv0v7rrnva5dogzansfd2ui7fbrml8zbr';
+    var ITH_RESERVA = {"https://leads.ith.edu.br/api/entrada/zgff31grv0v7rrnva5dogzansfd2ui7fbrml8zbr":"https://hook.us1.make.com/tyjbwhizkjoi88shm7cy16oc1j36v9aw"};
+    var ithEnvia = function(u,d){ var o={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),keepalive:true}, r=ITH_RESERVA[u]; if(!r) return fetch(u,o); var c=window.AbortController?new AbortController():null, t=c?setTimeout(function(){ c.abort(); },8000):0; if(c) o.signal=c.signal; return fetch(u,o).then(function(x){ clearTimeout(t); if(!x.ok) throw 0; return x; }).catch(function(){ clearTimeout(t); delete o.signal; return fetch(r,o); }); };
 
     // Discurso personalizado por objetivo — argumentos reais da página da Pós em Urgência, Emergência e UTI.
     const OBJETIVOS = {
@@ -665,11 +667,7 @@
       };
       try {
         if (WEBHOOK_URL) {
-          await fetch(WEBHOOK_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
+          await ithEnvia(WEBHOOK_URL, payload);
         } else {
           console.log('Lead (configure WEBHOOK_URL):', payload);
         }

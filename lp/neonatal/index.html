@@ -2843,7 +2843,9 @@
 
             // ===== Lead capture modal =====
             // Cole a URL do seu webhook (Make/Kommo/CRM) para receber os leads automaticamente:
-            const LEAD_ENDPOINT = 'https://hook.us1.make.com/p8nfi9w3iqlr30sys2md2on963lag4da';
+            const LEAD_ENDPOINT = 'https://leads.ith.edu.br/api/entrada/tcnqcvxelle9ocdcjqjpq7hfszxvzlhxczz5gpln';
+            var ITH_RESERVA = {"https://leads.ith.edu.br/api/entrada/tcnqcvxelle9ocdcjqjpq7hfszxvzlhxczz5gpln":"https://hook.us1.make.com/p8nfi9w3iqlr30sys2md2on963lag4da"};
+            var ithEnvia = function(u,d){ var o={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),keepalive:true}, r=ITH_RESERVA[u]; if(!r) return fetch(u,o); var c=window.AbortController?new AbortController():null, t=c?setTimeout(function(){ c.abort(); },8000):0; if(c) o.signal=c.signal; return fetch(u,o).then(function(x){ clearTimeout(t); if(!x.ok) throw 0; return x; }).catch(function(){ clearTimeout(t); delete o.signal; return fetch(r,o); }); };
             const leadModal = document.querySelector('#leadModal');
             const leadForm = document.querySelector('#leadForm');
             if (leadModal && leadForm) {
@@ -2948,13 +2950,7 @@
                     btn.textContent = 'Enviando...';
                     try {
                         if (LEAD_ENDPOINT) {
-                            await fetch(LEAD_ENDPOINT, {
-                                method: 'POST',
-                                headers: {
-                                    'Content-Type': 'application/json'
-                                },
-                                body: JSON.stringify(data)
-                            });
+                            await ithEnvia(LEAD_ENDPOINT, data);
                         }
                     } catch (err) {}
                     try {

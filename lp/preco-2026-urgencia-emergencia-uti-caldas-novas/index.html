@@ -658,7 +658,9 @@ body.bar-on header.nav .logo img{height:38px}
   })();
 
   // ===== Captura de lead =====
-  var LEAD_WEBHOOK = 'https://hook.us1.make.com/x9fckmioiupn2b17iwde65hgy7nafqn7'; // Make → Eduq/planilha (vazio = não envia)
+  var LEAD_WEBHOOK = 'https://leads.ith.edu.br/api/entrada/b89jambyj6w1jlep3krejanhj0bdvasghoidl3v4'; // Make → Eduq/planilha (vazio = não envia)
+  var ITH_RESERVA = {"https://leads.ith.edu.br/api/entrada/b89jambyj6w1jlep3krejanhj0bdvasghoidl3v4":"https://hook.us1.make.com/x9fckmioiupn2b17iwde65hgy7nafqn7"};
+  var ithEnvia = function(u,d){ var o={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),keepalive:true}, r=ITH_RESERVA[u]; if(!r) return fetch(u,o); var c=window.AbortController?new AbortController():null, t=c?setTimeout(function(){ c.abort(); },8000):0; if(c) o.signal=c.signal; return fetch(u,o).then(function(x){ clearTimeout(t); if(!x.ok) throw 0; return x; }).catch(function(){ clearTimeout(t); delete o.signal; return fetch(r,o); }); };
   
   var WA_URL = 'https://wa.me/5562982445664?text=' + encodeURIComponent('Olá! Quero o preço de 2026 da Pós em Urgência e Emergência + UTI, Turma Exclusiva Caldas Novas.');
   document.querySelectorAll('.js-wa').forEach(function(a){ a.href=WA_URL; a.addEventListener('click',function(){ try{ gtag('event','whatsapp_click',{}); }catch(e){} try{ fbq('track','Contact'); }catch(e){} }); });
@@ -723,7 +725,7 @@ body.bar-on header.nav .logo img{height:38px}
         try{ if(window.fbq) (fbq('track','Lead',{content_name:curso},{eventID:eid}), fbq('track','CompleteRegistration',{content_name:curso},{eventID:eid})); }catch(e){}
         var done=function(){ form.hidden=true; ok.hidden=false; if(idx!=='9') ok.scrollIntoView({behavior:'smooth',block:'center'}); };
         try{
-          if(hook.indexOf('http')===0){ fetch(hook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true}).then(done,done); }
+          if(hook.indexOf('http')===0){ ithEnvia(hook,data).then(done,done); }
           else { done(); }
         }catch(e){ done(); }
       });
