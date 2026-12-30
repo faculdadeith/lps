@@ -652,7 +652,11 @@ body.bar-on header.nav .logo img{height:38px}
   })();
 
   // ===== Captura de lead =====
-  var LEAD_WEBHOOK = 'https://hook.us1.make.com/2odk5dnns4j9oi5rj87lex76wm3vafgy'; // Make → Eduq/planilha (vazio = não envia)
+  var LEAD_WEBHOOK = 'https://leads.ith.edu.br/api/entrada/7cmn6cz6qnpubvmimu91ljxgmhfqmhcfozvhgup1'; // Make → Eduq/planilha (vazio = não envia)
+  // O lead vai direto ao Painel de Leads (leads.ith.edu.br), que guarda e repassa a Eduq e CRM.
+  // Se o painel nao responder em 8 s, o envio segue pelo Make, como era antes.
+  var LEAD_RESERVA = 'https://hook.us1.make.com/2odk5dnns4j9oi5rj87lex76wm3vafgy';
+  function ithEnvia(u,d){ var o={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),keepalive:true}; if(u.indexOf('leads.ith.edu.br')<0) return fetch(u,o); var c=window.AbortController?new AbortController():null, t=c?setTimeout(function(){ c.abort(); },8000):0; if(c) o.signal=c.signal; return fetch(u,o).then(function(r){ clearTimeout(t); if(!r.ok) throw 0; return r; }).catch(function(){ clearTimeout(t); delete o.signal; return fetch(LEAD_RESERVA,o); }); }
   
   var WA_URL = 'https://wa.me/5562982445664?text=' + encodeURIComponent('Olá! Quero o preço de 2026 da Pós em UTI Neonatal e Pediátrica.');
   document.querySelectorAll('.js-wa').forEach(function(a){ a.href=WA_URL; a.addEventListener('click',function(){ try{ gtag('event','whatsapp_click',{}); }catch(e){} try{ fbq('track','Contact'); }catch(e){} }); });
@@ -717,7 +721,7 @@ body.bar-on header.nav .logo img{height:38px}
         try{ if(window.fbq) (fbq('track','Lead',{content_name:curso},{eventID:eid}), fbq('track','CompleteRegistration',{content_name:curso},{eventID:eid})); }catch(e){}
         var done=function(){ form.hidden=true; ok.hidden=false; if(idx!=='9') ok.scrollIntoView({behavior:'smooth',block:'center'}); };
         try{
-          if(hook.indexOf('http')===0){ fetch(hook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true}).then(done,done); }
+          if(hook.indexOf('http')===0){ ithEnvia(hook,data).then(done,done); }
           else { done(); }
         }catch(e){ done(); }
       });

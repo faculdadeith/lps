@@ -1151,7 +1151,11 @@
   // ===== Captura de lead (sem checkout) =====
   // ATENCAO: enquanto LEAD_WEBHOOK estiver vazio, o lead NAO e' enviado a lugar nenhum.
   // Esta pagina e' 100% captura: sem esta URL ela nao entrega nada. Cole aqui o webhook do Make/CRM.
-  var LEAD_WEBHOOK = 'https://hook.us1.make.com/2odk5dnns4j9oi5rj87lex76wm3vafgy';
+  var LEAD_WEBHOOK = 'https://leads.ith.edu.br/api/entrada/7cmn6cz6qnpubvmimu91ljxgmhfqmhcfozvhgup1';
+  // O lead vai direto ao Painel de Leads (leads.ith.edu.br), que guarda e repassa a Eduq e CRM.
+  // Se o painel nao responder em 8 s, o envio segue pelo Make, como era antes.
+  var LEAD_RESERVA = 'https://hook.us1.make.com/2odk5dnns4j9oi5rj87lex76wm3vafgy';
+  function ithEnvia(u,d){ var o={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),keepalive:true}; if(u.indexOf('leads.ith.edu.br')<0) return fetch(u,o); var c=window.AbortController?new AbortController():null, t=c?setTimeout(function(){ c.abort(); },8000):0; if(c) o.signal=c.signal; return fetch(u,o).then(function(r){ clearTimeout(t); if(!r.ok) throw 0; return r; }).catch(function(){ clearTimeout(t); delete o.signal; return fetch(LEAD_RESERVA,o); }); }
   (function(){
     var params=new URLSearchParams(window.location.search);
     function utm(k){ return params.get(k)||''; }
@@ -1203,7 +1207,7 @@
         try{ if(window.fbq) (fbq('track','Lead',{content_name:data.curso},{eventID:eid}), fbq('track','CompleteRegistration',{content_name:data.curso},{eventID:eid})); }catch(e){}
         var done=function(){ form.hidden=true; ok.hidden=false; ok.scrollIntoView({behavior:'smooth',block:'center'}); };
         try{
-          if(LEAD_WEBHOOK.indexOf('http')===0){ fetch(LEAD_WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true}).then(done,done); }
+          if(LEAD_WEBHOOK.indexOf('http')===0){ ithEnvia(LEAD_WEBHOOK,data).then(done,done); }
           else { console.warn('[ITH] LEAD_WEBHOOK vazio: o lead NAO foi enviado.', data); done(); }
         }catch(e){ done(); }
       });

@@ -662,7 +662,11 @@ body.bar-on header.nav .logo img{height:38px}
 
   // ===== Captura de lead =====
   var LEAD_WEBHOOK = ''; // Make → Eduq/planilha (vazio = não envia)
-  var COURSES={"urgencia-emergencia-uti": {"curso": "Pós-Graduação em Urgência e Emergência + UTI - Híbrido", "hook": "https://hook.us1.make.com/x9fckmioiupn2b17iwde65hgy7nafqn7", "tipo": "hib", "nome": "Urgência e Emergência + UTI", "aw": "UvezCK6asoMcEL6F894-"}, "uti-neonatal-pediatrica": {"curso": "Pós-Graduação em UTI Neonatal e Pediátrica - Híbrido", "hook": "https://hook.us1.make.com/2odk5dnns4j9oi5rj87lex76wm3vafgy", "tipo": "hib", "nome": "UTI Neonatal e Pediátrica", "aw": "Zz2ECOKq2fMbEL6F894-"}, "estetica": {"curso": "Pós em Saúde Estética Avançada - Híbrido", "hook": "https://hook.us1.make.com/2odk5dnns4j9oi5rj87lex76wm3vafgy", "tipo": "hib", "nome": "Saúde Estética Avançada", "aw": "Q5T7CNrPluwbEL6F894-"}, "enfermagem-obstetrica": {"curso": "Pós-Graduação em Enfermagem Obstétrica - Híbrido", "hook": "https://hook.us1.make.com/sig9cq4yuvmk1zuwrg4khvqno07gtgw5", "tipo": "hib", "nome": "Enfermagem Obstétrica", "aw": "DYFoCNe5-OsbEL6F894-"}};
+  // O lead vai direto ao Painel de Leads (leads.ith.edu.br), que guarda e repassa a Eduq e CRM.
+  // Se o painel nao responder em 8 s, o envio segue pelo Make, como era antes.
+  var LEAD_RESERVA = 'https://hook.us1.make.com/2odk5dnns4j9oi5rj87lex76wm3vafgy';
+  function ithEnvia(u,d){ var o={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),keepalive:true}; if(u.indexOf('leads.ith.edu.br')<0) return fetch(u,o); var c=window.AbortController?new AbortController():null, t=c?setTimeout(function(){ c.abort(); },8000):0; if(c) o.signal=c.signal; return fetch(u,o).then(function(r){ clearTimeout(t); if(!r.ok) throw 0; return r; }).catch(function(){ clearTimeout(t); delete o.signal; return fetch(LEAD_RESERVA,o); }); }
+  var COURSES={"urgencia-emergencia-uti": {"curso": "Pós-Graduação em Urgência e Emergência + UTI - Híbrido", "hook": "https://hook.us1.make.com/x9fckmioiupn2b17iwde65hgy7nafqn7", "tipo": "hib", "nome": "Urgência e Emergência + UTI", "aw": "UvezCK6asoMcEL6F894-"}, "uti-neonatal-pediatrica": {"curso": "Pós-Graduação em UTI Neonatal e Pediátrica - Híbrido", "hook": "https://leads.ith.edu.br/api/entrada/7cmn6cz6qnpubvmimu91ljxgmhfqmhcfozvhgup1", "tipo": "hib", "nome": "UTI Neonatal e Pediátrica", "aw": "Zz2ECOKq2fMbEL6F894-"}, "estetica": {"curso": "Pós em Saúde Estética Avançada - Híbrido", "hook": "https://leads.ith.edu.br/api/entrada/7cmn6cz6qnpubvmimu91ljxgmhfqmhcfozvhgup1", "tipo": "hib", "nome": "Saúde Estética Avançada", "aw": "Q5T7CNrPluwbEL6F894-"}, "enfermagem-obstetrica": {"curso": "Pós-Graduação em Enfermagem Obstétrica - Híbrido", "hook": "https://hook.us1.make.com/sig9cq4yuvmk1zuwrg4khvqno07gtgw5", "tipo": "hib", "nome": "Enfermagem Obstétrica", "aw": "DYFoCNe5-OsbEL6F894-"}};
   var WA_URL = 'https://wa.me/5562982445664?text=' + encodeURIComponent('Olá! Quero o preço de 2026 da pós-graduação na ITH.');
   document.querySelectorAll('.js-wa').forEach(function(a){ a.href=WA_URL; a.addEventListener('click',function(){ try{ gtag('event','whatsapp_click',{}); }catch(e){} try{ fbq('track','Contact'); }catch(e){} }); });
   (function(){
@@ -725,7 +729,7 @@ body.bar-on header.nav .logo img{height:38px}
         try{ if(window.fbq) (fbq('track','Lead',{content_name:curso},{eventID:eid}), fbq('track','CompleteRegistration',{content_name:curso},{eventID:eid})); }catch(e){}
         var done=function(){ form.hidden=true; ok.hidden=false; if(idx!=='9') ok.scrollIntoView({behavior:'smooth',block:'center'}); };
         try{
-          if(hook.indexOf('http')===0){ fetch(hook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true}).then(done,done); }
+          if(hook.indexOf('http')===0){ ithEnvia(hook,data).then(done,done); }
           else { done(); }
         }catch(e){ done(); }
       });
