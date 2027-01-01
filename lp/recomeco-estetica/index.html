@@ -72,11 +72,13 @@ h3{font-weight:500;font-size:22px;line-height:1.2;letter-spacing:.012em}
 header{position:absolute;left:0;right:0;z-index:20}
 header .wrap{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
 header img{height:48px;width:auto}
+nav{display:flex;gap:30px;margin-left:auto;margin-right:34px;font-size:16px}nav a{text-decoration:none;padding:10px 0}nav a:hover{color:var(--menta)}
 .fino{padding:12px 22px;min-height:44px;border-radius:99px;border:1px solid rgba(190,220,255,.55);background:rgba(0,19,68,.35);font-weight:500;font-size:15.5px;transition:background .2s}
 .fino:hover{background:rgba(0,19,68,.75)}
 
 /* botão da peça */
 .cta{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:62px;padding:12px 36px;border-radius:99px;background:var(--botao);border:1.5px solid rgba(255,255,255,.38);box-shadow:-14px 6px 36px -8px rgba(0,225,180,.5),14px 6px 36px -8px rgba(0,120,220,.6);color:#fff;font-weight:700;font-size:17.5px;line-height:1.2;text-wrap:balance;text-shadow:0 1px 3px rgba(0,30,90,.45);transition:transform .2s,filter .2s}
+.cta:active,.fino:active{transform:scale(.98)}
 .cta:hover{transform:translateY(-2px);filter:brightness(1.07)}
 .cta:disabled{opacity:.65;transform:none}
 
@@ -105,6 +107,7 @@ h1 em{display:block;white-space:nowrap;font-weight:500;font-size:2.02em;line-hei
 .vira .gira{animation:vira 1.5s .5s cubic-bezier(.6,0,.2,1) both}
 .chega .gira{transform:translateY(0)}
 .in .chega .gira{transform:translateY(-770px);transition:transform 1.8s .3s cubic-bezier(.6,0,.15,1)}
+@keyframes sobe{from{transform:translateY(60px);opacity:.4}}
 @keyframes vira{from{transform:translateY(0)}to{transform:translateY(-445px)}}
 
 /* números */
@@ -112,12 +115,6 @@ h1 em{display:block;white-space:nowrap;font-weight:500;font-size:2.02em;line-hei
 .nums ul{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:24px;padding:32px 0}
 .nums b{display:block;font-weight:300;font-size:clamp(34px,3.6vw,48px);line-height:1;letter-spacing:.005em}
 .nums span{color:var(--txt);font-size:15.5px}
-
-/* por que agora */
-.agora{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,7vw,100px)}
-.agora .cta{margin-top:34px}
-.mot li{padding:28px 0;border-top:1px solid var(--linha)}.mot li:first-child{border:0;padding-top:4px}
-.mot h3{font-size:25px}.mot p{color:var(--txt);margin-top:8px;max-width:58ch}
 
 /* prática */
 .pratica{background:linear-gradient(180deg,#0a47e0,#0636a6 60%,var(--fundo));overflow:hidden}
@@ -136,21 +133,17 @@ h1 em{display:block;white-space:nowrap;font-weight:500;font-size:2.02em;line-hei
 .grade h3{font-size:25px;color:var(--azul);padding-bottom:16px;border-bottom:2px solid var(--azul)}
 .grade li{padding:17px 0;border-bottom:1px solid #c3d2f5;line-height:1.4}
 .grade .p li{font-size:19.5px;font-weight:500}
-.grade small{font-size:14.5px;color:#4a5c92;font-weight:400}
-.nota{margin-top:30px;max-width:72ch;color:#33467d}.nota b{color:var(--tinta);font-weight:500}
-.claro .cta{margin-top:34px}
+.grade small{letter-spacing:.02em;font-size:14.5px;color:#4a5c92;font-weight:400}
+.claro .cta,.pratica .cta{margin-top:44px}
+.ead summary{list-style:none;pointer-events:none}.ead summary::-webkit-details-marker{display:none}
 
-/* oferta */
-.oferta{overflow:hidden;background:var(--fundo)}
+/* oferta + formulário */
 .of-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(36px,6vw,90px);align-items:center}
-.lst{margin-top:30px;display:grid;gap:15px}
+.lst{margin-top:14px;display:grid;gap:12px}
 .lst li{display:flex;gap:14px;line-height:1.45}.lst svg{flex:none;width:20px;height:20px;margin-top:3px;color:var(--menta)}
-.prazo{padding:clamp(28px,4vw,48px);border-radius:14px;background-color:#0a47e0;background-image:repeating-linear-gradient(90deg,rgba(150,195,255,.12) 0,rgba(150,195,255,.01) 34px,rgba(0,10,50,.10) 68px),linear-gradient(170deg,#0f52ee,#04297f)}
-.prazo .dia{font-weight:300;font-size:clamp(76px,9.4vw,124px);line-height:.95;letter-spacing:.01em;margin:8px 0 14px -.04em}
-.prazo p{color:#e4ecff}
-.rel{display:grid;grid-template-columns:repeat(3,1fr);margin:24px 0 28px;border-block:1px solid rgba(200,220,255,.35)}
-.rel span{padding:13px 0;font-size:15px;color:#e4ecff}.rel b{display:block;font-weight:500;font-size:32px;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
-.prazo .cta{width:100%}
+.rel{display:flex;gap:clamp(26px,4vw,52px);margin:28px 0;padding:18px 0;border-block:1px solid rgba(200,220,255,.35)}
+.rel span{font-size:15px;color:#e4ecff}.rel b{display:block;font-weight:300;font-size:clamp(44px,4.6vw,62px);line-height:1;color:var(--menta);font-variant-numeric:tabular-nums}
+.rec{font-weight:500}
 
 /* incluso */
 .inc{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(36px,6vw,84px);align-items:center}
@@ -175,6 +168,7 @@ h1 em{display:block;white-space:nowrap;font-weight:500;font-size:2.02em;line-hei
 .fld ::placeholder{color:#7182ae}
 .fld input:focus,.fld select:focus{outline:3px solid rgba(10,71,224,.3);outline-offset:0;border-color:var(--azul)}
 .fld.bad input,.fld.bad select{border-color:#cf2f45;background-color:#fff4f5}
+.fld.bad::after{content:attr(data-err);display:block;color:#b91c33;font-size:14px;margin-top:4px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .fld-err{color:#b91c33;font-size:15px;margin-bottom:8px}
 .submit{width:100%;margin-top:6px;box-shadow:none}.priv{font-size:14px;color:#465788;text-align:center;margin-top:12px}
@@ -210,11 +204,13 @@ footer img{height:38px;width:auto}footer .reg{margin-top:20px;font-size:14px;max
   .hero .wrap{display:flex;flex-direction:column;min-height:0;gap:0;align-items:stretch}
   .arte{order:-1;width:calc(100% + 40px);max-width:640px;margin:58px -20px 0;align-self:center}
   .selo p{font-size:min(3.9vw,24px);margin-bottom:4px}
-  .hero-txt{padding:0 0 60px;margin-top:-31vw}
+  .hero-txt{padding:0 0 60px;margin-top:-35vw}
   h1{font-size:min(5.55vw,42px)}.tit{padding-left:18px}.tit::before{width:5px}
-  .hero .cta{width:100%}
+  .hero-txt{display:flex;flex-direction:column}.hero .curso{margin-top:16px}.hero .of{margin-bottom:20px}.hero .micro{order:1;margin-top:18px}.hero .sub{order:2;margin:22px 0 0}
+  .cta{width:100%}
   header .wrap{padding:16px 0}header img{height:38px}.fino{padding:9px 16px;font-size:15px}
-  .agora,.pratica .cab,.grade,.of-grid,.insc .of-grid,.final .of-grid,.inc,.duv{grid-template-columns:minmax(0,1fr)}
+  nav{display:none}
+  .pratica .cab,.grade,.of-grid,.insc .of-grid,.final .of-grid,.inc,.duv{grid-template-columns:minmax(0,1fr)}
   .inc img{aspect-ratio:1;object-position:50% 100%}
   .final .ano{max-width:420px;order:-1}
   .nums ul{gap:14px}.nums b{font-size:30px}.nums span{font-size:14px}
@@ -224,18 +220,30 @@ footer img{height:38px;width:auto}footer .reg{margin-top:20px;font-size:14px;max
   .topbar .msg{display:none}.curta{display:inline}
 
   .fotos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;scroll-padding:20px}
-  .fotos figure{flex:0 0 78%;scroll-snap-align:start}.fotos img{height:400px}
-  .agenda,.inc dl,.profs{grid-template-columns:minmax(0,1fr)}
-  .inc dl{gap:20px}
+  .fotos figure{flex:0 0 78%;scroll-snap-align:start}.fotos img{height:340px}
+  .sec{padding:60px 0}.final{padding:64px 0 72px}
+  .agenda,.inc dl{grid-template-columns:minmax(0,1fr)}
+  .agenda{margin-top:34px;gap:0}.agenda div{padding:16px 0;border-top:1px solid var(--linha)}.agenda div:first-child{border:0}
+  .pratica .cta{margin-top:20px}.claro .cta{margin-top:32px}
+  .grade{margin-top:34px;gap:6px}.grade .p li{font-size:18px;padding:15px 0}
+  .ead summary{pointer-events:auto;cursor:pointer}.ead h3{display:flex;align-items:center;gap:10px;border:0;padding:20px 0;border-bottom:1px solid #c3d2f5;font-size:20px}
+  .ead h3::after{content:"";margin-left:auto;width:11px;height:11px;border:solid var(--azul);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin-right:5px;transition:transform .25s}.ead[open] h3::after{transform:rotate(225deg)}
+  .profs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px -20px 0;padding-inline:20px;scroll-padding:20px;scrollbar-width:none}
+  .fotos{scrollbar-width:none}.profs::-webkit-scrollbar,.fotos::-webkit-scrollbar{display:none}
+  .profs li{flex:0 0 76%;scroll-snap-align:start;padding:20px;border:1px solid var(--linha);border-radius:12px;background:rgba(10,71,224,.16)}
+  #professores{padding-bottom:64px}
+  .modal{align-items:flex-end;padding:0}.modal .fbox{width:100%;max-height:94svh;border-radius:20px 20px 0 0;padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+  .modal.open .fbox{animation:sobe .28s cubic-bezier(.2,.8,.3,1)}
+  .inc dl{gap:18px;margin-top:26px}
   .fbox{padding:26px 20px}.row2{gap:10px}
   .cta{padding-inline:22px}
   .sticky{display:block;position:fixed;inset:auto 0 0;z-index:35;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--noite);transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}
   .sticky.on{transform:none;visibility:visible}.sticky .cta{width:100%;min-height:52px;box-shadow:none}
-  .wa-float{bottom:88px;visibility:hidden}.sticky.on~.wa-float{visibility:visible}
+  .wa-float{display:none}footer{padding-bottom:96px}
 }
 @media(max-width:760px){
   .nums ul{display:block;padding:10px 0}
-  .nums li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:15px 0}
+  .nums li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0}
   .nums li+li{border-top:1px solid var(--linha)}
   .nums b{font-size:36px;color:var(--menta);white-space:nowrap}
   .nums span{font-size:17px;color:#fff;text-align:right}
@@ -253,6 +261,7 @@ footer img{height:38px;width:auto}footer .reg{margin-top:20px;font-size:14px;max
 
 <header><div class="wrap">
   <a href="#topo" aria-label="ITH"><img src="logo-ith.webp" alt="ITH" width="945" height="354"></a>
+  <nav aria-label="Seções"><a href="#pratica">Prática</a><a href="#conteudo">Conteúdo</a><a href="#professores">Professores</a><a href="#duvidas">Dúvidas</a></nav>
   <button class="fino js-open" type="button">Falar com um consultor</button>
 </div></header>
 
@@ -283,19 +292,6 @@ footer img{height:38px;width:auto}footer .reg{margin-top:20px;font-size:14px;max
   <li><b>+12 mil</b><span>alunos formados</span></li>
 </ul></section>
 
-<section class="sec" id="por-que"><div class="wrap agora">
-  <div>
-    <h2>Comece 2027 na estética avançada, pagando a tabela de 2026</h2>
-    <p class="lead">O paciente premium procura quem domina injetáveis e tecnologias. Em janeiro, você entra na turma que ensina os dois ainda com os valores do ano passado.</p>
-    <button class="cta js-open" type="button">Ver a condição da minha turma</button>
-  </div>
-  <ul class="mot">
-    <li><h3>A tabela de 2026 vale até 31 de janeiro</h3><p>Quem se matricula em janeiro mantém as condições do ano passado. Depois, passa a valer a tabela de 2027.</p></li>
-    <li><h3>Cada turma tem número fechado de alunos</h3><p>As vivências clínicas são em pacientes modelo, com correção individual. Por isso a vaga é contada.</p></li>
-    <li><h3>O portal abre logo após a matrícula</h3><p>Você começa a estudar já. Muitas alunas atendem com os protocolos da pós ainda durante o curso.</p></li>
-  </ul>
-</div></section>
-
 <section class="sec pratica vidro" id="pratica"><div class="wrap">
   <div class="cab"><h2>Você treina em paciente modelo, com correção individual</h2><p class="lead">A teoria acontece na sexta à noite, ao vivo. No sábado, a turma vai para os laboratórios e clínicas-escola da ITH.</p></div>
   <div class="fotos">
@@ -308,6 +304,7 @@ footer img{height:38px;width:auto}footer .reg{margin-top:20px;font-size:14px;max
     <div><h3>Sábado, das 8h às 20h</h3><p>Prática presencial nos meses dos módulos práticos.</p></div>
     <div><h3>Goiânia ou Brasília</h3><p>Você escolhe a turma. O consultor confirma as datas de início da sua cidade.</p></div>
   </div>
+  <button class="cta js-open" type="button" data-t="Datas e valor da sua turma">Ver a condição da minha turma</button>
 </div></section>
 
 <section class="sec claro" id="conteudo"><div class="wrap">
@@ -322,7 +319,7 @@ footer img{height:38px;width:auto}footer .reg{margin-top:20px;font-size:14px;max
       <li>Toxina botulínica e preenchimento</li>
       <li>Avaliação e regeneração da pele</li>
     </ul></div>
-    <div><h3>A distância</h3><ul>
+    <details class="ead" open><summary><h3>A distância <small>7 disciplinas</small></h3></summary><ul>
       <li>Primeiros socorros na estética</li>
       <li>Farmacologia, nutracêuticos e cosmetologia aplicada</li>
       <li>Ultraformer MPT: lifting facial e remodelação corporal</li>
@@ -330,40 +327,18 @@ footer img{height:38px;width:auto}footer .reg{margin-top:20px;font-size:14px;max
       <li>Direito aplicado à estética</li>
       <li>Comunicação e oratória <small>(complementar)</small></li>
       <li>Saúde ITH 4.0: prática e negócio <small>(complementar)</small></li>
-    </ul></div>
+    </ul></details>
   </div>
-  <p class="nota"><b>Bônus:</b> formação em cadáver Fresh Frozen no Anatomy Lab ITC, em Brasília, com certificado. A participação é opcional.</p>
-  <button class="cta js-open" type="button">Receber a grade completa</button>
+  <button class="cta js-open" type="button" data-t="Receba a grade completa">Receber a grade completa</button>
 </div></section>
 
-<section class="sec oferta" id="oferta"><div class="wrap of-grid">
-  <div>
-    <h2>A pós completa, com as condições da tabela de 2026</h2>
-    <ul class="lst">
-      <li><svg aria-hidden="true"><use href="#ck"/></svg>Pós-graduação lato sensu de 600 horas, com certificado reconhecido pelo MEC</li>
-      <li><svg aria-hidden="true"><use href="#ck"/></svg>Vivências clínicas em pacientes modelo, com supervisão</li>
-      <li><svg aria-hidden="true"><use href="#ck"/></svg>Curso Fresh Frozen (Anatomy Lab) e livro digital da pós</li>
-      <li><svg aria-hidden="true"><use href="#ck"/></svg>Parcelamento que não compromete o limite do cartão</li>
-      <li><svg aria-hidden="true"><use href="#ck"/></svg>Simulação da parcela enviada pelo consultor no WhatsApp</li>
-    </ul>
-  </div>
-  <div class="prazo">
-    <p>Matrículas com a tabela de 2026 até</p>
-    <div class="dia">31/01</div>
-    <div class="rel js-cd"><span><b class="js-d">00</b>dias</span><span><b class="js-h">00</b>horas</span><span><b class="js-m">00</b>minutos</span></div>
-    <button class="cta js-open" type="button">Quero minha condição</button>
-  </div>
-</div></section>
-
-<section class="sec" id="incluso" style="padding-top:0"><div class="wrap inc">
+<section class="sec" id="incluso"><div class="wrap inc">
   <img src="atendimento.webp" alt="Profissional de estética atendendo paciente em clínica" width="900" height="1125" loading="lazy">
   <div><h2>O que acompanha você durante o curso</h2><dl>
-    <div><dt>Vivências clínicas</dt><dd>Atendimento em pacientes modelo, com correção técnica individual.</dd></div>
-    <div><dt>Fresh Frozen (Anatomy Lab)</dt><dd>Anatomia aplicada para indicar e aplicar com precisão.</dd></div>
+    <div><dt>Fresh Frozen (Anatomy Lab)</dt><dd>Formação em cadáver, em Brasília, com certificado. Participação opcional.</dd></div>
     <div><dt>Livro digital da pós</dt><dd>Protocolos e POPs prontos para consulta.</dd></div>
     <div><dt>Tripla habilitação</dt><dd>Certificações que ampliam o que você oferece na clínica.</dd></div>
-    <div><dt>Fórum com o professor</dt><dd>Resposta em até 24h em cada módulo.</dd></div>
-    <div><dt>Comunidade AlunITH</dt><dd>Networking, vagas e oportunidades de negócio.</dd></div>
+    <div><dt>Fórum e Comunidade AlunITH</dt><dd>Professor responde em até 24h. Networking e vagas.</dd></div>
     <div><dt>Mais 3 meses de acesso</dt><dd>O conteúdo continua aberto depois de concluir.</dd></div>
     <div><dt>Certificado digital MEC</dt><dd>Com QR Code de autenticidade, emitido pela ITH (Conceito 5).</dd></div>
   </dl></div>
@@ -384,7 +359,9 @@ footer img{height:38px;width:auto}footer .reg{margin-top:20px;font-size:14px;max
 <section class="sec insc" id="inscricao"><div class="wrap of-grid">
   <div>
     <h2>Garanta a tabela de 2026 na sua turma</h2>
-    <p class="lead">Deixe seus dados e um consultor de carreira fala com você pelo WhatsApp. Você recebe:</p>
+    <p class="lead">A condição vale para matrículas até 31 de janeiro, e cada turma tem número fechado de alunos. Depois, passa a valer a tabela de 2027.</p>
+    <div class="rel js-cd" aria-label="Tempo até 31 de janeiro"><span><b class="js-d">00</b>dias</span><span><b class="js-h">00</b>horas</span><span><b class="js-m">00</b>minutos</span></div>
+    <p class="rec">O consultor envia no seu WhatsApp:</p>
     <ul class="lst">
       <li><svg aria-hidden="true"><use href="#ck"/></svg>O valor da tabela de 2026 e a simulação da parcela</li>
       <li><svg aria-hidden="true"><use href="#ck"/></svg>As datas de início em Goiânia ou Brasília</li>
@@ -394,12 +371,12 @@ footer img{height:38px;width:auto}footer .reg{margin-top:20px;font-size:14px;max
   <div class="fbox"><form class="lead-form" data-form="1" novalidate>
       <h3>Quero a tabela de 2026</h3>
       <p class="s">Leva menos de 1 minuto.</p>
-      <div class="fld"><label for="nome1">Nome completo</label><input id="nome1" name="nome" required minlength="3" autocomplete="name" placeholder="Seu nome"></div>
-      <div class="fld"><label for="cel1">WhatsApp com DDD</label><input id="cel1" name="celular" type="tel" required inputmode="tel" autocomplete="tel" placeholder="(62) 99999-9999"></div>
-      <div class="fld"><label for="em1">E-mail</label><input id="em1" name="email" type="email" required autocomplete="email" placeholder="voce@email.com"></div>
+      <div class="fld" data-err="Escreva seu nome completo."><label for="nome1">Nome completo</label><input id="nome1" name="nome" required minlength="3" autocomplete="name" placeholder="Seu nome"></div>
+      <div class="fld" data-err="Informe o DDD e o número."><label for="cel1">WhatsApp com DDD</label><input id="cel1" name="celular" type="tel" required inputmode="tel" autocomplete="tel" placeholder="(62) 99999-9999"></div>
+      <div class="fld" data-err="Confira o e-mail."><label for="em1">E-mail</label><input id="em1" name="email" type="email" required autocomplete="email" placeholder="voce@email.com"></div>
       <div class="row2">
-        <div class="fld"><label for="fo1">Sua formação</label><select id="fo1" name="formacao" required><option value="">Selecione</option><option>Biomédico</option><option>Farmacêutico</option><option>Biólogo</option><option>Esteticista e cosmetólogo</option><option>Enfermeiro</option><option>Fisioterapeuta</option><option>Graduando (informe o curso e o período)</option></select></div>
-        <div class="fld"><label for="tu1">Turma</label><select id="tu1" name="turma" required><option value="">Selecione</option><option>Goiânia · GO</option><option>Brasília · DF</option><option>Ainda não sei</option></select></div>
+        <div class="fld" data-err="Escolha uma opção."><label for="fo1">Sua formação</label><select id="fo1" name="formacao" required><option value="">Selecione</option><option>Biomédico</option><option>Farmacêutico</option><option>Biólogo</option><option>Esteticista e cosmetólogo</option><option>Enfermeiro</option><option>Fisioterapeuta</option><option>Graduando (informe o curso e o período)</option></select></div>
+        <div class="fld" data-err="Escolha a turma."><label for="tu1">Turma</label><select id="tu1" name="turma" required><option value="">Selecione</option><option>Goiânia · GO</option><option>Brasília · DF</option><option>Ainda não sei</option></select></div>
       </div>
       <p class="fld-err" role="alert" hidden>Confira os campos destacados.</p>
       <button class="cta submit" type="submit">Receber minha condição</button>
@@ -416,12 +393,12 @@ footer img{height:38px;width:auto}footer .reg{margin-top:20px;font-size:14px;max
 <section class="sec claro" id="duvidas"><div class="wrap duv">
   <h2>Dúvidas antes de se matricular</h2>
   <div>
-    <details open><summary>O que são as condições da tabela de 2026?</summary><p>É a condição de matrícula com os valores de 2026 para a Pós em Saúde Estética Avançada, mantida para quem se matricula em janeiro de 2027. O consultor envia o valor e a simulação da parcela pelo WhatsApp. Vale até 31/01/2027 ou enquanto houver vagas na turma.</p></details>
-    <details><summary>Quem pode fazer a pós?</summary><p>Profissionais graduados da saúde e da estética: enfermeiros, farmacêuticos, biomédicos, fisioterapeutas, esteticistas e demais graduações da área. Os procedimentos que cada um pode realizar seguem as regras do seu conselho profissional.</p></details>
-    <details><summary>Como funcionam os encontros presenciais?</summary><p>As práticas são aos sábados, das 8h às 20h, nos meses dos módulos práticos, em Goiânia ou Brasília. A teoria é ao vivo às sextas, das 18h às 22h, e fica gravada no portal.</p></details>
-    <details><summary>O certificado é reconhecido pelo MEC?</summary><p>Sim. É um certificado de pós-graduação lato sensu, digital, emitido pela ITH Educação (Conceito 5 no MEC), com QR Code de autenticidade e validade em todo o território nacional.</p></details>
-    <details><summary>Quando eu começo?</summary><p>O acesso ao portal é liberado logo após a matrícula e a pós tem entrada mensal. As datas da turma presencial da sua cidade são confirmadas pelo consultor.</p></details>
-    <details><summary>Preciso fazer TCC?</summary><p>Não no formato tradicional. No lugar do TCC, você estrutura um plano de negócio para a sua atuação em estética.</p></details>
+    <details name="faq" open><summary>O que são as condições da tabela de 2026?</summary><p>É a condição de matrícula com os valores de 2026 para a Pós em Saúde Estética Avançada, mantida para quem se matricula em janeiro de 2027. O consultor envia o valor e a simulação da parcela pelo WhatsApp. Vale até 31/01/2027 ou enquanto houver vagas na turma.</p></details>
+    <details name="faq"><summary>Quem pode fazer a pós?</summary><p>Profissionais graduados da saúde e da estética: enfermeiros, farmacêuticos, biomédicos, fisioterapeutas, esteticistas e demais graduações da área. Os procedimentos que cada um pode realizar seguem as regras do seu conselho profissional.</p></details>
+    <details name="faq"><summary>Como funcionam os encontros presenciais?</summary><p>As práticas são aos sábados, das 8h às 20h, nos meses dos módulos práticos, em Goiânia ou Brasília. A teoria é ao vivo às sextas, das 18h às 22h, e fica gravada no portal.</p></details>
+    <details name="faq"><summary>O certificado é reconhecido pelo MEC?</summary><p>Sim. É um certificado de pós-graduação lato sensu, digital, emitido pela ITH Educação (Conceito 5 no MEC), com QR Code de autenticidade e validade em todo o território nacional.</p></details>
+    <details name="faq"><summary>Quando eu começo?</summary><p>O acesso ao portal é liberado logo após a matrícula e a pós tem entrada mensal. As datas da turma presencial da sua cidade são confirmadas pelo consultor.</p></details>
+    <details name="faq"><summary>Preciso fazer TCC?</summary><p>Não no formato tradicional. No lugar do TCC, você estrutura um plano de negócio para a sua atuação em estética.</p></details>
   </div>
 </div></section>
 
@@ -444,12 +421,12 @@ footer img{height:38px;width:auto}footer .reg{margin-top:20px;font-size:14px;max
   <form class="lead-form" data-form="9" novalidate>
       <h3>Quero a tabela de 2026</h3>
       <p class="s">Um consultor envia a condição da turma da sua cidade.</p>
-      <div class="fld"><label for="nome9">Nome completo</label><input id="nome9" name="nome" required minlength="3" autocomplete="name" placeholder="Seu nome"></div>
-      <div class="fld"><label for="cel9">WhatsApp com DDD</label><input id="cel9" name="celular" type="tel" required inputmode="tel" autocomplete="tel" placeholder="(62) 99999-9999"></div>
-      <div class="fld"><label for="em9">E-mail</label><input id="em9" name="email" type="email" required autocomplete="email" placeholder="voce@email.com"></div>
+      <div class="fld" data-err="Escreva seu nome completo."><label for="nome9">Nome completo</label><input id="nome9" name="nome" required minlength="3" autocomplete="name" placeholder="Seu nome"></div>
+      <div class="fld" data-err="Informe o DDD e o número."><label for="cel9">WhatsApp com DDD</label><input id="cel9" name="celular" type="tel" required inputmode="tel" autocomplete="tel" placeholder="(62) 99999-9999"></div>
+      <div class="fld" data-err="Confira o e-mail."><label for="em9">E-mail</label><input id="em9" name="email" type="email" required autocomplete="email" placeholder="voce@email.com"></div>
       <div class="row2">
-        <div class="fld"><label for="fo9">Sua formação</label><select id="fo9" name="formacao" required><option value="">Selecione</option><option>Biomédico</option><option>Farmacêutico</option><option>Biólogo</option><option>Esteticista e cosmetólogo</option><option>Enfermeiro</option><option>Fisioterapeuta</option><option>Graduando (informe o curso e o período)</option></select></div>
-        <div class="fld"><label for="tu9">Turma</label><select id="tu9" name="turma" required><option value="">Selecione</option><option>Goiânia · GO</option><option>Brasília · DF</option><option>Ainda não sei</option></select></div>
+        <div class="fld" data-err="Escolha uma opção."><label for="fo9">Sua formação</label><select id="fo9" name="formacao" required><option value="">Selecione</option><option>Biomédico</option><option>Farmacêutico</option><option>Biólogo</option><option>Esteticista e cosmetólogo</option><option>Enfermeiro</option><option>Fisioterapeuta</option><option>Graduando (informe o curso e o período)</option></select></div>
+        <div class="fld" data-err="Escolha a turma."><label for="tu9">Turma</label><select id="tu9" name="turma" required><option value="">Selecione</option><option>Goiânia · GO</option><option>Brasília · DF</option><option>Ainda não sei</option></select></div>
       </div>
       <p class="fld-err" role="alert" hidden>Confira os campos destacados.</p>
       <button class="cta submit" type="submit">Receber minha condição</button>
@@ -475,12 +452,24 @@ footer img{height:38px;width:auto}footer .reg{margin-top:20px;font-size:14px;max
       setTimeout(tick,1000);
     })();
   })();
+  // Pop-up responde ao botão clicado; lista a distância recolhida no celular
+  (function(){
+    var h=document.querySelector('#leadModal h3'), base=h.textContent;
+    document.addEventListener('click',function(e){ var b=e.target.closest('.js-open'); if(b) h.textContent=b.dataset.t||base; },true);
+    if(matchMedia('(max-width:640px)').matches) document.querySelector('.ead').open=false;
+    else document.querySelector('.ead summary').tabIndex=-1;
+  })();
+  // Formulário: leva ao primeiro campo errado e limpa o aviso quando a pessoa corrige
+  document.querySelectorAll('.lead-form').forEach(function(f){
+    f.addEventListener('submit',function(){ setTimeout(function(){ var b=f.querySelector('.bad input,.bad select'); if(b) b.focus(); },0); });
+    f.addEventListener('input',function(e){ var w=e.target.closest('.bad'); if(w&&e.target.checkValidity()){ w.classList.remove('bad'); if(!f.querySelector('.bad')) f.querySelector('.fld-err').hidden=true; } });
+  });
   // O "2027" termina de virar no fim da página; barra fixa do celular fora do hero e do formulário
   (function(){
-    var st=document.getElementById('sticky'), vis={topo:true,inscricao:false};
+    var st=document.getElementById('sticky'), vis={topo:true,inscricao:false,final:false};
     new IntersectionObserver(function(es,o){ if(es[0].isIntersecting){ es[0].target.classList.add('in'); o.disconnect(); } },{threshold:.35}).observe(document.getElementById('final'));
-    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ vis[e.target.id]=e.isIntersecting; }); st.classList.toggle('on',!vis.topo&&!vis.inscricao); });
-    io.observe(document.getElementById('topo')); io.observe(document.getElementById('inscricao'));
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ vis[e.target.id]=e.isIntersecting; }); st.classList.toggle('on',!vis.topo&&!vis.inscricao&&!vis.final); });
+    io.observe(document.getElementById('topo')); io.observe(document.getElementById('inscricao')); io.observe(document.getElementById('final'));
   })();
   // ===== Captura de lead =====
   var LEAD_WEBHOOK = 'https://hook.us1.make.com/2odk5dnns4j9oi5rj87lex76wm3vafgy'; // cole aqui a URL do webhook (Make → Eduq) quando for configurar
